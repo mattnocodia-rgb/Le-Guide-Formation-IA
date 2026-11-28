@@ -1,6 +1,7 @@
 // Server-only Airtable access. Never import from client code.
 // Airtable is the single source of truth: articles, partner links, the logbook
 // ("Carnet de bord") and the author's personal facts ("Mon parcours").
+import { isLive } from "./schedule";
 import { categoryByName } from "./site";
 import { youtubeId } from "./video";
 
@@ -111,7 +112,11 @@ export async function getPublishedArticles(): Promise<ArticleRecord[]> {
   return records
     .filter(
       (r) =>
-        str(r.fields["Statut"]) === "Publié" && str(r.fields["Slug"]) && str(r.fields["Titre"]),
+        str(r.fields["Statut"]) === "Publié" &&
+        str(r.fields["Slug"]) &&
+        str(r.fields["Titre"]) &&
+        // A future "Publié le" schedules the article: hidden until 18:00 Paris that day.
+        isLive(str(r.fields["Publié le"])),
     )
     .map((r) => {
       const f = r.fields;
