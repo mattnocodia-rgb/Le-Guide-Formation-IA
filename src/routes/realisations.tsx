@@ -235,7 +235,7 @@ function ProjectChoices({
           </p>
           <ul className="m-0 mt-4 grid list-none gap-2 p-0 text-[16px] font-semibold">
             <li>
-              <Link to="/automatisation">Automatisation Make / n8n →</Link>
+              <Link to="/automatisation">Automatisation de tâches →</Link>
             </li>
             <li>
               <Link to="/creation-site-web">Création de site web →</Link>
