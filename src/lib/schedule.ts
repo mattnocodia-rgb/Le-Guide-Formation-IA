@@ -20,7 +20,7 @@ export function parisNow(now: Date = new Date()): string {
       .formatToParts(now)
       .map((p) => [p.type, p.value]),
   );
-  return `${parts.year}-${parts.month}-${parts.day}T${parts.hour}:${parts.minute}`;
+  return `${parts["year"]}-${parts["month"]}-${parts["day"]}T${parts["hour"]}:${parts["minute"]}`;
 }
 
 /** True once the article's publication date (YYYY-MM-DD) has reached 18:00 Paris time. */

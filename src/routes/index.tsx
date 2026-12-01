@@ -58,6 +58,17 @@ export const Route = createFileRoute("/")({
 /** Pillar page on CPF funding, linked from the hero so it gets the home page's internal link. */
 const CPF_GUIDE_SLUG = "formation-ia-cpf-2026";
 
+/** Programme cards reuse the colour of the matching guide section, plus a short label. */
+const PROGRAMME_STYLE: Record<string, { color: string; eyebrow: string }> = {
+  ia: { color: "#E2583E", eyebrow: "Formation · IA générative" },
+  automatisation: { color: "#1E3A5F", eyebrow: "Formation · Automatisation" },
+  "dev-ia": { color: "#1E3A5F", eyebrow: "Formation · Développement" },
+  "seo-geo": { color: "#D99A1C", eyebrow: "Formation · SEO & GEO" },
+  growth: { color: "#D99A1C", eyebrow: "Formation · Growth" },
+  acquisition: { color: "#D99A1C", eyebrow: "Formation · Acquisition" },
+  general: { color: "var(--ink)", eyebrow: "Catalogue 2026" },
+};
+
 const r = (deg: string) => ({ "--r": deg }) as React.CSSProperties;
 
 function Home() {
@@ -228,7 +239,13 @@ function Home() {
                   ? "bg-ink text-paper"
                   : c.type === "evenement"
                     ? "postit text-ink"
-                    : "sheet text-ink";
+                    : "sheet text-ink border-2 border-dashed border-ink/25";
+              const badge =
+                c.type === "rdv"
+                  ? "🗓 30 min offertes"
+                  : c.type === "communaute"
+                    ? "💬 Accès libre"
+                    : null;
               return (
                 <a
                   key={c.url}
@@ -260,6 +277,11 @@ function Home() {
                       >
                         {c.type === "replay" ? "▶ En replay" : "● Prochain direct"}
                       </span>
+                    </span>
+                  ) : null}
+                  {badge ? (
+                    <span className="self-start rounded-full bg-ink px-3 py-1 text-[12px] font-bold uppercase tracking-wide text-paper">
+                      {badge}
                     </span>
                   ) : null}
                   <span className="font-hand text-[22px] font-semibold opacity-85">{c.tag}</span>
@@ -299,14 +321,20 @@ function Home() {
                   href={track(p.url, "accueil")}
                   rel="sponsored noopener"
                   target="_blank"
-                  className={`tilt flex h-full flex-col gap-2 p-5 text-ink no-underline ${p.theme === "general" ? "postit" : "sheet"}`}
-                  style={r(tiltFor(i + 2))}
+                  className={`tilt flex h-full flex-col gap-2 border-t-[6px] p-5 text-ink no-underline ${p.theme === "general" ? "postit" : "sheet"}`}
+                  style={{
+                    ...r(tiltFor(i + 2)),
+                    borderTopColor: PROGRAMME_STYLE[p.theme]?.color ?? "var(--ink)",
+                  }}
                 >
+                  <span className="text-[11px] font-bold uppercase tracking-[0.08em] text-muted-foreground">
+                    {PROGRAMME_STYLE[p.theme]?.eyebrow ?? "Formation Cube"}
+                  </span>
                   <span className="font-serif text-[20px] leading-[1.2] font-extrabold">
                     {p.title}
                   </span>
                   <span className="text-sm leading-normal text-ink-soft">{p.description}</span>
-                  <span className="mt-auto pt-2 text-sm font-bold text-accent-ink">
+                  <span className="mt-auto self-start rounded-sm border-2 border-ink px-3 py-1.5 text-sm font-bold text-ink">
                     Voir le programme ↗
                   </span>
                 </a>
