@@ -110,8 +110,7 @@ function Home() {
             <Link to="/$slug" params={{ slug: CPF_GUIDE_SLUG }} className="font-semibold">
               financement CPF
             </Link>{" "}
-            : les guides que j'aurais aimé lire avant de me former. Chaque chiffre est sourcé et
-            daté.
+            : les guides que j'aurais aimé lire avant de me former.
           </p>
           <div className="settle delay-3 flex flex-wrap items-center gap-5">
             {startGuide ? (
