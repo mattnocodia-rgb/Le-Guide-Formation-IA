@@ -61,7 +61,7 @@ const CPF_GUIDE_SLUG = "formation-ia-cpf-2026";
 const r = (deg: string) => ({ "--r": deg }) as React.CSSProperties;
 
 function Home() {
-  const { articles, carnet, reco, photoUrl, totalArticles, startGuide, keyGuides } =
+  const { articles, carnet, reco, photoUrl, totalArticles, startGuide, voieStarts } =
     Route.useLoaderData();
 
   return (
@@ -133,26 +133,47 @@ function Home() {
           </p>
         </div>
         <div className="grid grid-cols-[repeat(auto-fit,minmax(210px,1fr))] gap-5">
-          {CATEGORIES.map((c, i) => (
-            <Link
-              key={c.slug}
-              to="/categorie/$slug"
-              params={{ slug: c.slug }}
-              className="sheet tilt flex min-h-[210px] flex-col justify-between gap-5 border-t-[6px] p-5 text-ink no-underline"
-              style={{ ...r(tiltFor(i)), borderTopColor: c.color }}
-            >
-              <span className="font-hand text-[26px] font-semibold text-muted-foreground">
-                voie n° {i + 1}
-              </span>
-              <span className="flex flex-col gap-2">
-                <span className="font-serif text-xl leading-[1.15] font-extrabold">{c.name}</span>
-                <span className="text-sm leading-snug text-muted-foreground">{c.description}</span>
-                <span className="text-[13px] leading-snug font-semibold text-ink-soft">
-                  {c.cube}
+          {CATEGORIES.map((c, i) => {
+            const start = voieStarts[c.slug];
+            return (
+              <div
+                key={c.slug}
+                className="sheet tilt relative flex min-h-[230px] flex-col justify-between gap-5 border-t-[6px] p-5 text-ink"
+                style={{ ...r(tiltFor(i)), borderTopColor: c.color }}
+              >
+                <span className="font-hand text-[26px] font-semibold text-muted-foreground">
+                  voie n° {i + 1}
                 </span>
-              </span>
-            </Link>
-          ))}
+                <span className="flex flex-col gap-2">
+                  <h3 className="m-0 font-serif text-xl leading-[1.15] font-extrabold">
+                    {/* The whole card opens the rubrique; the « commencer par » link sits above it. */}
+                    <Link
+                      to="/categorie/$slug"
+                      params={{ slug: c.slug }}
+                      className="text-ink no-underline after:absolute after:inset-0 after:content-['']"
+                    >
+                      {c.name}
+                    </Link>
+                  </h3>
+                  <span className="text-sm leading-snug text-muted-foreground">
+                    {c.description}
+                  </span>
+                  <span className="text-[13px] leading-snug font-semibold text-ink-soft">
+                    {c.cube}
+                  </span>
+                </span>
+                {start ? (
+                  <Link
+                    to="/$slug"
+                    params={{ slug: start.slug }}
+                    className="relative z-10 border-t border-dashed border-rule pt-3 text-[14px] leading-snug font-semibold text-ink underline decoration-accent underline-offset-4"
+                  >
+                    Commencer par : {start.title} →
+                  </Link>
+                ) : null}
+              </div>
+            );
+          })}
         </div>
       </section>
 
@@ -211,59 +232,6 @@ function Home() {
           </div>
         </div>
       </section>
-
-      {/* Guides essentiels */}
-      {keyGuides.length > 0 ? (
-        <section aria-labelledby="essentiels" className="container-wide flex flex-col gap-7 pt-20">
-          <div className="flex flex-col gap-2">
-            <p className="note m-0 -rotate-1 self-start text-[24px]">les plus utiles</p>
-            <h2 id="essentiels" className="m-0 text-[clamp(30px,3.2vw,38px)]">
-              Les guides essentiels
-            </h2>
-          </div>
-          <div
-            className="sheet relative max-w-[920px] px-6 pt-8 pb-4 md:px-10"
-            style={r("-0.3deg")}
-          >
-            <div aria-hidden="true" className="tape tape-yellow top-[-10px] left-10 -rotate-2" />
-            <ol className="m-0 list-none p-0">
-              {keyGuides.map((a, i) => (
-                <li
-                  key={a.slug}
-                  className="relative flex gap-5 border-b border-dashed border-rule py-5 last:border-b-0 md:gap-8"
-                >
-                  <span
-                    aria-hidden="true"
-                    className="font-hand w-10 shrink-0 text-[46px] leading-none font-semibold text-accent md:w-12"
-                  >
-                    {i + 1}
-                  </span>
-                  <div className="flex min-w-0 flex-col gap-1.5">
-                    <h3 className="m-0 text-[21px] leading-[1.2] md:text-[23px]">
-                      <Link
-                        to="/$slug"
-                        params={{ slug: a.slug }}
-                        className="text-ink no-underline after:absolute after:inset-0 after:content-[''] hover:underline hover:decoration-accent hover:underline-offset-4"
-                      >
-                        {a.title}
-                      </Link>
-                    </h3>
-                    {a.excerpt ? (
-                      <p className="m-0 line-clamp-2 text-base leading-relaxed text-ink-soft">
-                        {a.excerpt}
-                      </p>
-                    ) : null}
-                    <p className="m-0 text-[13px] text-muted-foreground">
-                      {a.category ? `${a.category} · ` : ""}
-                      {a.readingMinutes} min
-                    </p>
-                  </div>
-                </li>
-              ))}
-            </ol>
-          </div>
-        </section>
-      ) : null}
 
       {/* Carnet de bord */}
       {carnet.length > 0 ? (
@@ -397,11 +365,18 @@ function Home() {
           ) : null}
         </div>
         {articles.length > 0 ? (
-          <div className="grid grid-cols-[repeat(auto-fill,minmax(300px,1fr))] gap-6">
+          // CSS-only carousel (scroll-snap): every card stays in the HTML, readable without
+          // JavaScript by search engines and AI crawlers; it scrolls with a finger or a trackpad.
+          <ul
+            aria-label="Derniers guides publiés"
+            className="-mx-4 m-0 flex list-none snap-x snap-mandatory gap-6 overflow-x-auto scroll-px-4 px-4 pt-3 pb-6 [scrollbar-width:thin]"
+          >
             {articles.map((a, i) => (
-              <ArticleCard key={a.slug} article={a} index={i} />
+              <li key={a.slug} className="flex w-[300px] shrink-0 snap-start md:w-[340px]">
+                <ArticleCard article={a} index={i} />
+              </li>
             ))}
-          </div>
+          </ul>
         ) : (
           <div className="postit tilt max-w-xl p-6" style={r("-1deg")}>
             <p className="note m-0 text-[26px] text-ink">

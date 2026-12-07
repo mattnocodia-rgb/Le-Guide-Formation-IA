@@ -135,7 +135,8 @@ export const getLayoutData = createServerFn({ method: "GET" }).handler(async () 
 export const getHomeData = createServerFn({ method: "GET" }).handler(async () => {
   const { getPublishedArticles, getCarnet, getParcours, linkOfType } =
     await import("./airtable.server");
-  const { formatDateFr, KEY_GUIDE_SLUGS, START_GUIDE_SLUG } = await import("./site");
+  const { formatDateFr, START_GUIDE_SLUG, CATEGORIES } = await import("./site");
+  const { categoryGuide } = await import("./category-guides");
   const [{ links }, articles, carnet, parcours] = await Promise.all([
     sharedLinks(),
     getPublishedArticles(),
@@ -202,19 +203,20 @@ export const getHomeData = createServerFn({ method: "GET" }).handler(async () =>
   const startGuide =
     articles.find((a) => a.slug === START_GUIDE_SLUG)?.slug ?? articles[0]?.slug ?? null;
 
-  const keySlugs: readonly string[] = KEY_GUIDE_SLUGS;
-  const keyGuides = keySlugs.flatMap((slug) => {
-    const a = articles.find((x) => x.slug === slug);
-    return a ? [toSummary(a)] : [];
-  });
-  // « Derniers guides » skips the essential guides already shown above it.
-  const latest = articles.filter((a) => !keySlugs.includes(a.slug));
+  // First guide of each rubrique's reading order, shown on its card in « Les 5 voies ».
+  const voieStarts: Record<string, { slug: string; title: string }> = {};
+  for (const c of CATEGORIES) {
+    const first = categoryGuide(c.slug)
+      ?.parcours.map((p) => articles.find((a) => a.slug === p.slug))
+      .find((a) => !!a);
+    if (first) voieStarts[c.slug] = { slug: first.slug, title: first.title };
+  }
 
   return {
     programmes,
     startGuide,
-    keyGuides,
-    articles: latest.slice(0, 6).map(toSummary),
+    voieStarts,
+    articles: articles.slice(0, 8).map(toSummary),
     totalArticles: articles.length,
     carnet,
     reco,

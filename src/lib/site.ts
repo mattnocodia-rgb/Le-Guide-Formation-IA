@@ -4,20 +4,6 @@ export const SITE_NAME = "Le Guide Formation IA";
 export const SITE_PROMISE = "Se former à l'IA, sans se tromper de voie";
 export const SITE_DESCRIPTION =
   "Métiers, outils, financement CPF : les guides d'un commercial et product builder certifié, ingénieur BTP de formation, pour choisir sa formation à l'IA et au no-code.";
-/**
- * Guides linked from the home page in the « Les guides essentiels » section, in this order:
- * the pillar guide of each rubrique, plus the author's review of the École Cube bootcamp
- * (plan of 07/12/2026). Unpublished slugs are skipped.
- */
-export const KEY_GUIDE_SLUGS = [
-  "devenir-product-builder",
-  "bootcamp-product-builder-retour-experience",
-  "claude-code-sans-savoir-coder",
-  "agents-ia-definition-exemples",
-  "prospection-commerciale-ia",
-  "formation-ia-cpf-2026",
-] as const;
-
 /** Article opened by the "Lire le guide de départ" button on the home page. */
 export const START_GUIDE_SLUG = "devenir-product-builder";
 
