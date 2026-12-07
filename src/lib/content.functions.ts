@@ -256,10 +256,39 @@ export const getCategoryData = createServerFn({ method: "GET" })
   .validator((d: unknown) => z.object({ slug: z.string().min(1).max(100) }).parse(d))
   .handler(async ({ data }) => {
     const { getPublishedArticles } = await import("./airtable.server");
+    const { renderMarkdown, parseFaq } = await import("./markdown.server");
+    const { categoryGuide } = await import("./category-guides");
     const [{ ressources }, all] = await Promise.all([sharedLinks(), getPublishedArticles()]);
+    const inRubrique = all.filter((a) => a.categorySlug === data.slug).map(toSummary);
+    const g = categoryGuide(data.slug);
+    if (!g) return { articles: inRubrique, ressources, guide: null };
+
+    const noCube = { principal: null, secondaire: null };
+    const bySlug = new Map(inRubrique.map((a) => [a.slug, a]));
+    // Reading order first (published articles only), then any other article of the rubrique.
+    const parcours = g.parcours
+      .map((p) => ({ why: p.why, article: bySlug.get(p.slug) }))
+      .filter((p): p is { why: string; article: ArticleSummary } => !!p.article);
+    const listed = new Set(parcours.map((p) => p.article.slug));
     return {
-      articles: all.filter((a) => a.categorySlug === data.slug).map(toSummary),
+      articles: inRubrique.filter((a) => !listed.has(a.slug)),
       ressources,
+      guide: {
+        h1: g.h1,
+        metaTitle: g.metaTitle,
+        metaDescription: g.metaDescription,
+        introHtml: renderMarkdown(g.intro, noCube).html,
+        bodyHtml: renderMarkdown(g.body, noCube).html,
+        sourcesHtml: renderMarkdown(g.sources, noCube).html,
+        faq: parseFaq(g.faq, noCube),
+        cube: {
+          title: g.cube.title,
+          facts: g.cube.facts,
+          links: g.cube.links.map((l) => ({ label: l.label, url: goPath(l.linkId) })),
+        },
+        parcours,
+        updated: g.updated,
+      },
     };
   });
 

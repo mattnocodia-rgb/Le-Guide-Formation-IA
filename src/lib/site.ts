@@ -5,16 +5,17 @@ export const SITE_PROMISE = "Se former à l'IA, sans se tromper de voie";
 export const SITE_DESCRIPTION =
   "Métiers, outils, financement CPF : les guides d'un commercial et product builder certifié, ingénieur BTP de formation, pour choisir sa formation à l'IA et au no-code.";
 /**
- * Guides linked from the home page in the « Les guides essentiels » section, in this order.
- * Chosen for their search potential from Search Console (pages with impressions ranking in the top 30,
- * export of 11/11/2026); unpublished slugs are skipped.
+ * Guides linked from the home page in the « Les guides essentiels » section, in this order:
+ * the pillar guide of each rubrique, plus the author's review of the École Cube bootcamp
+ * (plan of 07/12/2026). Unpublished slugs are skipped.
  */
 export const KEY_GUIDE_SLUGS = [
-  "formation-ia-cpf-2026",
-  "formation-product-builder-rncp-comparatif",
+  "devenir-product-builder",
   "bootcamp-product-builder-retour-experience",
-  "contrat-freelance-product-builder",
-  "strategie-contenu-linkedin",
+  "claude-code-sans-savoir-coder",
+  "agents-ia-definition-exemples",
+  "prospection-commerciale-ia",
+  "formation-ia-cpf-2026",
 ] as const;
 
 /** Article opened by the "Lire le guide de départ" button on the home page. */
@@ -47,74 +48,87 @@ export const INDEXNOW_KEY = "8419d695fed04a5b559c6e45d1de56d0";
  * Update the date when a page's content changes (not for style or code-only edits).
  */
 export const STATIC_PAGES_UPDATED: Record<string, string> = {
+  // Service pages (audit SEO, automatisation, site web, simulateur, skill, tuto shorts) are noindex
+  // since 07/12/2026 and left out of the sitemap, until they move to their own site.
   "/a-propos": "2026-11-28",
-  "/skill-seo-aeo-geo": "2026-11-09",
-  "/audit-seo": "2026-11-09",
   "/contact": "2026-11-09",
-  "/tuto-shorts": "2026-11-09",
-  "/simulateur-roi": "2026-11-05",
   "/realisations": "2026-11-28",
-  "/creation-site-web": "2026-11-12",
-  "/automatisation": "2026-11-13",
 };
 
 export const YOUTUBE_URL = "https://www.youtube.com/@LeGuideFormationIA";
 
+/**
+ * The five rubriques, each the entry point to an École Cube programme (plan of 07/12/2026).
+ * `legacyName` is the option still used by the « Catégorie » field in Airtable: articles are matched
+ * on it until the Airtable options are renamed, so renaming here never orphans an article.
+ */
 export const CATEGORIES = [
   {
-    name: "Métier & reconversion",
-    short: "Métier",
+    name: "Devenir product builder",
+    legacyName: "Métier & reconversion",
+    short: "Product builder",
     slug: "metier-reconversion",
     color: "#E2583E",
-    description: "Product builder, freelance, passer du CDI à l'IA.",
+    cube: "Formation Product Builder No-Code & IA · titre RNCP niveau 6",
+    description: "Le métier, la formation certifiante, la reconversion et le freelance.",
     metaDescription:
-      "Devenir product builder, se lancer en freelance, quitter un CDI pour l'IA : les guides d'un reconverti certifié, chiffres sourcés et datés.",
+      "Product builder : ce que fait le métier, ce qu'il rapporte, les formations RNCP pour y accéder et le parcours d'un certifié de l'École Cube.",
   },
   {
-    name: "Outils & vibe coding",
+    name: "Outils no-code et IA",
+    legacyName: "Outils & vibe coding",
     short: "Outils",
     slug: "outils-vibe-coding",
     color: "#1E3A5F",
-    description: "Lovable, n8n, Make, Claude Code : quels outils apprendre, et dans quel ordre.",
+    cube: "Formations outils et Développement d'applications IA",
+    description:
+      "Airtable, Make, n8n, Lovable, Claude Code : lesquels apprendre, et dans quel ordre.",
     metaDescription:
-      "Lovable, n8n, Make, Claude Code : quels outils no-code et IA apprendre en premier, à quoi ils servent et dans quel ordre s'y former.",
+      "Airtable, Make, n8n, Bubble, Lovable, Claude Code : à quoi sert chaque outil no-code et IA, lequel apprendre en premier et comment s'y former.",
   },
   {
-    name: "IA en entreprise",
+    name: "IA et automatisation en entreprise",
+    legacyName: "IA en entreprise",
     short: "IA en entreprise",
     slug: "ia-en-entreprise",
     color: "#2E7D5B",
-    description: "Audit IA, AI Act, vendre des agents IA aux entreprises.",
+    cube: "IA générative, Automatisations & agents IA, Gestion de projet IA",
+    description: "Agents IA, audit, AI Act, formation des équipes.",
     metaDescription:
-      "Audit IA, AI Act 2026, agents IA : comment les entreprises adoptent l'IA, et comment leur vendre des automatisations quand on est product builder.",
+      "Agents IA, automatisations, audit, AI Act, formation des équipes : comment une entreprise tire vraiment profit de l'IA en 2026, chiffres sourcés.",
   },
   {
-    name: "Growth & marketing",
+    name: "Growth marketing avec l'IA",
+    legacyName: "Growth & marketing",
     short: "Growth",
     slug: "growth-marketing",
     color: "#D99A1C",
-    description: "Contenu LinkedIn, positionnement, acquisition.",
+    cube: "Formation Growth Marketer IA · titre RNCP niveau 6",
+    description: "Positionnement, LinkedIn, prospection, visibilité dans Google et les IA.",
     metaDescription:
-      "Contenu LinkedIn, positionnement, prospection avec l'IA : les bases de l'acquisition pour un freelance ou une startup qui se lance.",
+      "Positionnement, LinkedIn, prospection, visibilité dans Google et les IA : le growth marketing avec l'IA, par un commercial devenu product builder.",
   },
   {
-    name: "Financement",
+    name: "Financer sa formation IA",
+    legacyName: "Financement",
     short: "Financement",
     slug: "financement",
     color: "#8A5A9E",
-    description: "CPF, France Travail, OPCO : ce qui a changé en 2026.",
+    cube: "CPF, France Travail, employeur, alternance",
+    description: "CPF, France Travail, alternance : ce qui a changé en 2026.",
     metaDescription:
-      "CPF, France Travail, OPCO : ce qui a changé en 2026 pour financer une formation IA ou no-code, avec les montants et les démarches.",
+      "CPF, France Travail, employeur, alternance : comment financer une formation IA en 2026, les règles qui ont changé et combien il reste à payer.",
   },
 ] as const;
 
 export type Category = (typeof CATEGORIES)[number];
 
-/** Categories shown in the top navigation (kept short so the header stays on one line). */
-export const NAV_CATEGORIES = CATEGORIES.filter((c) => c.slug !== "growth-marketing");
+/** Categories shown in the top navigation: all five, by their short name. */
+export const NAV_CATEGORIES = CATEGORIES;
 
+/** Matches the current name or the Airtable option still in use (`legacyName`). */
 export function categoryByName(name: string | undefined | null): Category | undefined {
-  return CATEGORIES.find((c) => c.name === name);
+  return CATEGORIES.find((c) => c.name === name || c.legacyName === name);
 }
 export function categoryBySlug(slug: string): Category | undefined {
   return CATEGORIES.find((c) => c.slug === slug);
@@ -269,6 +283,8 @@ export function pageHead(opts: {
   path: string;
   image?: string;
   type?: "website" | "article";
+  /** Keeps the page reachable but out of search engines (service pages, plan of 07/12/2026). */
+  noindex?: boolean;
 }) {
   const url = absUrl(opts.path);
   const image = opts.image ?? ogImageFor();
@@ -289,6 +305,7 @@ export function pageHead(opts: {
       { name: "twitter:title", content: opts.title },
       { name: "twitter:description", content: opts.description },
       { name: "twitter:image", content: image },
+      ...(opts.noindex ? [{ name: "robots", content: "noindex, follow" }] : []),
     ],
     links: [{ rel: "canonical", href: url }],
   };

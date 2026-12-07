@@ -2,7 +2,8 @@
 // Airtable is the single source of truth: articles, partner links, the logbook
 // ("Carnet de bord") and the author's personal facts ("Mon parcours").
 import { isLive } from "./schedule";
-import { categoryByName } from "./site";
+import { categoryByName, categoryBySlug } from "./site";
+import { rubriqueOfArticle } from "./category-guides";
 import { youtubeId } from "./video";
 
 const BASE_ID = "app6gtf0nc4rI82yH";
@@ -120,15 +121,21 @@ export async function getPublishedArticles(): Promise<ArticleRecord[]> {
     )
     .map((r) => {
       const f = r.fields;
-      const category = str(f["Catégorie"]);
+      // The rubrique's reading order (category-guides.ts) wins over the Airtable « Catégorie », so an
+      // article moved to another rubrique shows there before Airtable is updated.
+      const slug = str(f["Slug"]);
+      const rubrique = rubriqueOfArticle(slug);
+      const cat =
+        (rubrique ? categoryBySlug(rubrique) : undefined) ?? categoryByName(str(f["Catégorie"]));
+      const category = cat?.name ?? str(f["Catégorie"]);
       const content = str(f["Contenu"]);
       const publishedAt = str(f["Publié le"]) || null;
       return {
         id: r.id,
         title: str(f["Titre"]),
-        slug: str(f["Slug"]),
+        slug,
         category,
-        categorySlug: categoryByName(category)?.slug ?? null,
+        categorySlug: cat?.slug ?? null,
         publishedAt,
         updatedAt: str(f["Mis à jour le"]) || publishedAt,
         metaTitle: str(f["Meta title"]),

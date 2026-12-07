@@ -4,6 +4,7 @@ import type React from "react";
 import { Fragment, useState } from "react";
 
 import { ArticleCard, LinkedInIcon } from "@/components/site/Cards";
+import { Faq } from "@/components/site/Faq";
 import { PageFrame } from "@/components/site/SiteChrome";
 import { getArticle } from "@/lib/content.functions";
 import { splitForVideos, youtubeEmbed, youtubeThumb, youtubeWatch } from "@/lib/video";
@@ -435,9 +436,9 @@ function AuthorBox({ withCube }: { withCube: boolean }) {
         <p className="m-0 text-[17px] leading-[1.65] text-[#2b2823]">
           Je suis Matthieu Audineau, ingénieur BTP de formation, responsable commercial et product
           builder certifié (titre RNCP Product builder no-code, niveau 6) : j'allie les deux au
-          quotidien. Je crée des sites web et j'améliore les process des entreprises. Je ne vous dirai
-          pas quelle école de formation IA choisir : je partage de l'information et mon parcours pour
-          que vous décidiez vous-même.
+          quotidien. Je crée des sites web et j'améliore les process des entreprises. Je ne vous
+          dirai pas quelle école de formation IA choisir : je partage de l'information et mon
+          parcours pour que vous décidiez vous-même.
         </p>
         <div className="flex flex-wrap gap-x-6 gap-y-1">
           <Link to="/a-propos" className="py-1.5 text-[15px] font-semibold">
@@ -492,36 +493,6 @@ function AuthorBox({ withCube }: { withCube: boolean }) {
         Mon profil LinkedIn →
       </a>
     </aside>
-  );
-}
-
-function Faq({ items }: { items: { question: string; answerHtml: string }[] }) {
-  return (
-    <section aria-labelledby="faq" className="flex flex-col gap-3">
-      <h2 id="faq" className="m-0 mb-2 text-[31px]">
-        Questions fréquentes
-      </h2>
-      {/* Native <details>: every answer is in the HTML and readable without JavaScript. */}
-      {items.map((f, i) => (
-        <details
-          key={f.question}
-          open={i === 0}
-          className="group bg-sheet shadow-[0_6px_16px_-12px_rgb(31_29_26/0.4)]"
-        >
-          <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between gap-4 px-5 py-4 text-left text-base font-semibold text-ink [&::-webkit-details-marker]:hidden">
-            <h3 className="m-0 font-sans text-base font-semibold tracking-normal">{f.question}</h3>
-            <span aria-hidden="true" className="font-hand text-3xl leading-none text-accent-ink">
-              <span className="group-open:hidden">+</span>
-              <span className="hidden group-open:inline">−</span>
-            </span>
-          </summary>
-          <div
-            className="prose-article prose-compact px-5 pb-5 text-ink-soft"
-            dangerouslySetInnerHTML={{ __html: f.answerHtml }}
-          />
-        </details>
-      ))}
-    </section>
   );
 }
 

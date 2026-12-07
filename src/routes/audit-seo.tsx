@@ -109,6 +109,7 @@ export const Route = createFileRoute("/audit-seo")({
       description:
         "Gagnez des positions sur Google et dans les réponses des IA : audit de votre site, rapport noté sur 100, plan d'action priorisé et 45 minutes de visio.",
       path: PATH,
+      noindex: true,
     });
     return {
       ...head,

@@ -30,14 +30,8 @@ export const Route = createFileRoute("/llms.txt")({
           "## À propos",
           "",
           `- [Qui écrit ce guide](${absUrl("/a-propos")})`,
-          `- [Simulateur ROI de l'automatisation](${absUrl("/simulateur-roi")})`,
           `- [Ce que j'ai construit : études de cas no-code et IA](${absUrl("/realisations")})`,
-          `- [Contact : audit, rédaction, automatisation, site web](${absUrl("/contact")})`,
-          `- [Tuto : Créer des shorts automatiquement pour les réseaux sociaux](${absUrl("/tuto-shorts")})`,
-          `- [Audit SEO, AEO et GEO de votre site, fait par l'auteur](${absUrl("/audit-seo")})`,
-          `- [Automatisation de tâches pour indépendants et PME, sur devis](${absUrl("/automatisation")})`,
-          `- [Création de site web pour artisans et TPE, maquette gratuite](${absUrl("/creation-site-web")})`,
-          `- [Skill Claude « Rédiger des articles pour être référencé sur Google et ChatGPT » (SEO / AEO / GEO), qui aide l'auteur à écrire et auditer ce guide](${absUrl("/skill-seo-aeo-geo")})`,
+          `- [Contact](${absUrl("/contact")})`,
           "",
         );
         return new Response(lines.join("\n"), {

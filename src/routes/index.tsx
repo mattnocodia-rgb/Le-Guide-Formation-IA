@@ -58,21 +58,10 @@ export const Route = createFileRoute("/")({
 /** Pillar page on CPF funding, linked from the hero so it gets the home page's internal link. */
 const CPF_GUIDE_SLUG = "formation-ia-cpf-2026";
 
-/** Programme cards reuse the colour of the matching guide section, plus a short label. */
-const PROGRAMME_STYLE: Record<string, { color: string; eyebrow: string }> = {
-  ia: { color: "#E2583E", eyebrow: "Formation · IA générative" },
-  automatisation: { color: "#1E3A5F", eyebrow: "Formation · Automatisation" },
-  "dev-ia": { color: "#1E3A5F", eyebrow: "Formation · Développement" },
-  "seo-geo": { color: "#D99A1C", eyebrow: "Formation · SEO & GEO" },
-  growth: { color: "#D99A1C", eyebrow: "Formation · Growth" },
-  acquisition: { color: "#D99A1C", eyebrow: "Formation · Acquisition" },
-  general: { color: "var(--ink)", eyebrow: "Catalogue 2026" },
-};
-
 const r = (deg: string) => ({ "--r": deg }) as React.CSSProperties;
 
 function Home() {
-  const { articles, carnet, reco, programmes, photoUrl, totalArticles, startGuide, keyGuides } =
+  const { articles, carnet, reco, photoUrl, totalArticles, startGuide, keyGuides } =
     Route.useLoaderData();
 
   return (
@@ -119,12 +108,52 @@ function Home() {
               </Link>
             ) : null}
             <a href="#sujets" className="py-3 font-semibold">
-              Explorer les sujets →
+              Choisir ma voie →
             </a>
           </div>
         </div>
 
         <HeroVisual photoUrl={photoUrl} />
+      </section>
+
+      {/* Les 5 voies : one rubrique per École Cube programme (plan of 07/12/2026) */}
+      <section
+        id="sujets"
+        aria-labelledby="cat-titre"
+        className="container-wide flex scroll-mt-6 flex-col gap-7 pb-20"
+      >
+        <div className="flex flex-col gap-2">
+          <p className="note m-0 -rotate-1 self-start text-[24px]">par où commencer ?</p>
+          <h2 id="cat-titre" className="m-0 text-[clamp(30px,3.2vw,38px)]">
+            Les 5 voies pour se former à l'IA
+          </h2>
+          <p className="m-0 max-w-[680px] text-lg leading-relaxed text-ink-soft">
+            Chaque voie correspond à une formation de l'École Cube : le métier ou la compétence, la
+            formation, mon expérience et les guides dans l'ordre de lecture.
+          </p>
+        </div>
+        <div className="grid grid-cols-[repeat(auto-fit,minmax(210px,1fr))] gap-5">
+          {CATEGORIES.map((c, i) => (
+            <Link
+              key={c.slug}
+              to="/categorie/$slug"
+              params={{ slug: c.slug }}
+              className="sheet tilt flex min-h-[210px] flex-col justify-between gap-5 border-t-[6px] p-5 text-ink no-underline"
+              style={{ ...r(tiltFor(i)), borderTopColor: c.color }}
+            >
+              <span className="font-hand text-[26px] font-semibold text-muted-foreground">
+                voie n° {i + 1}
+              </span>
+              <span className="flex flex-col gap-2">
+                <span className="font-serif text-xl leading-[1.15] font-extrabold">{c.name}</span>
+                <span className="text-sm leading-snug text-muted-foreground">{c.description}</span>
+                <span className="text-[13px] leading-snug font-semibold text-ink-soft">
+                  {c.cube}
+                </span>
+              </span>
+            </Link>
+          ))}
+        </div>
       </section>
 
       {/* Qui écrit */}
@@ -148,9 +177,9 @@ function Home() {
           <div className="flex flex-[2_1_480px] flex-col gap-4 text-lg leading-[1.7] text-[#3a362f] md:text-[19px]">
             <p className="m-0">
               Ingénieur BTP de formation et commercial expérimenté, je suis certifié Product builder
-              no-code par l'École Cube (titre RNCP niveau 6). L'école m'a ouvert les portes d'un
-              monde que je n'aurais jamais imaginé explorer, et m'a appris une méthode qui a fait de
-              moi un expert en automatisation.{" "}
+              no-code par l'École Cube (titre RNCP39108, niveau 6, obtenu en septembre 2025).
+              L'école m'a ouvert les portes d'un monde que je n'aurais jamais imaginé explorer, et
+              m'a appris une méthode qui a fait de moi un expert en automatisation.{" "}
               <Link
                 to="/$slug"
                 params={{ slug: "bootcamp-product-builder-retour-experience" }}
@@ -182,6 +211,59 @@ function Home() {
           </div>
         </div>
       </section>
+
+      {/* Guides essentiels */}
+      {keyGuides.length > 0 ? (
+        <section aria-labelledby="essentiels" className="container-wide flex flex-col gap-7 pt-20">
+          <div className="flex flex-col gap-2">
+            <p className="note m-0 -rotate-1 self-start text-[24px]">les plus utiles</p>
+            <h2 id="essentiels" className="m-0 text-[clamp(30px,3.2vw,38px)]">
+              Les guides essentiels
+            </h2>
+          </div>
+          <div
+            className="sheet relative max-w-[920px] px-6 pt-8 pb-4 md:px-10"
+            style={r("-0.3deg")}
+          >
+            <div aria-hidden="true" className="tape tape-yellow top-[-10px] left-10 -rotate-2" />
+            <ol className="m-0 list-none p-0">
+              {keyGuides.map((a, i) => (
+                <li
+                  key={a.slug}
+                  className="relative flex gap-5 border-b border-dashed border-rule py-5 last:border-b-0 md:gap-8"
+                >
+                  <span
+                    aria-hidden="true"
+                    className="font-hand w-10 shrink-0 text-[46px] leading-none font-semibold text-accent md:w-12"
+                  >
+                    {i + 1}
+                  </span>
+                  <div className="flex min-w-0 flex-col gap-1.5">
+                    <h3 className="m-0 text-[21px] leading-[1.2] md:text-[23px]">
+                      <Link
+                        to="/$slug"
+                        params={{ slug: a.slug }}
+                        className="text-ink no-underline after:absolute after:inset-0 after:content-[''] hover:underline hover:decoration-accent hover:underline-offset-4"
+                      >
+                        {a.title}
+                      </Link>
+                    </h3>
+                    {a.excerpt ? (
+                      <p className="m-0 line-clamp-2 text-base leading-relaxed text-ink-soft">
+                        {a.excerpt}
+                      </p>
+                    ) : null}
+                    <p className="m-0 text-[13px] text-muted-foreground">
+                      {a.category ? `${a.category} · ` : ""}
+                      {a.readingMinutes} min
+                    </p>
+                  </div>
+                </li>
+              ))}
+            </ol>
+          </div>
+        </section>
+      ) : null}
 
       {/* Carnet de bord */}
       {carnet.length > 0 ? (
@@ -296,161 +378,6 @@ function Home() {
           <p className="note m-0 -rotate-[1.5deg] self-start text-[25px]">
             ↑ la masterclass, c'est par là que j'aurais commencé
           </p>
-        </section>
-      ) : null}
-
-      {/* Programmes de formation */}
-      {programmes.length > 0 ? (
-        <section aria-labelledby="programmes" className="container-wide flex flex-col gap-7 pt-20">
-          <div className="flex flex-wrap items-baseline justify-between gap-2">
-            <div className="flex flex-col gap-2">
-              <p className="note m-0 -rotate-1 self-start text-[24px]">prêt à vous lancer ?</p>
-              <h2 id="programmes" className="m-0 text-[clamp(30px,3.2vw,38px)]">
-                Les formations Cube, par objectif
-              </h2>
-            </div>
-            <p className="m-0 text-[13px] text-muted-foreground">
-              Liens partenaires · programmes détaillés à télécharger
-            </p>
-          </div>
-          <ul className="m-0 grid list-none grid-cols-[repeat(auto-fill,minmax(260px,1fr))] gap-5 p-0">
-            {programmes.map((p, i) => (
-              <li key={p.url}>
-                <a
-                  href={track(p.url, "accueil")}
-                  rel="sponsored noopener"
-                  target="_blank"
-                  className={`tilt flex h-full flex-col gap-2 border-t-[6px] p-5 text-ink no-underline ${p.theme === "general" ? "postit" : "sheet"}`}
-                  style={{
-                    ...r(tiltFor(i + 2)),
-                    borderTopColor: PROGRAMME_STYLE[p.theme]?.color ?? "var(--ink)",
-                  }}
-                >
-                  <span className="text-[11px] font-bold uppercase tracking-[0.08em] text-muted-foreground">
-                    {PROGRAMME_STYLE[p.theme]?.eyebrow ?? "Formation Cube"}
-                  </span>
-                  <span className="font-serif text-[20px] leading-[1.2] font-extrabold">
-                    {p.title}
-                  </span>
-                  <span className="text-sm leading-normal text-ink-soft">{p.description}</span>
-                  <span className="mt-auto self-start rounded-sm border-2 border-ink px-3 py-1.5 text-sm font-bold text-ink">
-                    Voir le programme ↗
-                  </span>
-                </a>
-              </li>
-            ))}
-          </ul>
-        </section>
-      ) : null}
-
-      {/* Réalisations et choix entre prestation et formation */}
-      <section aria-labelledby="outils" className="container-wide pt-20">
-        <div
-          className="sheet tilt flex flex-wrap items-center justify-between gap-6 p-7 shadow-[var(--shadow-card)] md:p-9"
-          style={r("-0.4deg")}
-        >
-          <div className="flex max-w-[620px] flex-col gap-2">
-            <p className="note m-0 -rotate-1 self-start text-[24px]">mes réalisations</p>
-            <h2 id="outils" className="m-0 text-[clamp(28px,3vw,36px)] leading-[1.1]">
-              Ce que j'ai construit
-            </h2>
-            <p className="m-0 text-[17px] leading-relaxed text-ink-soft">
-              Applications, sites web, audits et automatisations : découvrez mes projets concrets.
-              Vous pouvez me confier un besoin similaire, ou vous former avec l'École Cube pour
-              apprendre à le faire vous-même.
-            </p>
-          </div>
-          <div className="flex flex-wrap items-center gap-5">
-            <Link to="/realisations" className="btn-ink">
-              Découvrir mes réalisations
-            </Link>
-            <Link to="/contact" className="py-3 font-semibold">
-              Me parler de votre projet →
-            </Link>
-          </div>
-        </div>
-      </section>
-
-      {/* Catégories */}
-      <section
-        id="sujets"
-        aria-labelledby="cat-titre"
-        className="container-wide flex scroll-mt-6 flex-col gap-7 pt-20"
-      >
-        <h2 id="cat-titre" className="m-0 text-[clamp(30px,3.2vw,38px)]">
-          Par où commencer ?
-        </h2>
-        <div className="grid grid-cols-[repeat(auto-fit,minmax(200px,1fr))] gap-5">
-          {CATEGORIES.map((c, i) => (
-            <Link
-              key={c.slug}
-              to="/categorie/$slug"
-              params={{ slug: c.slug }}
-              className="sheet tilt flex min-h-[170px] flex-col justify-between gap-6 border-t-[6px] p-5 text-ink no-underline"
-              style={{ ...r(tiltFor(i)), borderTopColor: c.color }}
-            >
-              <span className="font-hand text-[26px] font-semibold text-muted-foreground">
-                n° {i + 1}
-              </span>
-              <span className="flex flex-col gap-2">
-                <span className="font-serif text-xl leading-[1.15] font-extrabold">{c.name}</span>
-                <span className="text-sm leading-snug text-muted-foreground">{c.description}</span>
-              </span>
-            </Link>
-          ))}
-        </div>
-      </section>
-
-      {/* Guides essentiels */}
-      {keyGuides.length > 0 ? (
-        <section aria-labelledby="essentiels" className="container-wide flex flex-col gap-7 pt-20">
-          <div className="flex flex-col gap-2">
-            <p className="note m-0 -rotate-1 self-start text-[24px]">les plus utiles</p>
-            <h2 id="essentiels" className="m-0 text-[clamp(30px,3.2vw,38px)]">
-              Les guides essentiels
-            </h2>
-          </div>
-          <div
-            className="sheet relative max-w-[920px] px-6 pt-8 pb-4 md:px-10"
-            style={r("-0.3deg")}
-          >
-            <div aria-hidden="true" className="tape tape-yellow top-[-10px] left-10 -rotate-2" />
-            <ol className="m-0 list-none p-0">
-              {keyGuides.map((a, i) => (
-                <li
-                  key={a.slug}
-                  className="relative flex gap-5 border-b border-dashed border-rule py-5 last:border-b-0 md:gap-8"
-                >
-                  <span
-                    aria-hidden="true"
-                    className="font-hand w-10 shrink-0 text-[46px] leading-none font-semibold text-accent md:w-12"
-                  >
-                    {i + 1}
-                  </span>
-                  <div className="flex min-w-0 flex-col gap-1.5">
-                    <h3 className="m-0 text-[21px] leading-[1.2] md:text-[23px]">
-                      <Link
-                        to="/$slug"
-                        params={{ slug: a.slug }}
-                        className="text-ink no-underline after:absolute after:inset-0 after:content-[''] hover:underline hover:decoration-accent hover:underline-offset-4"
-                      >
-                        {a.title}
-                      </Link>
-                    </h3>
-                    {a.excerpt ? (
-                      <p className="m-0 line-clamp-2 text-base leading-relaxed text-ink-soft">
-                        {a.excerpt}
-                      </p>
-                    ) : null}
-                    <p className="m-0 text-[13px] text-muted-foreground">
-                      {a.category ? `${a.category} · ` : ""}
-                      {a.readingMinutes} min
-                    </p>
-                  </div>
-                </li>
-              ))}
-            </ol>
-          </div>
         </section>
       ) : null}
 

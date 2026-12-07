@@ -197,6 +197,7 @@ export const Route = createFileRoute("/skill-seo-aeo-geo")({
       description:
         "Le skill Claude qui écrit vos articles de blog pour être trouvé sur Google et cité par ChatGPT, et vérifie ceux déjà en ligne. Sans code ni abonnement.",
       path: PATH,
+      noindex: true,
     });
     return {
       ...head,
