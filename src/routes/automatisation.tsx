@@ -80,6 +80,7 @@ export const Route = createFileRoute("/automatisation")({
       description:
         "Relances, saisies, e-mails, documents : j'automatise la tâche répétitive qui vous fait perdre du temps, avec les outils que vous utilisez déjà.",
       path: PATH,
+      noindex: true,
     });
     return {
       ...head,

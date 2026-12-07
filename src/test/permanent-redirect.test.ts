@@ -18,6 +18,17 @@ describe("Permanent public redirects", () => {
       "/automatisation",
     );
   });
+  it("sends the three merged articles to the article that took over their content", () => {
+    expect(
+      permanentRedirectLocation(new URL("https://example.com/contrat-freelance-product-builder")),
+    ).toBe("/product-builder-freelance");
+    expect(
+      permanentRedirectLocation(new URL("https://example.com/metiers-que-ia-ne-remplacera-pas/")),
+    ).toBe("/metiers-ia-sans-coder");
+    expect(
+      permanentRedirectLocation(new URL("https://example.com/acquisition-closing-startup?x=1")),
+    ).toBe("/prospection-commerciale-ia?x=1");
+  });
   it("leaves the destination and the home page untouched", () => {
     expect(permanentRedirectLocation(new URL("https://example.com/realisations"))).toBeNull();
     expect(permanentRedirectLocation(new URL("https://example.com/"))).toBeNull();

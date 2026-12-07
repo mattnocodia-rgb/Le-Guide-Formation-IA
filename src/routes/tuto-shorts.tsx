@@ -83,6 +83,7 @@ export const Route = createFileRoute("/tuto-shorts")({
       description:
         "Un skill Claude et un tuto pas à pas pour transformer un article en short vertical : script, voix off et animation, sans tournage ni montage.",
       path: PATH,
+      noindex: true,
     });
     return {
       ...head,

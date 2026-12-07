@@ -28,7 +28,12 @@ const DESCRIPTION =
 
 export const Route = createFileRoute("/simulateur-roi")({
   head: () => {
-    const head = pageHead({ title: TITLE, description: DESCRIPTION, path: "/simulateur-roi" });
+    const head = pageHead({
+      title: TITLE,
+      description: DESCRIPTION,
+      path: "/simulateur-roi",
+      noindex: true,
+    });
     return {
       ...head,
       scripts: [

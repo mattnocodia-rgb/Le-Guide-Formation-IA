@@ -154,6 +154,7 @@ export const Route = createFileRoute("/creation-site-web")({
       description:
         "Je prépare gratuitement la maquette de votre site, vous la corrigez vous-même et vous ne payez que si elle vous plaît : 690 € ou 990 €, tout à votre nom, sans abonnement.",
       path: PATH,
+      noindex: true,
     });
     return {
       ...head,
