@@ -49,16 +49,6 @@ export function SiteHeader({
               </Link>
             );
           })}
-          <Link
-            to="/realisations"
-            activeProps={{
-              className:
-                "py-2.5 font-semibold text-ink underline decoration-accent decoration-[3px] underline-offset-8",
-            }}
-            inactiveProps={{ className: "py-2.5 text-ink-soft no-underline hover:text-ink" }}
-          >
-            Ce que j'ai construit
-          </Link>
           {ressources ? (
             <a
               href={track(ressources.url, "entete")}
@@ -108,9 +98,6 @@ export function SiteFooter({
             ))}
           </nav>
           <nav aria-label="Pied de page" className="flex flex-col gap-2">
-            <Link to="/realisations" className="text-[#d8d1c2] no-underline hover:text-paper">
-              Ce que j'ai construit
-            </Link>
             <Link to="/a-propos" className="text-[#d8d1c2] no-underline hover:text-paper">
               À propos
             </Link>
