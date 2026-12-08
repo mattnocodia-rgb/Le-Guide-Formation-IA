@@ -4,6 +4,7 @@ import type React from "react";
 import { useEffect, useState } from "react";
 
 import { ArticleCard, LinkedInIcon } from "@/components/site/Cards";
+import { AdvisorWatermark, WhatsAppWatermark } from "@/components/site/CardWatermarks";
 import { PageFrame } from "@/components/site/SiteChrome";
 import { getHomeData } from "@/lib/content.functions";
 import {
@@ -301,9 +302,11 @@ function Home() {
                   href={track(c.url, "accueil")}
                   rel="sponsored noopener"
                   target="_blank"
-                  className={`tilt flex min-h-[200px] flex-col gap-3 p-6 no-underline shadow-[var(--shadow-card)] ${tone}`}
+                  className={`tilt relative isolate flex min-h-[200px] flex-col gap-3 overflow-hidden p-6 no-underline shadow-[var(--shadow-card)] ${tone}`}
                   style={r(tiltFor(i + 1))}
                 >
+                  {i > 0 && c.type === "communaute" ? <WhatsAppWatermark /> : null}
+                  {i > 0 && c.type === "rdv" ? <AdvisorWatermark /> : null}
                   {c.type === "replay" || c.type === "evenement" ? (
                     <span className="flex items-center gap-3">
                       {c.date ? (
