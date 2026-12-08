@@ -237,10 +237,7 @@ function AutomatisationPage() {
             Je suis responsable commercial en entreprise et product builder certifié no-code et IA
             (RNCP niveau 6). Les automatisations que je propose, je les ai d'abord construites et
             utilisées au quotidien avec mon équipe.{" "}
-            <Link to="/realisations" hash="en-entreprise">
-              Voir ce que j'ai automatisé en entreprise
-            </Link>
-            .
+            <Link to="/realisations">Voir ce que j'ai automatisé en entreprise</Link>.
           </p>
           <p>
             Vous hésitez entre deux outils ? Mon comparatif{" "}

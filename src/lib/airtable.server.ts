@@ -364,7 +364,7 @@ export async function getRealisationVideo(
       return null;
     }
     const rec = (await res.json()) as AirtableRecord;
-    if (rec.fields["Visible"] !== true) return null;
+    if (!visibleHere(rec.fields)) return null;
     const v = firstVideo(rec.fields["Vidéo"]);
     return v?.url ? { url: v.url, type: v.type || "video/mp4" } : null;
   } catch (e) {
@@ -373,11 +373,19 @@ export async function getRealisationVideo(
   }
 }
 
-/** Case studies for /realisations. Only rows ticked "Visible" with a project name are shown. */
+/**
+ * Visibility checkbox of this site in the Réalisations table (optimatt.fr has its own). Read
+ * without a formula so the column can be renamed (« Visible » → « Visible formation-ia ») safely.
+ */
+function visibleHere(fields: Record<string, unknown>) {
+  return fields["Visible formation-ia"] === true || fields["Visible"] === true;
+}
+
+/** Case studies for /realisations: rows ticked visible on formation-ia with a project name. */
 export async function getRealisations(): Promise<Realisation[]> {
-  const records = await fetchAll(TABLES.realisations, { filterByFormula: "{Visible}" });
+  const records = await fetchAll(TABLES.realisations);
   return records
-    .filter((r) => r.fields["Visible"] === true && str(r.fields["Projet"]))
+    .filter((r) => visibleHere(r.fields) && str(r.fields["Projet"]))
     .sort((a, b) => Number(a.fields["Ordre"] ?? 999) - Number(b.fields["Ordre"] ?? 999))
     .map((r) => ({
       id: r.id,
