@@ -61,7 +61,7 @@ function Terms() {
             </li>
             <li>
               <strong>
-                L'<Link to="/audit-seo">audit de site web</Link>
+                L'<a href="https://optimatt.fr/audit-seo">audit de site web</a>
               </strong>{" "}
               : une prestation de service comprenant un rapport écrit au format PDF et une visio de
               restitution de 45 minutes (articles 10 à 13).
