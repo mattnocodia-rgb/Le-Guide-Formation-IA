@@ -14,8 +14,19 @@ describe("Permanent public redirects", () => {
     ).toBe("/realisations?utm_source=email");
   });
   it("keeps the existing slash normalization", () => {
+    expect(permanentRedirectLocation(new URL("https://example.com/realisations/"))).toBe(
+      "/realisations",
+    );
+  });
+  it("sends the service pages to optimatt.fr in one hop, query string included", () => {
     expect(permanentRedirectLocation(new URL("https://example.com/automatisation/"))).toBe(
-      "/automatisation",
+      "https://optimatt.fr/automatisation",
+    );
+    expect(permanentRedirectLocation(new URL("https://example.com/creation-site-web"))).toBe(
+      "https://optimatt.fr/creation-site-web",
+    );
+    expect(permanentRedirectLocation(new URL("https://example.com/audit-seo?utm_source=x"))).toBe(
+      "https://optimatt.fr/audit-seo?utm_source=x",
     );
   });
   it("sends the three merged articles to the article that took over their content", () => {

@@ -310,7 +310,7 @@ function SkillPage() {
           "Vous n'avez pas de compte Claude.",
           <>
             Vous ne voulez pas toucher au texte vous-même : l'
-            <a href="/audit-seo" className="underline">
+            <a href="https://optimatt.fr/audit-seo" className="underline">
               audit personnalisé
             </a>{" "}
             est alors plus adapté.
@@ -507,9 +507,9 @@ function SkillPage() {
             audit SEO de votre site, ou tout simplement par un premier échange.
           </p>
           <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-3">
-            <Link to="/audit-seo" className="btn-ink">
+            <a href="https://optimatt.fr/audit-seo" className="btn-ink">
               Voir l'audit SEO
-            </Link>
+            </a>
             <Link to="/contact" search={{ besoin: "redaction" }} className="py-2 font-semibold">
               Me contacter →
             </Link>

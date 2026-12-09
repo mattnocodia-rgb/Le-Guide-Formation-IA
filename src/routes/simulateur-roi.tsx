@@ -55,7 +55,11 @@ export const Route = createFileRoute("/simulateur-roi")({
 });
 
 const eur = (n: number) =>
-  new Intl.NumberFormat("fr-FR", { style: "currency", currency: "EUR", maximumFractionDigits: 0 }).format(n);
+  new Intl.NumberFormat("fr-FR", {
+    style: "currency",
+    currency: "EUR",
+    maximumFractionDigits: 0,
+  }).format(n);
 
 const field =
   "w-full rounded-md border border-rule bg-paper px-3 py-2 text-[16px] text-ink outline-none focus:border-accent focus:ring-2 focus:ring-accent/30";
@@ -95,7 +99,8 @@ function SimulateurRoi() {
     complexity: "moyen",
     toolCostMonthly: 29,
   });
-  const set = <K extends keyof RoiInput>(k: K, v: RoiInput[K]) => setInput((p) => ({ ...p, [k]: v }));
+  const set = <K extends keyof RoiInput>(k: K, v: RoiInput[K]) =>
+    setInput((p) => ({ ...p, [k]: v }));
   const r = useMemo(() => computeRoi(input), [input]);
 
   const roiLabel = Number.isFinite(r.roiMonths)
@@ -141,7 +146,12 @@ function SimulateurRoi() {
                   ))}
                 </select>
               </div>
-              <NumberField id="vol" label="Nombre de fois" value={input.volume} onChange={(n) => set("volume", n)} />
+              <NumberField
+                id="vol"
+                label="Nombre de fois"
+                value={input.volume}
+                onChange={(n) => set("volume", n)}
+              />
               <NumberField
                 id="min"
                 label="Minutes par tâche"
@@ -186,14 +196,18 @@ function SimulateurRoi() {
               <div className="flex flex-col gap-3 text-[18px] leading-relaxed text-ink">
                 <p className="m-0">
                   Si je réalise cette automatisation, vous gagnerez environ{" "}
-                  <strong className="text-accent-ink">{Math.round(r.hoursPerYear)} heures</strong> par
-                  an.
+                  <strong className="text-accent-ink">{Math.round(r.hoursPerYear)} heures</strong>{" "}
+                  par an.
                 </p>
                 <p className="m-0">
                   Le coût estimé est de{" "}
-                  <strong className="text-accent-ink">{eur(r.buildCost + input.toolCostMonthly * 12)}</strong>{" "}
+                  <strong className="text-accent-ink">
+                    {eur(r.buildCost + input.toolCostMonthly * 12)}
+                  </strong>{" "}
                   la 1ère année, puis{" "}
-                  <strong className="text-accent-ink">{eur(Math.max(0, input.toolCostMonthly) * 12)}</strong>{" "}
+                  <strong className="text-accent-ink">
+                    {eur(Math.max(0, input.toolCostMonthly) * 12)}
+                  </strong>{" "}
                   les années suivantes, au lieu de{" "}
                   <strong className="text-accent-ink">{eur(r.humanAnnualCost)}</strong> par an en
                   restant sur votre process manuel actuel !
@@ -203,8 +217,8 @@ function SimulateurRoi() {
                 </p>
               </div>
               <p className="m-0 mt-4 font-serif text-[22px] font-bold text-ink">
-                Soit <span className="text-accent-ink">{eur(r.fiveYearSavings)}</span> de gagnés sur 5
-                ans !
+                Soit <span className="text-accent-ink">{eur(r.fiveYearSavings)}</span> de gagnés sur
+                5 ans !
               </p>
             </div>
             <div className="rounded-lg border border-rule p-4">
@@ -214,11 +228,29 @@ function SimulateurRoi() {
                   <LineChart data={r.months}>
                     <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="var(--rule)" />
                     <XAxis dataKey="month" stroke="var(--ink-soft)" fontSize={12} />
-                    <YAxis stroke="var(--ink-soft)" fontSize={12} tickFormatter={(v: number) => `${Math.round(v / 1000)}k€`} />
+                    <YAxis
+                      stroke="var(--ink-soft)"
+                      fontSize={12}
+                      tickFormatter={(v: number) => `${Math.round(v / 1000)}k€`}
+                    />
                     <Tooltip formatter={(v: number) => eur(v)} />
                     <Legend />
-                    <Line type="monotone" dataKey="manuel" name="Manuel" stroke="var(--ink)" strokeWidth={2} dot={false} />
-                    <Line type="monotone" dataKey="automatise" name="Automatisé" stroke="var(--accent)" strokeWidth={2} dot={false} />
+                    <Line
+                      type="monotone"
+                      dataKey="manuel"
+                      name="Manuel"
+                      stroke="var(--ink)"
+                      strokeWidth={2}
+                      dot={false}
+                    />
+                    <Line
+                      type="monotone"
+                      dataKey="automatise"
+                      name="Automatisé"
+                      stroke="var(--accent)"
+                      strokeWidth={2}
+                      dot={false}
+                    />
                   </LineChart>
                 </ResponsiveContainer>
               </div>
@@ -297,10 +329,10 @@ function SimulateurRoi() {
 
           <h2>Automatiser seul ou se faire accompagner ?</h2>
           <p>
-            Une automatisation simple entre deux outils se monte souvent seul avec Make ou n8n.
-            Dès qu'il y a plusieurs étapes, des conditions ou de l'IA, un accompagnement fait gagner
-            du temps et évite les scénarios fragiles : découvrez comment fonctionne{" "}
-            <Link to="/automatisation">l'accompagnement sur mesure</Link>.
+            Une automatisation simple entre deux outils se monte souvent seul avec Make ou n8n. Dès
+            qu'il y a plusieurs étapes, des conditions ou de l'IA, un accompagnement fait gagner du
+            temps et évite les scénarios fragiles : découvrez comment fonctionne{" "}
+            <a href="https://optimatt.fr/automatisation">l'accompagnement sur mesure</a>.
           </p>
         </div>
 
@@ -309,9 +341,9 @@ function SimulateurRoi() {
           <p className="note m-0 text-[24px]">besoin d'un coup de main ?</p>
           <p className="m-0 mt-2 text-[17px] leading-relaxed text-ink">
             Je réalise aussi des{" "}
-            <Link to="/automatisation">prestations d'automatisation</Link> : j'identifie avec vous les tâches à
-            automatiser, puis je mets en place les scénarios. Écrivez-moi à{" "}
-            <a href="mailto:contact@optimatt.fr">contact@optimatt.fr</a> ou sur{" "}
+            <a href="https://optimatt.fr/automatisation">prestations d'automatisation</a> :
+            j'identifie avec vous les tâches à automatiser, puis je mets en place les scénarios.
+            Écrivez-moi à <a href="mailto:contact@optimatt.fr">contact@optimatt.fr</a> ou sur{" "}
             <a href={LINKEDIN_URL} target="_blank" rel="noopener">
               LinkedIn
             </a>
