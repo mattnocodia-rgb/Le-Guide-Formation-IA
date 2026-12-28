@@ -75,7 +75,7 @@ Pas de couleur écrite en dur dans une page : utiliser ces noms. Pas de texte en
 - **Questions fréquentes :** composant `Faq`, toutes repliées au départ.
 - **Itinéraire d'une rubrique :** 9 étapes au plus (`PARCOURS_MAX`). Les guides classés à la main d'abord, puis les nouveaux, du plus ancien au plus récent. Le reste va dans « Les autres guides de la rubrique ».
 - **Bloc auteur :** la photo de Matthieu à côté du texte.
-- **Cartes d'outils :** le logo de la marque en filigrane ; un pictogramme simple si ce n'est pas une marque.
+- **Cartes d'outils :** le logo de la marque en filigrane ; un pictogramme simple si ce n'est pas une marque. Dans « Réalisations », le dessin en filigrane est toujours gris, quelle que soit l'image.
 
 ## Accessibilité
 
