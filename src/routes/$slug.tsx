@@ -10,6 +10,8 @@ import { getArticle } from "@/lib/content.functions";
 import { splitForVideos, youtubeEmbed, youtubeThumb, youtubeWatch } from "@/lib/video";
 import {
   AUTHOR_NAME,
+  AUTHOR_PHOTO_224,
+  AUTHOR_PHOTO_224_AVIF,
   AUTHOR_PHOTO_80,
   AUTHOR_REF,
   LINKEDIN_URL,
@@ -210,7 +212,10 @@ function ArticlePage() {
             <ArticleBody html={a.html} videos={a.videos} />
 
             {a.dansMonCasHtml ? (
-              <aside aria-labelledby="mon-cas" className="encadre px-6 pt-8 pb-7 md:px-9">
+              <aside
+                aria-labelledby="mon-cas"
+                className={`teinte voie-${n} px-6 pt-8 pb-7 md:px-9`}
+              >
                 <h2 id="mon-cas" className="m-0 text-[30px]">
                   Dans mon cas
                 </h2>
@@ -332,7 +337,10 @@ function ArticlePage() {
               </nav>
             ) : null}
             {a.rdv ? (
-              <aside aria-labelledby="hesitez" className={`conseil voie-${n} lg:sticky lg:top-24`}>
+              <aside
+                aria-labelledby="hesitez"
+                className={`teinte voie-${n} p-6 lg:sticky lg:top-24`}
+              >
                 <Picto icon="tel" />
                 <h2 id="hesitez" className="m-0 mt-6 text-2xl">
                   Vous hésitez ?
@@ -402,7 +410,18 @@ const RAISONS = [
 
 function AuthorBox({ withCube }: { withCube: boolean }) {
   return (
-    <aside aria-labelledby="auteur" className="border-t-[3px] border-ink pt-6 text-lg">
+    <aside aria-labelledby="auteur" className="border-t-[3px] border-ink pt-6 text-lg sm:flow-root">
+      <picture>
+        <source srcSet={AUTHOR_PHOTO_224_AVIF} type="image/avif" />
+        <img
+          src={AUTHOR_PHOTO_224}
+          alt={AUTHOR_NAME}
+          width={150}
+          height={150}
+          loading="lazy"
+          className="mb-5 block h-[120px] w-[120px] rounded-lg border-[3px] border-ink object-cover sm:float-right sm:mb-4 sm:ml-7 sm:h-[150px] sm:w-[150px]"
+        />
+      </picture>
       <h2 id="auteur" className="m-0 mb-3 text-[26px]">
         {withCube ? "Ce que l'École Cube m'a apporté" : "L'auteur"}
       </h2>

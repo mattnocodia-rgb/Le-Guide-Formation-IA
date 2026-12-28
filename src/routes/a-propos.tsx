@@ -3,6 +3,7 @@ import { track } from "@/lib/track";
 
 import { LinkedInIcon } from "@/components/site/Cards";
 import { PRODUCTS } from "@/lib/boutique";
+import { Filigrane } from "@/components/site/Filigrane";
 import { step } from "@/components/site/Panneaux";
 import { PageFrame } from "@/components/site/SiteChrome";
 import {
@@ -305,7 +306,11 @@ function About() {
           </div>
           <ol className="m-0 mt-10 grid list-none grid-cols-1 gap-5 p-0 sm:grid-cols-2 lg:grid-cols-4">
             {MODULES.map((m, i) => (
-              <li key={m.tool} className="sheet relative flex flex-col gap-2 p-5 pt-6">
+              <li
+                key={m.tool}
+                className="sheet relative isolate flex flex-col gap-2 overflow-hidden p-5 pt-6"
+              >
+                <Filigrane nom={m.tool} />
                 <span className="text-sm font-extrabold text-accent-ink">
                   {String(i + 1).padStart(2, "0")}
                 </span>

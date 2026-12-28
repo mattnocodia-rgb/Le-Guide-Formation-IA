@@ -25,7 +25,7 @@ export type CategoryGuide = {
   };
   /** Main text, H2 as questions. */
   body: string;
-  /** Reading order: article slug and why to read it. Articles of the rubrique not listed here come after. */
+  /** Reading order: article slug and why to read it. The rubrique's other articles follow on their own. */
   parcours: { slug: string; why: string }[];
   /** « ### Question » then the answer, like the articles' FAQ field. */
   faq: string;
@@ -502,20 +502,49 @@ export function rubriqueOfArticle(slug: string): string | undefined {
   )?.[0];
 }
 
-/** Published guides of a rubrique in reading order, with the reason to read each one. */
-export function orderedParcours<T extends { slug: string }>(
+/** Longest reading order: past this, new guides go under « Les autres guides de la rubrique ». */
+export const PARCOURS_MAX = 9;
+
+type Listed = {
+  slug: string;
+  publishedAt?: string | null;
+  metaDescription?: string;
+  excerpt?: string;
+};
+
+/** First sentence of the article's description, for a guide without a hand-written reason. */
+function autoWhy(a: Listed) {
+  const text = (a.metaDescription || a.excerpt || "").trim();
+  return text.match(/^.+?[.!?…](?=\s|$)/s)?.[0] ?? text;
+}
+
+/**
+ * Published guides of a rubrique (`published` holds that rubrique only) in reading order, with the
+ * reason to read each one: the hand-ordered ones, then the others from oldest to newest, so a new
+ * guide joins at the end without moving the rest, up to PARCOURS_MAX.
+ */
+export function orderedParcours<T extends Listed>(
   categorySlug: string,
   published: T[],
 ): { why: string; article: T }[] {
   const bySlug = new Map(published.map((a) => [a.slug, a]));
-  return (CATEGORY_GUIDES[categorySlug]?.parcours ?? []).flatMap((p) => {
+  const guide = CATEGORY_GUIDES[categorySlug];
+  if (!guide) return [];
+  const chosen = guide.parcours.flatMap((p) => {
     const article = bySlug.get(p.slug);
     return article ? [{ why: p.why, article }] : [];
   });
+  const listed = new Set(guide.parcours.map((p) => p.slug));
+  const added = published
+    .filter((a) => !listed.has(a.slug))
+    .sort((a, b) => (a.publishedAt || "9999").localeCompare(b.publishedAt || "9999"))
+    .slice(0, Math.max(0, PARCOURS_MAX - chosen.length))
+    .map((article) => ({ why: autoWhy(article), article }));
+  return [...chosen, ...added];
 }
 
-/** Where a guide stands in its rubrique's reading order, and the guide to read next. */
-export function parcoursPosition<T extends { slug: string }>(
+/** Where a guide stands in its rubrique's reading order, and the guide to read next. `published`: that rubrique only. */
+export function parcoursPosition<T extends Listed>(
   categorySlug: string | null,
   slug: string,
   published: T[],

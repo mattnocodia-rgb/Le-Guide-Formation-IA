@@ -178,7 +178,7 @@ function CategoryPage() {
         {guide ? (
           <section
             aria-labelledby="formation"
-            className="rounded-lg border-[5px] border-ink px-6 pt-8 pb-7 md:px-8"
+            className={`cadre-voie voie-${n} px-6 pt-8 pb-7 md:px-8`}
           >
             <h2 id="formation" className="m-0 text-[32px]">
               La formation qui correspond
@@ -212,7 +212,7 @@ function CategoryPage() {
         ) : ressources ? (
           <section
             aria-labelledby="formation"
-            className="rounded-lg border-[5px] border-ink px-6 pt-8 pb-7 md:px-8"
+            className={`cadre-voie voie-${n} px-6 pt-8 pb-7 md:px-8`}
           >
             <h2 id="formation" className="m-0 text-[32px]">
               Les masterclass gratuites de l'École Cube

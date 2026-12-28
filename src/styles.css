@@ -501,23 +501,53 @@
     line-height: 1;
   }
 
-  /* Bloc conseiller d'un guide : la couleur de sa voie, en fond léger. La voie 3 est blanche :
-     elle prend l'encre. Le jaune de la voie 5 est clair : il en faut un peu plus. */
-  .conseil {
+  /* Blocs à la couleur d'une voie : --c la couleur, --ct le texte posé dessus, --part sa dose en
+     fond léger. La voie 3 est blanche : elle prend l'encre. Le jaune de la voie 5 est clair :
+     il en faut un peu plus. */
+  .teinte,
+  .cadre-voie {
     --c: var(--f, var(--link));
+    --ct: var(--t, #fff);
     --part: 11%;
-    padding: 1.5rem;
     border-radius: var(--radius-lg);
-    background: color-mix(in srgb, var(--c) var(--part), #fff);
   }
-  .conseil.voie-3 {
+  .teinte.voie-3,
+  .cadre-voie.voie-3 {
     --c: var(--ink);
+    --ct: #fff;
     --part: 8%;
   }
-  .conseil.voie-5 {
+  .teinte.voie-5 {
     --part: 26%;
   }
-  .conseil .picto {
+  .teinte {
+    background: color-mix(in srgb, var(--c) var(--part), #fff);
+  }
+  .cadre-voie {
+    border: 5px solid var(--c);
+  }
+  .cadre-voie .btn-ink {
+    background: var(--c);
+    color: var(--ct);
+  }
+  .cadre-voie .btn-ink:hover {
+    background: color-mix(in srgb, var(--c) 82%, #000);
+    color: var(--ct);
+  }
+
+  /* Logo en filigrane dans le coin d'une carte, derrière le texte */
+  .filigrane {
+    position: absolute;
+    right: 14px;
+    bottom: 14px;
+    z-index: -1;
+    width: 112px;
+    height: 112px;
+    color: var(--ink);
+    opacity: 0.08;
+    pointer-events: none;
+  }
+  .teinte .picto {
     outline-color: var(--c);
     background: var(--c);
   }
