@@ -1,6 +1,6 @@
 import { keepTogether } from "@/lib/site";
 
-/** Questions fréquentes, as native <details>: every answer is in the HTML, readable without JavaScript. */
+/** Questions fréquentes, folded native <details>: every answer is in the HTML, readable without JavaScript. */
 export function Faq({ items }: { items: { question: string; answerHtml: string }[] }) {
   return (
     <section aria-labelledby="faq">
@@ -8,8 +8,8 @@ export function Faq({ items }: { items: { question: string; answerHtml: string }
         Questions fréquentes
       </h2>
       <div className="border-b border-rule">
-        {items.map((f, i) => (
-          <details key={f.question} open={i === 0} className="group border-t border-rule">
+        {items.map((f) => (
+          <details key={f.question} className="group border-t border-rule">
             <summary className="flex cursor-pointer list-none items-start justify-between gap-6 pt-5 pb-4 [&::-webkit-details-marker]:hidden">
               <h3 className="m-0 text-[21px] leading-[1.3] font-extrabold tracking-normal">
                 {keepTogether(f.question)}
