@@ -41,7 +41,7 @@ function Carte({ r, lienSurImage = false }: { r: RealisationCard; lienSurImage?:
           aria-hidden="true"
           loading="lazy"
           decoding="async"
-          className="pointer-events-none absolute -right-6 -bottom-6 -z-10 h-[78%] w-[58%] object-contain object-right-bottom opacity-[0.13] select-none"
+          className="pointer-events-none absolute -right-6 -bottom-6 -z-10 h-[78%] w-[58%] object-contain object-right-bottom opacity-[0.13] grayscale select-none"
         />
       )}
       <div className="flex flex-1 flex-col p-6 md:p-7">
