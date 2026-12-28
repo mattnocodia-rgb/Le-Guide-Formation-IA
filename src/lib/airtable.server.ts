@@ -1,6 +1,7 @@
 // Server-only Airtable access. Never import from client code.
 // Airtable is the single source of truth: articles, partner links, the logbook
 // ("Carnet de bord") and the author's personal facts ("Mon parcours").
+import { markContentUnavailable } from "./content-unavailable";
 import { isLive } from "./schedule";
 import { categoryByName, categoryBySlug } from "./site";
 import { rubriqueOfArticle } from "./category-guides";
@@ -32,41 +33,128 @@ export function readToken(name = "AIRTABLE_TOKEN"): string | undefined {
   return token && token.trim() ? token.trim() : undefined;
 }
 
-async function fetchAll(
+/** Thrown when a table that a page cannot do without could not be read and no copy is known. */
+export class AirtableUnavailableError extends Error {
+  override name = "AirtableUnavailableError";
+}
+
+/** Waits before each new try; short, because a visitor is waiting for the page. */
+const RETRY_DELAYS_MS = [300, 900];
+/** After a failed read, leave Airtable alone for a moment instead of adding to its rate limit. */
+const COOLDOWN_MS = 5_000;
+/** A read older than this is considered lost (its request was cancelled): someone else takes over. */
+const FLIGHT_MAX_MS = 10_000;
+const FLIGHT_POLL_MS = 50;
+
+const inFlight = new Map<string, { at: number }>();
+const retryAt = new Map<string, number>();
+
+const sleep = (ms: number) => new Promise<void>((resolve) => setTimeout(resolve, ms));
+
+/** One page of records, tried again on a rate limit (429), a server error or a network failure. */
+async function fetchPage(url: string, token: string, table: string) {
+  for (let attempt = 0; ; attempt++) {
+    let failure: string;
+    let retryable = true;
+    try {
+      const res = await fetch(url, { headers: { Authorization: `Bearer ${token}` } });
+      if (res.ok) return (await res.json()) as { records: AirtableRecord[]; offset?: string };
+      failure = `[${res.status}]: ${await res.text()}`;
+      retryable = res.status === 429 || res.status >= 500;
+    } catch (e) {
+      failure = `: ${String(e)}`;
+    }
+    const delay = RETRY_DELAYS_MS[attempt];
+    if (!retryable || delay === undefined) {
+      throw new AirtableUnavailableError(`Airtable ${table} ${failure}`);
+    }
+    await sleep(delay);
+  }
+}
+
+async function readTable(table: string, params: Record<string, string>, token: string) {
+  const out: AirtableRecord[] = [];
+  let offset: string | undefined;
+  do {
+    const qs = new URLSearchParams({ ...params, pageSize: "100" });
+    if (offset) qs.set("offset", offset);
+    const page = await fetchPage(
+      `https://api.airtable.com/v0/${BASE_ID}/${table}?${qs}`,
+      token,
+      table,
+    );
+    out.push(...page.records);
+    offset = page.offset;
+  } while (offset);
+  return out;
+}
+
+/**
+ * All records of a table, kept 5 min in memory. When Airtable fails, the last known copy is
+ * served whatever its age. Without any copy, throws AirtableUnavailableError: "could not read"
+ * must never look like "there is nothing".
+ */
+async function fetchTable(
   table: string,
   params: Record<string, string> = {},
 ): Promise<AirtableRecord[]> {
   const token = readToken();
   if (!token) return [];
   const key = `${table}?${new URLSearchParams(params).toString()}`;
-  const hit = cache.get(key);
-  if (hit && Date.now() - hit.at < CACHE_TTL_MS) return hit.data;
-  // No shared in-flight promise: on Workers a promise can't be awaited from another request.
-  return (async () => {
-    const out: AirtableRecord[] = [];
-    let offset: string | undefined;
-    try {
-      do {
-        const qs = new URLSearchParams({ ...params, pageSize: "100" });
-        if (offset) qs.set("offset", offset);
-        const res = await fetch(`https://api.airtable.com/v0/${BASE_ID}/${table}?${qs}`, {
-          headers: { Authorization: `Bearer ${token}` },
-        });
-        if (!res.ok) {
-          console.error(`Airtable ${table} [${res.status}]: ${await res.text()}`);
-          return hit?.data ?? [];
-        }
-        const json = (await res.json()) as { records: AirtableRecord[]; offset?: string };
-        out.push(...json.records);
-        offset = json.offset;
-      } while (offset);
-      cache.set(key, { at: Date.now(), data: out });
-      return out;
-    } catch (e) {
-      console.error("Airtable fetch failed", e);
-      return hit?.data ?? [];
-    }
-  })();
+
+  // Identical simultaneous reads are grouped: one request reads, the others wait for the cache.
+  // They poll plain data on their own timer rather than share a promise: on Workers a promise
+  // can't be awaited from another request.
+  for (;;) {
+    const hit = cache.get(key);
+    if (hit && Date.now() - hit.at < CACHE_TTL_MS) return hit.data;
+    const coolingDown = Date.now() < (retryAt.get(key) ?? 0);
+    const flight = inFlight.get(key);
+    const beingRead = !!flight && Date.now() - flight.at < FLIGHT_MAX_MS;
+    if (hit && (coolingDown || beingRead)) return hit.data;
+    if (coolingDown) throw new AirtableUnavailableError(`Airtable ${table}: failed just before`);
+    if (!beingRead) break;
+    await sleep(FLIGHT_POLL_MS);
+  }
+
+  const mine = { at: Date.now() };
+  inFlight.set(key, mine);
+  try {
+    const data = await readTable(table, params, token);
+    cache.set(key, { at: Date.now(), data });
+    retryAt.delete(key);
+    return data;
+  } catch (e) {
+    console.error("Airtable read failed", e);
+    retryAt.set(key, Date.now() + COOLDOWN_MS);
+    const known = cache.get(key);
+    if (known) return known.data;
+    throw e;
+  } finally {
+    if (inFlight.get(key) === mine) inFlight.delete(key);
+  }
+}
+
+/** Secondary content (links, videos…): the page is still useful without it, so never throws. */
+async function fetchAll(
+  table: string,
+  params: Record<string, string> = {},
+): Promise<AirtableRecord[]> {
+  try {
+    return await fetchTable(table, params);
+  } catch {
+    return [];
+  }
+}
+
+/** Flags the current request so that server.ts answers 503 (no-op outside a request). */
+async function flagUnavailable() {
+  try {
+    const { getRequest } = await import("@tanstack/react-start/server");
+    markContentUnavailable(getRequest());
+  } catch {
+    // Not inside a request (tests, scripts).
+  }
 }
 
 const str = (v: unknown) => (typeof v === "string" ? v.trim() : "");
@@ -108,8 +196,14 @@ export function readingMinutes(text: string) {
   return Math.max(1, Math.round(words / 220));
 }
 
+/** Throws AirtableUnavailableError when the articles can't be read and no copy is known. */
 export async function getPublishedArticles(): Promise<ArticleRecord[]> {
-  const records = await fetchAll(TABLES.articles, { filterByFormula: "{Statut}='Publié'" });
+  const records = await fetchTable(TABLES.articles, {
+    filterByFormula: "{Statut}='Publié'",
+  }).catch(async (e: unknown) => {
+    await flagUnavailable();
+    throw e;
+  });
   return records
     .filter(
       (r) =>

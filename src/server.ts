@@ -1,5 +1,6 @@
 import "./lib/error-capture";
 
+import { asUnavailable } from "./lib/content-unavailable";
 import { consumeLastCapturedError } from "./lib/error-capture";
 import { renderErrorPage } from "./lib/error-page";
 import { permanentRedirectLocation } from "./lib/permanent-redirect";
@@ -127,7 +128,9 @@ export default {
       const response = await handler.fetch(request, env, ctx);
       return withHeaders(
         request,
-        await fixNotFoundHead(await normalizeCatastrophicSsrResponse(response)),
+        await fixNotFoundHead(
+          asUnavailable(request, await normalizeCatastrophicSsrResponse(response)),
+        ),
       );
     } catch (error) {
       console.error(error);
