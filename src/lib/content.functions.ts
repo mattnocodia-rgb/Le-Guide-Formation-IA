@@ -139,7 +139,8 @@ export const getHomeData = createServerFn({ method: "GET" }).handler(async () =>
   const { orderedParcours } = await import("./category-guides");
   const [{ links }, articles, carnet, parcours] = await Promise.all([
     sharedLinks(),
-    getPublishedArticles(),
+    // The home page still makes sense without its article cards.
+    getPublishedArticles().catch(() => []),
     getCarnet(3),
     getParcours(),
   ]);

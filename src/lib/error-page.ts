@@ -28,3 +28,28 @@ export function renderErrorPage(): string {
   </body>
 </html>`;
 }
+
+/** Shown with a 503 when the articles can't be read for the moment (see content-unavailable.ts). */
+export function renderUnavailablePage(): string {
+  return `<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <title>Page momentanément indisponible — Le Guide Formation IA</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <style>
+      body { font: 17px/1.5 system-ui, -apple-system, sans-serif; background: #fff; color: #111; display: grid; place-items: center; min-height: 100vh; margin: 0; }
+      main { max-width: 30rem; padding: 2rem; }
+      button { font: inherit; padding: 0.5rem 1rem; margin-right: 1rem; cursor: pointer; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>Cette page revient dans un instant.</h1>
+      <p>Elle existe toujours, mais son contenu n'a pas pu être chargé. Réessayez dans une trentaine de secondes.</p>
+      <button onclick="location.reload()">Réessayer</button>
+      <a href="/">Accueil</a>
+    </main>
+  </body>
+</html>`;
+}
