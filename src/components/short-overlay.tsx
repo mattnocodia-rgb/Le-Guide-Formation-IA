@@ -31,7 +31,7 @@ export function ShortOverlay({
     <div
       className={`absolute -bottom-6 z-10 w-[34%] max-w-[190px] min-w-[120px] ${left ? "-left-4" : "-right-4"}`}
     >
-      <div className="sheet overflow-hidden rounded-[18px] p-1.5">
+      <div className="sheet overflow-hidden p-1.5">
         <video
           ref={ref}
           src={src}
@@ -41,14 +41,14 @@ export function ShortOverlay({
           playsInline
           preload="metadata"
           aria-label={`Exemple de short réalisé : « ${projet} »`}
-          className="block aspect-[9/16] w-full rounded-[12px] bg-ink object-cover"
+          className="block aspect-[9/16] w-full rounded-md bg-ink object-cover"
         />
       </div>
       <button
         type="button"
         onClick={toggle}
         aria-pressed={sound}
-        className="absolute bottom-4 left-1/2 -translate-x-1/2 rounded-full bg-ink px-3 py-1 text-[13px] font-semibold whitespace-nowrap text-paper"
+        className="absolute bottom-4 left-1/2 -translate-x-1/2 rounded-md bg-ink px-3 py-1 text-[13px] font-semibold whitespace-nowrap sm:text-[15px] text-paper"
       >
         {sound ? "🔇 Couper le son" : "🔊 Écouter"}
       </button>

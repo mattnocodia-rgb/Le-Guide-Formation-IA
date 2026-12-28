@@ -3,6 +3,7 @@ import { useState } from "react";
 import type { ReactNode } from "react";
 
 import { ForWho } from "@/components/for-who";
+import { Faq } from "@/components/site/Faq";
 import { PageFrame } from "@/components/site/SiteChrome";
 import { getShortsOffer } from "@/lib/content.functions";
 import { AUTHOR_REF, SITE_URL, jsonLdScript, pageHead, siteEntitiesLd } from "@/lib/site";
@@ -170,7 +171,7 @@ function ExampleShort() {
       <figcaption className="note mt-3 text-center text-lg">
         un vrai short, créé avec cette méthode
       </figcaption>
-      <p className="m-0 mt-1 text-center text-[13.5px]">
+      <p className="m-0 mt-1 text-center text-[15px]">
         <a href={youtubeWatch(EXAMPLE.id)} rel="noopener" target="_blank">
           Voir sur YouTube ↗
         </a>
@@ -208,7 +209,7 @@ function ShortsPage() {
       <section className="container-wide flex max-w-[880px] flex-wrap items-start gap-10 pt-12 md:pt-16">
         <div className="min-w-0 flex-[999_1_420px]">
           <p className="note m-0 text-lg">skill Claude + tuto pas à pas</p>
-          <h1 className="mt-3 mb-6 text-[clamp(38px,4.8vw,68px)] leading-none tracking-[-0.03em]">
+          <h1 className="mt-3 mb-6 text-[clamp(34px,4vw,52px)] leading-none tracking-[-0.03em]">
             Créer des shorts automatiquement pour les réseaux sociaux
           </h1>
           <p className="m-0 text-xl leading-relaxed text-ink-soft">
@@ -301,16 +302,9 @@ function ShortsPage() {
       </Section>
 
       {/* FAQ */}
-      <Section id="faq" title="Questions fréquentes">
-        <div className="flex flex-col gap-6">
-          {FAQ.map((f) => (
-            <div key={f.q}>
-              <h3 className="m-0 text-[19px] leading-snug">{f.q}</h3>
-              <p className="m-0 mt-1.5 text-[16.5px] leading-relaxed text-ink-soft">{f.a}</p>
-            </div>
-          ))}
-        </div>
-      </Section>
+      <div className="container-wide max-w-[880px] pt-16">
+        <Faq items={FAQ.map((f) => ({ question: f.q, answerHtml: `<p>${f.a}</p>` }))} />
+      </div>
 
       {/* CTA final */}
       <section className="container-wide max-w-[880px] pt-16 pb-20">

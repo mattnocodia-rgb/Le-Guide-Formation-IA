@@ -3,6 +3,7 @@ import { PageVideo } from "@/components/page-video";
 import { Link, createFileRoute } from "@tanstack/react-router";
 import type { ReactNode } from "react";
 
+import { Faq } from "@/components/site/Faq";
 import { PageFrame } from "@/components/site/SiteChrome";
 import { getSkillOffer } from "@/lib/content.functions";
 import {
@@ -267,7 +268,9 @@ function SkillPage() {
       {/* Hero */}
       <section className="container-wide max-w-[880px] pt-12 md:pt-16">
         <p className="note m-0 text-lg">le skill Claude qui m'aide à écrire ce site</p>
-        <h1 className="mt-3 mb-6 text-[clamp(36px,5vw,58px)] leading-[1.05]">{SKILL_NAME}</h1>
+        <h1 className="mt-3 mb-6 text-[clamp(38px,4.8vw,68px)] leading-none tracking-[-0.03em]">
+          {SKILL_NAME}
+        </h1>
         <p className="m-0 max-w-[680px] text-xl leading-relaxed text-ink-soft">
           Un skill pour Claude qui écrit vos articles de blog pour que Google vous trouve et que
           ChatGPT vous recommande, qui vérifie ceux que vous avez déjà publiés et qui les relie
@@ -324,7 +327,7 @@ function SkillPage() {
         <ol className="m-0 mt-8 grid list-none grid-cols-1 gap-5 p-0 md:grid-cols-3">
           {LAYERS.map((l, i) => (
             <li key={l.tag} className="sheet relative flex flex-col gap-2 p-6 pt-7">
-              <span className="text-sm font-extrabold text-accent-ink">
+              <span className="text-[15px] font-extrabold text-accent-ink">
                 {i + 1} · {l.tag}
               </span>
               <h3 className="m-0 text-[23px] leading-tight">{l.title}</h3>
@@ -462,7 +465,7 @@ function SkillPage() {
             </tbody>
           </table>
         </div>
-        <p className="m-0 mt-3 text-[13.5px] text-ink-soft">
+        <p className="m-0 mt-3 text-[15px] text-ink-soft">
           Sources : centre d'aide Claude, « Use skills » ; recensement des outils compatibles
           SKILL.md, avril 2026. Vérifié en octobre 2026.
         </p>
@@ -504,16 +507,9 @@ function SkillPage() {
       </section>
 
       {/* FAQ */}
-      <Section id="faq" title="Questions fréquentes">
-        <div className="flex flex-col gap-6">
-          {FAQ.map((f) => (
-            <div key={f.q}>
-              <h3 className="m-0 text-[19px] leading-snug">{f.q}</h3>
-              <p className="m-0 mt-1.5 text-[16.5px] leading-relaxed text-ink-soft">{f.a}</p>
-            </div>
-          ))}
-        </div>
-      </Section>
+      <div className="container-wide max-w-[880px] pt-16">
+        <Faq items={FAQ.map((f) => ({ question: f.q, answerHtml: `<p>${f.a}</p>` }))} />
+      </div>
 
       {/* CTA final */}
       <section className="container-wide max-w-[880px] pt-16 pb-20">

@@ -311,7 +311,7 @@ function About() {
                 className="sheet relative isolate flex flex-col gap-2 overflow-hidden p-5 pt-6"
               >
                 <Filigrane nom={m.tool} />
-                <span className="text-sm font-extrabold text-accent-ink">
+                <span className="text-[15px] font-extrabold text-accent-ink">
                   {String(i + 1).padStart(2, "0")}
                 </span>
                 <h3 className="m-0 text-[22px] leading-tight">{m.tool}</h3>
@@ -326,7 +326,7 @@ function About() {
               </p>
               <Link
                 to="/realisations"
-                className="text-sm font-semibold text-ink underline underline-offset-4"
+                className="text-[15px] font-semibold text-ink underline underline-offset-4"
               >
                 Ce que j'ai construit depuis
               </Link>

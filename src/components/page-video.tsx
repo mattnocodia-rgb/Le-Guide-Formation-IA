@@ -61,7 +61,7 @@ export function PageVideo({
               />
               {/* Below the hook title and above the avatar, so the poster stays readable. */}
               <span className="absolute inset-x-0 top-[60%] flex justify-center">
-                <span className="rounded-full bg-ink px-5 py-3 text-[16px] font-semibold whitespace-nowrap text-paper">
+                <span className="rounded-md bg-ink px-5 py-3 text-[16px] font-semibold whitespace-nowrap text-paper">
                   ▶ Lire la vidéo
                 </span>
               </span>

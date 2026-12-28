@@ -57,7 +57,7 @@ Ne jamais afficher d'URL brute en dur : tout passe par cette résolution.
 - Un seul H1 par page, hiérarchie de titres correcte, attribut `lang="fr"`, textes alternatifs.
 
 ## Design
-Éditorial, sobre et très lisible : typographie confortable pour la lecture longue (largeur de colonne ~70 caractères), beaucoup d'espace, une couleur d'accent unique (violet profond), mode sombre automatique selon le système. Mobile en priorité. Performances : pas de bibliothèque lourde inutile, pas de traqueur ni d'outil d'analytics pour l'instant.
+Voir [DESIGN.md](DESIGN.md) : couleurs des 5 voies, police, blocs, boutons et règles décidées. Mobile en priorité. Performances : pas de bibliothèque lourde inutile, pas de traqueur ni d'outil d'analytics pour l'instant.
 
 ## Contraintes
 - Aucun nom de personne, aucun pseudonyme, aucune signature d'auteur nulle part sur le site.

@@ -113,7 +113,7 @@ function SimulateurRoi() {
     <PageFrame>
       <section className="container-wide max-w-[1080px] pt-12 md:pt-16">
         <p className="note m-0 text-lg">outil gratuit</p>
-        <h1 className="mt-3 mb-5 text-[clamp(34px,5vw,54px)] leading-[1.05]">
+        <h1 className="mt-3 mb-5 text-[clamp(38px,4.8vw,68px)] leading-none tracking-[-0.03em]">
           Combien vous coûte cette tâche manuelle par an ?
         </h1>
         <p className="m-0 max-w-[68ch] text-[18px] leading-relaxed text-ink-soft">
@@ -191,7 +191,7 @@ function SimulateurRoi() {
           </form>
 
           <div className="flex flex-col gap-6" aria-live="polite">
-            <div className="encadre relative rounded-sm p-6 md:p-7">
+            <div className="encadre relative p-6 md:p-7">
               <div className="flex flex-col gap-3 text-[18px] leading-relaxed text-ink">
                 <p className="m-0">
                   Si je réalise cette automatisation, vous gagnerez environ{" "}
@@ -335,7 +335,7 @@ function SimulateurRoi() {
           </p>
         </div>
 
-        <aside className="encadre relative mt-10 rounded-sm p-6 md:p-7">
+        <aside className="encadre relative mt-10 p-6 md:p-7">
           <p className="note m-0 text-lg">besoin d'un coup de main ?</p>
           <p className="m-0 mt-2 text-[17px] leading-relaxed text-ink">
             Je réalise aussi des{" "}
