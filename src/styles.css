@@ -526,10 +526,12 @@
   .cadre-voie {
     border: 5px solid var(--c);
   }
+  .teinte .btn-ink,
   .cadre-voie .btn-ink {
     background: var(--c);
     color: var(--ct);
   }
+  .teinte .btn-ink:hover,
   .cadre-voie .btn-ink:hover {
     background: color-mix(in srgb, var(--c) 82%, #000);
     color: var(--ct);
