@@ -100,15 +100,8 @@ function Illustration({ r }: { r: RealisationCard }) {
 /** Silent square animation shown beside a card that has no screenshot (attachment "Vidéo"). */
 function VideoCarree({ r, imageFirst }: { r: RealisationCard; imageFirst: boolean }) {
   return (
-    <figure
-      className={`tilt mx-1 my-0 sm:mx-0 ${imageFirst ? "lg:order-1" : ""}`}
-      style={{ "--r": imageFirst ? "-1deg" : "1deg" } as React.CSSProperties}
-    >
+    <figure className={`mx-1 my-0 sm:mx-0 ${imageFirst ? "lg:order-1" : ""}`}>
       <div className="sheet relative mx-auto max-w-[520px] p-2.5">
-        <div
-          aria-hidden="true"
-          className={`tape tape-yellow top-[-10px] ${imageFirst ? "right-8 rotate-3" : "left-8 -rotate-3"}`}
-        />
         <video
           src={r.video ?? undefined}
           autoPlay
@@ -143,15 +136,8 @@ function LigneProjet({ r, index }: { r: RealisationCard; index: number }) {
       <div className={imageFirst ? "lg:order-2" : undefined}>
         <Carte r={r} lienSurImage={!!r.lien} />
       </div>
-      <figure
-        className={`tilt mx-1 my-0 sm:mx-0 ${imageFirst ? "lg:order-1" : ""}`}
-        style={{ "--r": imageFirst ? "-1deg" : "1deg" } as React.CSSProperties}
-      >
+      <figure className={`mx-1 my-0 sm:mx-0 ${imageFirst ? "lg:order-1" : ""}`}>
         <div className="sheet relative p-2.5">
-          <div
-            aria-hidden="true"
-            className={`tape tape-yellow top-[-10px] ${imageFirst ? "right-8 rotate-3" : "left-8 -rotate-3"}`}
-          />
           {r.lien ? (
             <a
               href={r.lien}
@@ -161,7 +147,7 @@ function LigneProjet({ r, index }: { r: RealisationCard; index: number }) {
               className="group block"
             >
               <Illustration r={r} />
-              <span className="absolute right-4 bottom-4 rounded-full bg-ink px-3 py-1 text-[14px] font-semibold text-paper shadow-[var(--shadow-card)] transition-transform group-hover:-translate-y-0.5">
+              <span className="absolute right-4 bottom-4 rounded-full bg-ink px-3 py-1 text-[14px] font-semibold text-paper transition-transform group-hover:-translate-y-0.5">
                 Voir le projet →
               </span>
             </a>
@@ -181,8 +167,8 @@ function Realisations() {
   return (
     <PageFrame>
       <section className="container-wide max-w-[780px] pt-12 md:pt-16">
-        <p className="note m-0 -rotate-2 text-[28px]">mes projets</p>
-        <h1 className="mt-3 mb-6 text-[clamp(36px,5vw,56px)] leading-[1.05]">
+        <p className="note m-0 text-lg">mes projets</p>
+        <h1 className="mt-3 mb-6 text-[clamp(38px,4.8vw,68px)] leading-none tracking-[-0.03em]">
           Ce que j'ai construit en appliquant la formation
         </h1>
         <div className="prose-article">

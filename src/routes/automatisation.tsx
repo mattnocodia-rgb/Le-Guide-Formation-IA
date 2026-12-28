@@ -128,7 +128,7 @@ function Section({
 }) {
   return (
     <section aria-labelledby={id} className="container-wide max-w-[880px] pt-16">
-      {kicker ? <p className="note m-0 -rotate-1 text-[24px]">{kicker}</p> : null}
+      {kicker ? <p className="note m-0 text-lg">{kicker}</p> : null}
       <h2 id={id} className="m-0 mt-1 text-[clamp(28px,3.2vw,38px)] leading-[1.1]">
         {title}
       </h2>
@@ -154,7 +154,7 @@ function AutomatisationPage() {
   return (
     <PageFrame>
       <section className="container-wide max-w-[880px] pt-12 md:pt-16">
-        <p className="note m-0 -rotate-2 text-[28px]">accompagnement sur mesure</p>
+        <p className="note m-0 text-lg">accompagnement sur mesure</p>
         <h1 className="mt-3 mb-6 text-[clamp(36px,5vw,58px)] leading-[1.05]">
           Automatiser une tâche qui vous fait perdre du temps chaque semaine
         </h1>
@@ -205,9 +205,8 @@ function AutomatisationPage() {
             </li>
           ))}
         </ul>
-        <aside className="postit relative mt-10 rotate-1 rounded-sm p-6 md:p-7">
-          <span className="tape -top-3 left-8" aria-hidden="true" />
-          <p className="note m-0 text-[24px]">avant de me contacter</p>
+        <aside className="encadre relative mt-10 rounded-sm p-6 md:p-7">
+          <p className="note m-0 text-lg">avant de me contacter</p>
           <p className="m-0 mt-2 text-[17px] leading-relaxed text-ink">
             Curieux de savoir ce que vous coûte cette tâche sur une année ? Faites le calcul en
             quelques minutes avec le <Link to="/simulateur-roi">simulateur gratuit</Link>.
@@ -219,7 +218,7 @@ function AutomatisationPage() {
         <ol className="m-0 flex list-none flex-col gap-4 p-0">
           {ETAPES.map((s, i) => (
             <li key={s.title} className="sheet flex gap-4 p-5">
-              <span className="note text-[28px] text-accent-ink" aria-hidden="true">
+              <span className="note text-lg text-accent-ink" aria-hidden="true">
                 {i + 1}
               </span>
               <div>

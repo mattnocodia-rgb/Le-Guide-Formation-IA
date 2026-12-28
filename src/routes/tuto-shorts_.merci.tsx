@@ -32,7 +32,7 @@ function Thanks() {
       <section className="container-wide max-w-[720px] py-14 md:py-20">
         {result.ok ? (
           <>
-            <p className="note m-0 -rotate-2 text-[28px]">c'est à vous</p>
+            <p className="note m-0 text-lg">c'est à vous</p>
             <h1 className="mt-3 mb-6 text-[clamp(34px,4.6vw,50px)] leading-[1.05]">
               Merci pour votre achat !
             </h1>

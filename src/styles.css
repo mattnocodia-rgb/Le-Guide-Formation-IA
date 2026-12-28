@@ -3,80 +3,100 @@
 @import "tw-animate-css";
 
 /*
- * Design system — Le Guide Formation IA, « carnet de terrain ».
- * Papier crème, encre, accent corail. Titres en Fraunces, notes manuscrites
- * en Caveat, texte courant en Inter. Le décor (inclinaisons, scotch, post-it)
- * reste discret et s'efface quand l'utilisateur réduit les animations.
+ * Design system — Le Guide Formation IA, « panneaux routiers ».
+ * Fond blanc et bleu ciel, encre, une couleur de panneau par voie. Une seule police, Overpass,
+ * dessinée d'après la signalisation routière. Le jaune est réservé à la voie 5 (financement)
+ * et au logo. Les animations s'effacent quand l'utilisateur les réduit.
  */
 
 /*
- * Polices hébergées sur le site (public/fonts), réduites aux caractères du français
- * et aux graisses utilisées. Licence SIL OFL : public/fonts/LICENCES-OFL.txt.
+ * Police hébergée sur le site (public/fonts). Licence SIL OFL : public/fonts/LICENCES-OFL.txt.
  * Pour changer de version, renommer le fichier (-v2) : il est mis en cache longtemps.
  */
 @font-face {
-  font-family: "Inter";
-  src: url("/fonts/inter-v1.woff2") format("woff2");
-  font-weight: 400 700;
+  font-family: "Overpass";
+  src: url("/fonts/overpass-v1.woff2") format("woff2");
+  font-weight: 100 900;
   font-style: normal;
   font-display: swap;
-  unicode-range: U+0020-007E, U+00A0-00FF, U+0152-0153, U+0178, U+02C6, U+02DC, U+2009, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+2039-203A, U+202F, U+20AC, U+2122, U+2190-2199, U+2212, U+2248, U+2264-2265, U+25B6, U+25CF;
+  unicode-range:
+    U+0020-007E, U+00A0-00FF, U+0131, U+0152-0153, U+02C6, U+02DC, U+2009, U+2013-2014, U+2018-201A,
+    U+201C-201E, U+2022, U+2026, U+2039-203A, U+20AC, U+2122, U+2191, U+2193, U+2212;
 }
 @font-face {
-  font-family: "Fraunces";
-  src: url("/fonts/fraunces-v1.woff2") format("woff2");
-  font-weight: 600 800;
-  font-style: normal;
+  font-family: "Overpass";
+  src: url("/fonts/overpass-italic-v1.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: italic;
   font-display: swap;
-  unicode-range: U+0020-007E, U+00A0-00FF, U+0152-0153, U+0178, U+02C6, U+02DC, U+2009, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+2039-203A, U+202F, U+20AC, U+2122, U+2190-2199, U+2212, U+2248, U+2264-2265, U+25B6, U+25CF;
-}
-/* Une seule graisse (600) ; déclarée 600-700 pour que le navigateur n'invente pas de faux gras. */
-@font-face {
-  font-family: "Caveat";
-  src: url("/fonts/caveat-600-v1.woff2") format("woff2");
-  font-weight: 600 700;
-  font-style: normal;
-  font-display: swap;
-  unicode-range: U+0020-007E, U+00A0-00FF, U+0152-0153, U+0178, U+02C6, U+02DC, U+2009, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+2039-203A, U+202F, U+20AC, U+2122, U+2190-2199, U+2212, U+2248, U+2264-2265, U+25B6, U+25CF;
+  unicode-range:
+    U+0020-007E, U+00A0-00FF, U+0131, U+0152-0153, U+02C6, U+02DC, U+2009, U+2013-2014, U+2018-201A,
+    U+201C-201E, U+2022, U+2026, U+2039-203A, U+20AC, U+2122, U+2191, U+2193, U+2212;
 }
 
 @theme inline {
-  --font-serif: "Fraunces", Georgia, "Times New Roman", serif;
-  --font-hand: "Caveat", "Segoe Print", cursive;
-  --font-sans: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-sans: "Overpass", Arial, system-ui, sans-serif;
   --radius-sm: 4px;
   --radius-md: 6px;
-  --radius-lg: 8px;
+  --radius-lg: 10px;
   --color-background: var(--paper);
   --color-foreground: var(--ink);
   --color-paper: var(--paper);
   --color-paper-light: var(--paper-light);
   --color-sheet: var(--sheet);
+  --color-sky: var(--sky);
   --color-ink: var(--ink);
   --color-ink-soft: var(--ink-soft);
-  --color-muted-foreground: var(--ink-muted);
-  --color-accent: var(--accent);
-  --color-accent-ink: var(--accent-ink);
+  --color-on-ink: var(--on-ink);
+  --color-muted-foreground: var(--ink-soft);
+  --color-accent: var(--link);
+  --color-accent-ink: var(--link);
   --color-link: var(--link);
-  --color-postit: var(--postit);
+  --color-danger: var(--danger);
   --color-rule: var(--rule);
   --color-border: var(--rule);
 }
 
 :root {
-  --paper: #f3eee3;
-  --paper-light: #fbf8f1;
+  --paper: #ffffff;
+  --paper-light: #eef3f6;
   --sheet: #ffffff;
-  --ink: #1f1d1a;
-  --ink-soft: #4a453d;
-  --ink-muted: #5e584d;
-  --accent: #e2583e;
-  --accent-ink: #b8402a; /* corail assez foncé pour du petit texte (contraste AA) */
-  --link: #1e3a5f;
-  --postit: #fff6b8;
-  --rule: #e2daca;
-  --shadow-card: 0 10px 26px -16px rgb(31 29 26 / 0.4);
-  --shadow-lift: 0 22px 40px -18px rgb(31 29 26 / 0.45);
+  --sky: #cfe3ef;
+  --ink: #16202b;
+  --ink-soft: #4a5763;
+  --on-ink: #dce4ea; /* texte courant sur fond encre */
+  --link: #0b4ea2;
+  --link-hover: #072f63;
+  --danger: #b3261e;
+  --rule: #c3ced6;
+  --post: #7c8791;
+}
+
+/* Les 5 voies : --f fond du panneau, --l liseré, --t texte, --r rond et trait de l'itinéraire. */
+.voie-1 {
+  --f: #0b4ea2;
+  --l: #fff;
+  --t: #fff;
+}
+.voie-2 {
+  --f: #00694a;
+  --l: #fff;
+  --t: #fff;
+}
+.voie-3 {
+  --f: #fff;
+  --l: #16202b;
+  --t: #16202b;
+}
+.voie-4 {
+  --f: #74391b;
+  --l: #fff;
+  --t: #fff;
+}
+.voie-5 {
+  --f: #ffc72c;
+  --l: #16202b;
+  --t: #16202b;
 }
 
 @layer base {
@@ -92,148 +112,525 @@
     color: var(--ink);
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
-    overflow-x: hidden;
+    overflow-x: clip;
   }
   h1,
   h2,
   h3 {
-    font-family: var(--font-serif);
-    font-weight: 800;
-    letter-spacing: -0.02em;
+    font-weight: 900;
+    letter-spacing: -0.022em;
+    line-height: 1.05;
+    text-wrap: balance;
   }
   a {
     color: var(--link);
   }
+  a:hover {
+    color: var(--link-hover);
+  }
   a:focus-visible,
   button:focus-visible,
   summary:focus-visible {
-    outline: 2px solid var(--accent-ink);
+    outline: 3px solid var(--ink);
     outline-offset: 3px;
+    box-shadow: 0 0 0 3px #fff;
   }
   ::selection {
-    background: var(--postit);
+    background: var(--sky);
   }
 }
 
 @layer components {
   .container-wide {
-    max-width: 74rem;
+    max-width: 77.5rem;
     margin-inline: auto;
     padding-inline: 1.25rem;
   }
+  @media (min-width: 48rem) {
+    .container-wide {
+      padding-inline: 2.5rem;
+    }
+  }
+  .titre-section {
+    margin: 0;
+    font-size: clamp(2.1rem, 3.4vw, 2.875rem);
+  }
   .note {
-    font-family: var(--font-hand);
+    font-style: italic;
     font-weight: 600;
-    color: var(--accent-ink);
-    line-height: 1.15;
+    line-height: 1.4;
+    color: var(--ink-soft);
+  }
+  .lien {
+    font-weight: 800;
+    text-decoration: underline;
+    text-underline-offset: 5px;
   }
 
-  /* Sheets of paper, sticky notes, tape */
+  /* Blocs : fond gris-bleu, ou blanc quand la section est déjà grisée ; encadré bleu ciel. */
   .sheet {
+    background: var(--paper-light);
+    border-radius: var(--radius-lg);
+  }
+  .bg-paper-light .sheet {
     background: var(--sheet);
-    box-shadow: var(--shadow-card);
   }
-  .postit {
-    background: var(--postit);
-    box-shadow: 0 12px 28px -14px rgb(31 29 26 / 0.45);
-  }
-  .tape {
-    position: absolute;
-    height: 1.3rem;
-    width: 4.5rem;
-    background: rgb(226 88 62 / 0.35);
-    pointer-events: none;
-  }
-  .tape-yellow {
-    background: rgb(241 214 120 / 0.75);
-  }
-  .lined {
-    background-color: #fffdf7;
-    background-image:
-      linear-gradient(
-        90deg,
-        transparent 2.6rem,
-        rgb(226 88 62 / 0.45) 2.6rem,
-        rgb(226 88 62 / 0.45) calc(2.6rem + 2px),
-        transparent calc(2.6rem + 2px)
-      ),
-      repeating-linear-gradient(#fffdf7 0 33px, #e6e0d0 33px 34px);
+  .encadre {
+    background: var(--sky);
+    border-radius: var(--radius-lg);
   }
 
-  .tilt {
-    transform: rotate(var(--r, 0deg));
-    transition:
-      transform 0.3s ease,
-      box-shadow 0.3s ease;
-  }
-  .tilt:hover {
-    transform: rotate(0deg) translateY(-4px);
-    box-shadow: var(--shadow-lift);
-  }
-
-  .btn-ink {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 0.5rem;
-    min-height: 3rem;
-    padding: 0 1.4rem;
-    border-radius: var(--radius-md);
-    background: var(--ink);
-    color: var(--paper);
-    font-weight: 600;
-    text-decoration: none;
-    box-shadow: 4px 4px 0 var(--accent);
-    transition: transform 0.15s ease;
-  }
-  .btn-ink:hover {
-    transform: translate(-2px, -2px);
-    color: var(--paper);
-  }
-  .btn-paper {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 0.5rem;
-    min-height: 3rem;
-    padding: 0 1.3rem;
-    border-radius: var(--radius-md);
-    background: var(--paper);
-    color: var(--ink);
-    font-weight: 700;
-    text-decoration: none;
-    box-shadow: 4px 4px 0 var(--accent);
-    transition: transform 0.15s ease;
-  }
-  .btn-paper:hover {
-    transform: translate(-2px, -2px);
-    color: var(--ink);
-  }
+  /* Boutons. Overpass est haute dans sa ligne : 4 px en haut la recentrent. */
+  .btn-ink,
+  .btn-paper,
   .btn-outline {
     display: inline-flex;
     align-items: center;
+    justify-content: center;
     gap: 0.6rem;
-    min-height: 2.9rem;
-    padding: 0 1.1rem;
+    min-height: 3.25rem;
+    padding: 4px 1.4rem 0;
     border-radius: var(--radius-md);
-    border: 1.5px solid var(--ink);
-    background: var(--sheet);
-    color: var(--ink);
-    font-weight: 600;
+    font-weight: 800;
+    line-height: 1.25;
+    text-align: center;
     text-decoration: none;
-    box-shadow: 3px 3px 0 var(--ink);
-    transition: transform 0.15s ease;
+  }
+  .btn-ink {
+    background: var(--ink);
+    color: #fff;
+  }
+  .btn-ink:hover {
+    background: var(--link);
+    color: #fff;
+  }
+  .btn-paper {
+    background: #fff;
+    color: var(--ink);
+  }
+  .btn-paper:hover {
+    background: var(--sky);
+    color: var(--ink);
+  }
+  .btn-outline {
+    border: 2px solid var(--ink);
+    background: #fff;
+    color: var(--ink);
   }
   .btn-outline:hover {
-    transform: translate(-2px, -2px);
+    background: var(--ink);
+    color: #fff;
+  }
+
+  /* Numéro de voie, comme un cartouche de route */
+  .cartouche {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    min-width: 34px;
+    height: 34px;
+    padding: 3px 8px 0;
+    border: 2px solid var(--l);
+    border-radius: 5px;
+    background: var(--f);
+    box-shadow: 0 0 0 2px var(--f);
+    color: var(--t);
+    font-size: 20px;
+    font-weight: 900;
+    line-height: 1;
+  }
+  .cartouche.voie-3,
+  .cartouche.voie-5 {
+    box-shadow: none;
+  }
+
+  /* Panneau directionnel : la pointe à droite, ou à gauche avec .gauche */
+  .panneau {
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    min-height: 92px;
+    padding: 12px 62px 10px 24px;
+    color: var(--t);
+    text-align: left;
+    text-decoration: none;
+    transition: transform 0.22s cubic-bezier(0.2, 0.8, 0.3, 1);
+  }
+  .panneau:hover {
+    color: var(--t);
+    transform: translateX(10px);
+  }
+  .panneau::before,
+  .panneau::after {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    clip-path: polygon(0 0, calc(100% - 42px) 0, 100% 50%, calc(100% - 42px) 100%, 0 100%);
+  }
+  .panneau::before {
+    inset: 0;
+    background: var(--l);
+  }
+  .panneau::after {
+    inset: 4px 6px 4px 4px;
+    background: var(--f);
+  }
+  .panneau.gauche {
+    padding: 12px 24px 10px 62px;
+  }
+  .panneau.gauche:hover {
+    transform: translateX(-10px);
+  }
+  .panneau.gauche::before,
+  .panneau.gauche::after {
+    clip-path: polygon(42px 0, 100% 0, 100% 100%, 42px 100%, 0 50%);
+  }
+  .panneau.gauche::after {
+    inset: 4px 4px 4px 6px;
+  }
+  .panneau b {
+    display: block;
+    font-size: 27px;
+    font-weight: 800;
+    line-height: 1.12;
+    letter-spacing: -0.01em;
+  }
+  .panneau i {
+    display: block;
+    margin-top: 3px;
+    font-size: 17px;
+    font-weight: 400;
+    letter-spacing: 0;
+    line-height: 1.3;
+  }
+  .panneau .cartouche {
+    min-width: 44px;
+    height: 44px;
+    font-size: 26px;
+  }
+
+  /* Le poteau de l'accueil et ses cinq panneaux */
+  .poteau {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 12px;
+    height: 100%;
+    margin: 0;
+    padding: 56px 0 72px;
+    list-style: none;
+  }
+  .poteau::before {
+    content: "";
+    position: absolute;
+    top: 24px;
+    bottom: 0;
+    left: calc(50% - 11px);
+    width: 22px;
+    border-radius: 5px 5px 0 0;
+    background: var(--post);
+  }
+  .poteau .panneau {
+    margin-left: 44px;
+    animation: pose 0.7s cubic-bezier(0.2, 0.9, 0.3, 1.15) backwards;
+    animation-delay: calc(var(--i, 0) * 0.08s);
+    --a: -78deg;
+  }
+  .poteau .panneau.gauche {
+    margin-right: 44px;
+    margin-left: 0;
+    --a: 78deg;
+  }
+
+  /* Itinéraire : un rond par guide, reliés par un trait qui descend */
+  .itineraire {
+    --r: var(--f);
+    --trait: var(--f);
+    position: relative;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .itineraire.voie-3 {
+    --r: #16202b;
+    --trait: #16202b;
+  }
+  .itineraire.voie-5 {
+    --r: #16202b;
+  }
+  .itineraire > li {
+    position: relative;
+    padding: 0 0 30px 58px;
+  }
+  .itineraire > li:last-child {
+    padding-bottom: 0;
+  }
+  .itineraire > li::before {
+    content: "";
+    position: absolute;
+    top: 22px;
+    bottom: -22px;
+    left: 20px;
+    width: 8px;
+    background: var(--trait);
+    transform-origin: top;
+    animation: trait 0.2s linear backwards;
+    animation-delay: calc(var(--i, 0) * 0.26s + 0.16s);
+  }
+  .itineraire > li:last-child::before {
+    display: none;
+  }
+  .itineraire > li::after {
+    content: "";
+    position: absolute;
+    top: 3px;
+    left: 5px;
+    width: 38px;
+    height: 38px;
+    border: 6px solid var(--r);
+    border-radius: 50%;
+    background: #fff;
+    animation: rond 0.36s ease-out backwards;
+    animation-delay: calc(var(--i, 0) * 0.26s);
+    transition:
+      background-color 0.18s,
+      box-shadow 0.18s;
+    pointer-events: none;
+  }
+  .itineraire > li:hover::after,
+  .itineraire > li:focus-within::after {
+    background: var(--trait);
+    box-shadow: 0 0 0 5px var(--sky);
+  }
+  .itineraire h3 {
+    text-wrap: pretty;
+  }
+  .itineraire a {
     color: var(--ink);
+    font-size: 21px;
+    font-weight: 800;
+    line-height: 1.3;
+    letter-spacing: 0;
+    text-decoration: none;
+  }
+  .itineraire a:hover {
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 4px;
+  }
+
+  /*
+   * « Quelle voie est la vôtre ? » : des boutons radio et du CSS, donc utilisable sans JavaScript.
+   * Les cinq itinéraires sont dans le HTML ; un navigateur sans :has() les montre tous.
+   */
+  .choix-option {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    min-height: 68px;
+    padding: 12px 18px 10px;
+    border-radius: var(--radius-md);
+    font-size: 19px;
+    font-weight: 600;
+    line-height: 1.3;
+    cursor: pointer;
+  }
+  .choix-option input {
+    position: absolute;
+    inset: 0;
+    margin: 0;
+    opacity: 0;
+    cursor: pointer;
+  }
+  .choix-option:hover {
+    background: var(--paper-light);
+  }
+  .choix-option:has(:checked) {
+    background: var(--ink);
+    color: #fff;
+  }
+  .choix-option:has(:checked) .cartouche {
+    box-shadow: none;
+  }
+  .choix-option:has(:focus-visible) {
+    outline: 3px solid var(--ink);
+    outline-offset: 3px;
+  }
+  @supports selector(:has(*)) {
+    .choix-voie {
+      display: none;
+    }
+    .choix:has(#voie-1:checked) .choix-voie:nth-child(1),
+    .choix:has(#voie-2:checked) .choix-voie:nth-child(2),
+    .choix:has(#voie-3:checked) .choix-voie:nth-child(3),
+    .choix:has(#voie-4:checked) .choix-voie:nth-child(4),
+    .choix:has(#voie-5:checked) .choix-voie:nth-child(5) {
+      display: block;
+    }
+  }
+
+  /* Pictogramme carré, comme les panneaux de service */
+  .picto {
+    display: flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    width: 92px;
+    height: 92px;
+    margin: 2px;
+    border: 4px solid #fff;
+    border-radius: 9px;
+    outline: 2px solid var(--link);
+    background: var(--link);
+  }
+  .picto > span {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 58px;
+    height: 58px;
+    border-radius: 3px;
+    background: #fff;
+    color: var(--ink);
+    line-height: 1;
+  }
+
+  /* Lignes de guides : numéro de voie, titre, date, durée */
+  .guides {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    border-bottom: 1px solid var(--rule);
+  }
+  .guides li {
+    position: relative;
+    display: grid;
+    grid-template-columns: 44px minmax(0, 1fr);
+    gap: 6px 16px;
+    align-items: center;
+    padding: 20px 0 17px;
+    border-top: 1px solid var(--rule);
+  }
+  .guides .cartouche {
+    justify-self: start;
+  }
+  .guides h3 {
+    margin: 0;
+    font-size: 21px;
+    font-weight: 800;
+    line-height: 1.3;
+    letter-spacing: 0;
+    text-wrap: pretty;
+  }
+  .guides h3 a {
+    color: var(--ink);
+    text-decoration: none;
+  }
+  .guides h3 a::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+  }
+  .guides li:hover h3 a {
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 4px;
+  }
+  .guides .date {
+    display: none;
+  }
+  .guides .duree {
+    grid-column: 2;
+  }
+  @media (min-width: 48rem) {
+    .guides li {
+      grid-template-columns: 44px minmax(0, 1fr) 190px 70px;
+      gap: 20px;
+    }
+    .guides .date {
+      display: block;
+    }
+    .guides .duree {
+      grid-column: auto;
+    }
+  }
+  .duree {
+    font-size: 17px;
+    font-style: italic;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+
+  /* Bandeau de la page d'une voie, à la couleur du panneau */
+  .bandeau {
+    background: var(--f);
+    color: var(--t);
+  }
+  .bandeau.voie-3 {
+    border-block: 6px solid var(--l);
+  }
+  .bandeau a:not(.btn-ink, .btn-paper),
+  .bandeau .prose-article,
+  .bandeau .prose-article strong {
+    color: inherit;
+  }
+
+  @media (max-width: 47.99rem) {
+    .poteau {
+      padding: 40px 0 56px;
+    }
+    .panneau {
+      gap: 14px;
+      min-height: 82px;
+      padding: 10px 48px 8px 16px;
+    }
+    .panneau.gauche {
+      padding: 10px 14px 8px 52px;
+    }
+    .poteau .panneau {
+      margin-right: 14px;
+      margin-left: 0;
+    }
+    .poteau .panneau.gauche {
+      margin-right: 0;
+      margin-left: 14px;
+    }
+    .panneau b {
+      font-size: 18.5px;
+      text-wrap: balance;
+    }
+    .panneau i {
+      font-size: 15px;
+    }
+    .panneau .cartouche {
+      min-width: 36px;
+      height: 36px;
+      font-size: 21px;
+    }
+    .itineraire a {
+      font-size: 19px;
+    }
+    .picto {
+      width: 72px;
+      height: 72px;
+    }
+    .picto > span {
+      width: 46px;
+      height: 46px;
+    }
   }
 
   /* Article body rendered from Airtable Markdown */
   .prose-article {
-    font-size: 1.15rem;
-    line-height: 1.75;
-    color: #2b2823;
+    font-size: 1.1875rem;
+    line-height: 1.65;
+    color: var(--ink);
   }
   .prose-article > * + * {
     margin-top: 1.15em;
@@ -242,71 +639,64 @@
     margin-top: 0;
   }
   .prose-article h2 {
-    font-size: 1.9rem;
-    line-height: 1.2;
-    margin-top: 2em;
-    color: var(--ink);
-    scroll-margin-top: 1.5rem;
+    font-size: clamp(1.8rem, 2.8vw, 2.25rem);
+    line-height: 1.1;
+    margin-top: 1.8em;
+    scroll-margin-top: 6rem;
   }
   .prose-article h3 {
-    font-size: 1.4rem;
-    line-height: 1.3;
-    margin-top: 1.7em;
-    color: var(--ink);
+    font-size: 1.5rem;
+    line-height: 1.2;
+    margin-top: 1.6em;
   }
   .prose-article h4 {
-    font-family: var(--font-sans);
-    font-size: 1rem;
-    font-weight: 700;
+    font-size: 1.1875rem;
+    font-weight: 800;
     margin-top: 1.5em;
   }
   .prose-article ul {
     list-style: disc;
-    padding-left: 1.4em;
+    padding-left: 1.3em;
   }
   .prose-article ol {
     list-style: decimal;
-    padding-left: 1.4em;
+    padding-left: 1.5em;
   }
   .prose-article li + li {
-    margin-top: 0.4em;
+    margin-top: 0.45em;
   }
   .prose-article li::marker {
-    color: var(--accent-ink);
+    color: var(--link);
+    font-weight: 900;
   }
   .prose-article strong {
-    font-weight: 650;
-    color: var(--ink);
+    font-weight: 800;
   }
   .prose-article a {
     color: var(--link);
     text-decoration: underline;
-    text-underline-offset: 3px;
+    text-underline-offset: 4px;
     text-decoration-thickness: 1px;
   }
   .prose-article a:hover {
     text-decoration-thickness: 2px;
   }
   .prose-article a.lien-partenaire {
-    font-weight: 600;
-    text-decoration-color: var(--accent);
+    font-weight: 700;
     text-decoration-thickness: 2px;
   }
   .prose-article .mention-partenaire {
     margin-left: 0.2em;
-    font-size: 0.65em;
-    color: var(--ink-muted);
+    font-size: 0.7em;
+    color: var(--ink-soft);
   }
   .prose-article blockquote {
-    position: relative;
-    padding: 1.1em 1.3em;
-    background: var(--postit);
-    font-family: var(--font-hand);
-    font-size: 1.45rem;
-    line-height: 1.35;
-    color: var(--ink);
-    transform: rotate(-0.6deg);
-    box-shadow: 0 12px 28px -16px rgb(31 29 26 / 0.45);
+    padding: 1.2em 1.4em 1.05em;
+    border-radius: var(--radius-lg);
+    background: var(--sky);
+    font-size: 1.3125rem;
+    font-weight: 600;
+    line-height: 1.45;
   }
   .prose-article code {
     font-family: ui-monospace, monospace;
@@ -317,84 +707,63 @@
   }
   .prose-article hr {
     border: 0;
-    border-top: 1px dashed #c9bfa8;
+    border-top: 1px solid var(--rule);
     margin-block: 2.5em;
   }
   .prose-article .table-wrap {
     clear: both; /* never squeezed beside a floating Short */
     overflow-x: auto;
-    background: var(--sheet);
-    box-shadow: var(--shadow-card);
   }
   .prose-article table {
     width: 100%;
     border-collapse: collapse;
-    font-size: 0.95rem;
-    line-height: 1.5;
+    font-size: 1.0625rem;
+    line-height: 1.4;
   }
   .prose-article th,
   .prose-article td {
-    padding: 0.75em 1em;
+    min-width: 8.5rem;
+    padding: 0.85em 1em 0.75em 0;
     text-align: left;
     vertical-align: top;
-    border-top: 1px solid #e6e0d0;
+    border-bottom: 1px solid var(--rule);
   }
   .prose-article thead th {
-    font-family: var(--font-serif);
     font-weight: 800;
-    border-top: 0;
-    border-bottom: 2px solid var(--ink);
+    border-bottom: 3px solid var(--ink);
   }
   .prose-article img {
     max-width: 100%;
     height: auto;
-    background: var(--sheet);
-    padding: 0.6rem 0.6rem 1.8rem;
-    box-shadow: var(--shadow-card);
+    border: 1px solid var(--rule);
+    border-radius: 4px;
   }
   .prose-compact {
-    font-size: 1.05rem;
+    font-size: 1.0625rem;
+    line-height: 1.6;
   }
   .prose-compact > * + * {
     margin-top: 0.8em;
   }
 }
 
-/* Entrance animations */
-@keyframes settle {
+@keyframes pose {
   from {
-    opacity: 0;
-    transform: translateY(16px) rotate(var(--r, 0deg));
-  }
-  to {
-    opacity: 1;
-    transform: rotate(var(--r, 0deg));
+    transform: perspective(900px) rotateY(var(--a));
   }
 }
-@keyframes draw {
-  to {
-    stroke-dashoffset: 0;
+@keyframes rond {
+  from {
+    transform: scale(0);
+  }
+  65% {
+    transform: scale(1.28);
   }
 }
-.settle {
-  animation: settle 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) both;
-}
-.delay-1 {
-  animation-delay: 0.1s;
-}
-.delay-2 {
-  animation-delay: 0.3s;
-}
-.delay-3 {
-  animation-delay: 0.5s;
-}
-.delay-4 {
-  animation-delay: 0.7s;
-}
-.draw {
-  stroke-dasharray: 600;
-  stroke-dashoffset: 600;
-  animation: draw 1.4s 0.6s ease forwards;
+@keyframes trait {
+  from {
+    transform: scaleY(0);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -403,8 +772,5 @@
   *::after {
     animation: none !important;
     transition: none !important;
-  }
-  .draw {
-    stroke-dashoffset: 0;
   }
 }

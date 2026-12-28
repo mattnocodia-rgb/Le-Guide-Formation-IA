@@ -1,18 +1,18 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { track } from "@/lib/track";
-import type React from "react";
 
-import { ArticleCard } from "@/components/site/Cards";
+import { EmptyState, GuideList } from "@/components/site/Cards";
 import { Faq } from "@/components/site/Faq";
+import { Cartouche, guidesLabel, step, voieNumber } from "@/components/site/Panneaux";
 import { PageFrame } from "@/components/site/SiteChrome";
 import { getCategoryData } from "@/lib/content.functions";
 import {
-  CATEGORIES,
   SITE_NAME,
   absUrl,
   categoryBySlug,
   formatDateFr,
   jsonLdScript,
+  keepTogether,
   ogImageFor,
   pageHead,
 } from "@/lib/site";
@@ -69,217 +69,190 @@ export const Route = createFileRoute("/categorie/$slug")({
   component: CategoryPage,
 });
 
-const r = (deg: string) => ({ "--r": deg }) as React.CSSProperties;
-
 function CategoryPage() {
   const { articles, ressources, slug, guide } = Route.useLoaderData();
   const category = categoryBySlug(slug)!;
-  const index = CATEGORIES.findIndex((c) => c.slug === slug);
-  const total = articles.length + (guide?.parcours.length ?? 0);
+  const n = voieNumber(slug);
+  const parcours = guide?.parcours ?? [];
+  const all = [...parcours.map((p) => p.article), ...articles];
+  const first = all[0];
+  // White and yellow signs need the dark button.
+  const button = n === 3 || n === 5 ? "btn-ink" : "btn-paper";
 
   return (
     <PageFrame activeSlug={slug}>
-      <section className="container-wide flex flex-col gap-4 pt-2 pb-10">
-        <nav aria-label="Fil d'Ariane" className="flex gap-2 text-sm text-muted-foreground">
-          <Link to="/" className="text-muted-foreground">
-            Accueil
-          </Link>
-          <span aria-hidden="true">›</span>
-          <span className="text-ink">{category.name}</span>
-        </nav>
-        <p className="note settle m-0 mt-5 self-start text-[28px]" style={r("-2deg")}>
-          voie n° {index + 1}
-        </p>
-        <h1 className="settle delay-1 m-0 max-w-[900px] text-[clamp(36px,4.8vw,58px)] leading-[1.04] tracking-[-0.03em]">
-          {guide?.h1 ?? category.name}
-        </h1>
-        {guide ? (
-          <div
-            className="prose-article settle delay-2 max-w-[720px] text-xl leading-relaxed text-ink-soft"
-            dangerouslySetInnerHTML={{ __html: guide.introHtml }}
-          />
-        ) : (
-          <p className="settle delay-2 m-0 max-w-[680px] text-xl leading-relaxed text-ink-soft">
-            {category.description}
-          </p>
-        )}
-        <p className="m-0 text-sm text-muted-foreground">
-          {total === 0 ? "Aucun guide pour l'instant" : `${total} guide${total > 1 ? "s" : ""}`}
-          {guide ? ` · mis à jour le ${formatDateFr(guide.updated)}` : ""}
-        </p>
+      <section className={`bandeau voie-${n}`}>
+        <div className="container-wide pt-7 pb-14 md:pb-20">
+          <nav aria-label="Fil d'Ariane" className="mb-10 flex flex-wrap gap-2 text-base md:mb-13">
+            <Link to="/" className="underline underline-offset-4">
+              Accueil
+            </Link>
+            <span aria-hidden="true">/</span>
+            <span>{category.name}</span>
+          </nav>
+          <div className="grid items-end gap-x-18 gap-y-9 lg:grid-cols-[8fr_4fr]">
+            <div>
+              <Cartouche
+                n={n}
+                className="mb-7 h-[72px] min-w-[72px] rounded-[9px] border-4 pt-[7px] text-[46px]"
+              />
+              <h1 className="m-0 text-[clamp(38px,4.8vw,68px)] leading-none tracking-[-0.03em]">
+                {keepTogether(guide?.h1 ?? category.name)}
+              </h1>
+              {guide ? (
+                <div
+                  className="prose-article mt-6 max-w-[62ch] text-xl leading-[1.55]"
+                  dangerouslySetInnerHTML={{ __html: guide.introHtml }}
+                />
+              ) : (
+                <p className="m-0 mt-6 max-w-[62ch] text-xl leading-[1.55]">
+                  {category.description}
+                </p>
+              )}
+            </div>
+            <div>
+              <p className="m-0 text-[30px] leading-[1.2] font-black">
+                {all.length > 0
+                  ? guidesLabel(
+                      all.length,
+                      all.reduce((sum, a) => sum + a.readingMinutes, 0),
+                    )
+                  : "Aucun guide pour l'instant"}
+              </p>
+              {guide ? (
+                <p className="m-0 mt-2 text-lg italic">
+                  Mis à jour le {formatDateFr(guide.updated)}
+                </p>
+              ) : null}
+              {first ? (
+                <Link
+                  to="/$slug"
+                  params={{ slug: first.slug }}
+                  className={`${button} mt-6 w-full text-lg sm:w-auto`}
+                >
+                  Commencer par le premier guide
+                </Link>
+              ) : null}
+            </div>
+          </div>
+        </div>
       </section>
+
+      <div className="container-wide grid items-start gap-x-22 gap-y-14 py-17 md:py-26 lg:grid-cols-[7fr_5fr]">
+        <div className="min-w-0">
+          {parcours.length > 0 ? (
+            <section aria-labelledby="parcours">
+              <h2 id="parcours" className="titre-section mb-10">
+                L'itinéraire
+              </h2>
+              <ol className={`itineraire voie-${n}`}>
+                {parcours.map(({ article: a, why }, i) => (
+                  <li key={a.slug} style={step(i)}>
+                    <div className="flex items-baseline justify-between gap-4 md:gap-6">
+                      <h3 className="m-0 text-[21px] leading-[1.3] tracking-normal">
+                        <Link to="/$slug" params={{ slug: a.slug }}>
+                          {keepTogether(a.title)}
+                        </Link>
+                      </h3>
+                      <span className="duree">{a.readingMinutes} min</span>
+                    </div>
+                    <p className="m-0 text-[17px] leading-normal text-ink-soft">{why}</p>
+                  </li>
+                ))}
+              </ol>
+            </section>
+          ) : null}
+          {articles.length > 0 ? (
+            <section aria-labelledby="autres" className={parcours.length > 0 ? "mt-16" : ""}>
+              <h2 id="autres" className="m-0 mb-6 text-[clamp(26px,2.8vw,32px)]">
+                {parcours.length > 0 ? "Les autres guides de la rubrique" : "Les guides"}
+              </h2>
+              <GuideList articles={articles} />
+            </section>
+          ) : null}
+          {all.length === 0 ? (
+            <EmptyState>Les guides de cette rubrique arrivent bientôt.</EmptyState>
+          ) : null}
+        </div>
+
+        {guide ? (
+          <section
+            aria-labelledby="formation"
+            className="rounded-lg border-[5px] border-ink px-6 pt-8 pb-7 md:px-8"
+          >
+            <h2 id="formation" className="m-0 text-[32px]">
+              La formation qui correspond
+            </h2>
+            <p className="m-0 mt-3.5 text-[19px] leading-[1.4] font-bold">{guide.cube.title}</p>
+            <ul className="m-0 mt-5 list-none p-0">
+              {guide.cube.facts.map((f) => (
+                <li key={f} className="border-t-2 border-ink pt-3 pb-2.5 text-lg leading-[1.4]">
+                  {f}
+                </li>
+              ))}
+            </ul>
+            <div className="mt-3.5 flex flex-col items-center gap-3.5">
+              {guide.cube.links.map((l, i) => (
+                <a
+                  key={l.url}
+                  href={track(l.url, "categorie")}
+                  rel="sponsored noopener"
+                  target="_blank"
+                  className={i === 0 ? "btn-ink w-full text-lg" : "lien py-1 text-lg text-ink"}
+                >
+                  {l.label}
+                </a>
+              ))}
+            </div>
+            <p className="m-0 mt-4 text-[15px] leading-[1.45] text-ink-soft">
+              Liens partenaires : commission sans surcoût pour vous. Informations relevées sur le
+              site de l'École Cube le 7 décembre 2026.
+            </p>
+          </section>
+        ) : ressources ? (
+          <section
+            aria-labelledby="formation"
+            className="rounded-lg border-[5px] border-ink px-6 pt-8 pb-7 md:px-8"
+          >
+            <h2 id="formation" className="m-0 text-[32px]">
+              Les masterclass gratuites de l'École Cube
+            </h2>
+            <a
+              href={track(ressources.url, "categorie")}
+              rel="sponsored noopener"
+              target="_blank"
+              className="btn-ink mt-6 w-full text-lg"
+            >
+              Voir les replays
+            </a>
+            <p className="m-0 mt-3 text-[15px] text-ink-soft">Lien partenaire</p>
+          </section>
+        ) : null}
+      </div>
 
       {guide ? (
         <>
-          {/* The matching École Cube programme */}
-          <section aria-labelledby="formation" className="container-wide pb-12">
-            <div
-              className="tilt flex flex-wrap items-start justify-between gap-6 bg-ink px-7 py-7 text-paper shadow-[var(--shadow-card)] md:px-9"
-              style={r("-0.4deg")}
-            >
-              <div className="flex max-w-[640px] flex-col gap-3">
-                <span className="font-hand text-[26px] font-semibold text-[#f1a08f]">
-                  La formation qui correspond
-                </span>
-                <h2 id="formation" className="m-0 font-serif text-[26px] leading-[1.15] text-paper">
-                  {guide.cube.title}
-                </h2>
-                <ul className="m-0 flex list-disc flex-col gap-1 pl-5 text-[16px] leading-relaxed text-[#e9e3d6]">
-                  {guide.cube.facts.map((f) => (
-                    <li key={f}>{f}</li>
-                  ))}
-                </ul>
-                <p className="m-0 text-[12px] text-[#b7af9f]">
-                  Relevé sur le site de l'École Cube le 7 décembre 2026.
-                </p>
-              </div>
-              <div className="flex flex-col items-start gap-3">
-                {guide.cube.links.map((l, i) => (
-                  <a
-                    key={l.url}
-                    href={track(l.url, "categorie")}
-                    rel="sponsored noopener"
-                    target="_blank"
-                    className={`${i === 0 ? "btn-paper" : "font-semibold text-paper underline underline-offset-4"} min-h-[46px] text-sm`}
-                  >
-                    {l.label} ↗
-                  </a>
-                ))}
-                <span className="text-[11px] text-[#b7af9f]">
-                  Liens partenaires : commission sans surcoût pour vous
-                </span>
+          <section aria-label={category.name} className="bg-paper-light py-17 md:py-26">
+            <div className="container-wide">
+              <div
+                className="prose-article max-w-[760px]"
+                dangerouslySetInnerHTML={{ __html: guide.bodyHtml }}
+              />
+            </div>
+          </section>
+          <section className="container-wide py-17 md:py-26">
+            <div className="flex max-w-[860px] flex-col gap-14">
+              {guide.faq.length > 0 ? <Faq items={guide.faq} /> : null}
+              <div>
+                <h2 className="m-0 mb-3 text-2xl">Sources</h2>
+                <div
+                  className="prose-article prose-compact text-base text-ink-soft"
+                  dangerouslySetInnerHTML={{ __html: guide.sourcesHtml }}
+                />
               </div>
             </div>
           </section>
-
-          {/* Main text */}
-          <section aria-label={category.name} className="container-wide pb-16">
-            <div
-              className="prose-article max-w-[760px]"
-              dangerouslySetInnerHTML={{ __html: guide.bodyHtml }}
-            />
-          </section>
-
-          {/* Reading order */}
-          {guide.parcours.length > 0 ? (
-            <section
-              aria-labelledby="parcours"
-              className="container-wide flex flex-col gap-7 pb-16"
-            >
-              <div className="flex flex-col gap-2">
-                <p className="note m-0 -rotate-1 self-start text-[24px]">dans cet ordre</p>
-                <h2 id="parcours" className="m-0 text-[clamp(30px,3.2vw,38px)]">
-                  Par où commencer ?
-                </h2>
-              </div>
-              <div
-                className="sheet relative max-w-[920px] px-6 pt-8 pb-4 md:px-10"
-                style={r("-0.3deg")}
-              >
-                <div
-                  aria-hidden="true"
-                  className="tape tape-yellow top-[-10px] left-10 -rotate-2"
-                />
-                <ol className="m-0 list-none p-0">
-                  {guide.parcours.map(({ article: a, why }, i) => (
-                    <li
-                      key={a.slug}
-                      className="relative flex gap-5 border-b border-dashed border-rule py-5 last:border-b-0 md:gap-8"
-                    >
-                      <span
-                        aria-hidden="true"
-                        className="font-hand w-10 shrink-0 text-[46px] leading-none font-semibold text-accent md:w-12"
-                      >
-                        {i + 1}
-                      </span>
-                      <div className="flex min-w-0 flex-col gap-1.5">
-                        <h3 className="m-0 text-[21px] leading-[1.2] md:text-[23px]">
-                          <Link
-                            to="/$slug"
-                            params={{ slug: a.slug }}
-                            className="text-ink no-underline after:absolute after:inset-0 after:content-[''] hover:underline hover:decoration-accent hover:underline-offset-4"
-                          >
-                            {a.title}
-                          </Link>
-                        </h3>
-                        <p className="m-0 text-base leading-relaxed text-ink-soft">{why}</p>
-                        <p className="m-0 text-[13px] text-muted-foreground">
-                          {a.readingMinutes} min
-                        </p>
-                      </div>
-                    </li>
-                  ))}
-                </ol>
-              </div>
-            </section>
-          ) : null}
         </>
-      ) : ressources ? (
-        <section aria-label="Recommandation" className="container-wide pb-12">
-          <a
-            href={track(ressources.url, "categorie")}
-            rel="sponsored noopener"
-            target="_blank"
-            className="tilt flex flex-wrap items-center justify-between gap-4 bg-ink px-7 py-6 text-paper no-underline shadow-[var(--shadow-card)]"
-            style={r("-0.6deg")}
-          >
-            <span className="flex flex-col gap-1">
-              <span className="font-hand text-[26px] font-semibold text-[#f1a08f]">
-                Mon conseil pour démarrer
-              </span>
-              <span className="font-serif text-[22px] font-extrabold">
-                Les masterclass gratuites de l'École Cube
-              </span>
-            </span>
-            <span className="flex flex-col items-end gap-1">
-              <span className="btn-paper min-h-[46px] text-sm">Voir les replays ↗</span>
-              <span className="text-[11px] text-[#b7af9f]">Lien partenaire</span>
-            </span>
-          </a>
-        </section>
-      ) : null}
-
-      {/* Other guides of the rubrique */}
-      {articles.length > 0 ? (
-        <section aria-labelledby="autres" className="container-wide flex flex-col gap-7 pb-16">
-          {guide ? (
-            <h2 id="autres" className="m-0 text-[clamp(26px,2.8vw,32px)]">
-              Les autres guides de la rubrique
-            </h2>
-          ) : null}
-          <div className="grid grid-cols-[repeat(auto-fill,minmax(300px,1fr))] gap-6">
-            {articles.map((a, i) => (
-              <ArticleCard
-                key={a.slug}
-                article={a}
-                index={i}
-                showCategory={false}
-                headingLevel={guide ? 3 : 2}
-              />
-            ))}
-          </div>
-        </section>
-      ) : total === 0 ? (
-        <section className="container-wide pb-24">
-          <div className="postit tilt max-w-xl p-6" style={r("-1deg")}>
-            <p className="note m-0 text-[26px] text-ink">
-              Les guides de cette catégorie arrivent bientôt.
-            </p>
-          </div>
-        </section>
-      ) : null}
-
-      {guide ? (
-        <section className="container-wide flex max-w-[860px] flex-col gap-12 pb-24">
-          {guide.faq.length > 0 ? <Faq items={guide.faq} /> : null}
-          <div className="flex flex-col gap-2">
-            <h2 className="m-0 text-[22px]">Sources</h2>
-            <div
-              className="prose-article prose-compact text-[15px] text-ink-soft"
-              dangerouslySetInnerHTML={{ __html: guide.sourcesHtml }}
-            />
-          </div>
-        </section>
       ) : null}
     </PageFrame>
   );

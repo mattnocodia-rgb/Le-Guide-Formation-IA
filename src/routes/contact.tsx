@@ -1,6 +1,6 @@
 import { Link, createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
-import type { CSSProperties, FormEvent } from "react";
+import type { FormEvent } from "react";
 import { z } from "zod";
 
 import { PageFrame } from "@/components/site/SiteChrome";
@@ -16,11 +16,10 @@ import {
 } from "@/lib/site";
 
 const PATH = "/contact";
-const r = (deg: string) => ({ "--r": deg }) as CSSProperties;
 const NEED_IDS = CONTACT_NEEDS.map((n) => n.id) as [ContactNeedId, ...ContactNeedId[]];
 
 const field =
-  "w-full rounded-md border border-rule bg-paper px-3 py-2 text-[16px] text-ink outline-none focus:border-accent focus:ring-2 focus:ring-accent/30";
+  "w-full rounded-md border-2 border-ink-soft bg-paper px-3 py-2 text-[16px] text-ink outline-none focus:border-accent focus:ring-2 focus:ring-accent/30";
 const label = "mb-1 block text-[15px] font-semibold";
 
 export const Route = createFileRoute("/contact")({
@@ -84,11 +83,7 @@ function ContactPage() {
 
   const err = (k: keyof ContactErrors) =>
     errors[k] ? (
-      <p
-        id={`${k}-error`}
-        role="alert"
-        className="m-0 mt-1 text-[14px] font-semibold text-accent-ink"
-      >
+      <p id={`${k}-error`} role="alert" className="m-0 mt-1 text-[14px] font-semibold text-danger">
         {errors[k]}
       </p>
     ) : null;
@@ -97,7 +92,7 @@ function ContactPage() {
       ? {
           "aria-invalid": true,
           "aria-describedby": `${k}-error`,
-          className: `${field} border-accent`,
+          className: `${field} border-danger`,
         }
       : { className: field };
 
@@ -144,8 +139,10 @@ function ContactPage() {
   return (
     <PageFrame>
       <section className="container-wide max-w-[760px] pt-12 pb-20 md:pt-16">
-        <p className="note m-0 -rotate-2 text-[28px]">parlons de votre projet</p>
-        <h1 className="mt-3 mb-6 text-[clamp(36px,5vw,56px)] leading-[1.05]">Me contacter</h1>
+        <p className="note m-0 text-lg">parlons de votre projet</p>
+        <h1 className="mt-3 mb-6 text-[clamp(38px,4.8vw,68px)] leading-none tracking-[-0.03em]">
+          Me contacter
+        </h1>
         <p className="m-0 text-xl leading-relaxed text-ink-soft">
           Un audit de votre site, des articles pour être référencé sur Google et les IA, une
           automatisation ou un site web : décrivez votre besoin en quelques lignes, je vous réponds
@@ -157,7 +154,7 @@ function ContactPage() {
             alt={`${AUTHOR_NAME}, product builder no-code à Nantes`}
             width={80}
             height={80}
-            className="block h-20 w-20 shrink-0 rounded-full object-cover"
+            className="block h-20 w-20 shrink-0 rounded-md border-2 border-ink object-cover"
           />
           <figcaption className="text-[16px] leading-snug text-ink-soft">
             <strong className="block text-ink">{AUTHOR_NAME}</strong>
@@ -169,9 +166,8 @@ function ContactPage() {
         </figure>
 
         {state === "sent" ? (
-          <div className="sheet relative mt-10 p-6 md:p-8" style={r("-0.5deg")}>
-            <span aria-hidden="true" className="tape -top-2.5 left-10" style={r("3deg")} />
-            <p className="note m-0 -rotate-1 text-[26px]">c'est bien reçu !</p>
+          <div className="sheet relative mt-10 p-6 md:p-8">
+            <p className="note m-0 text-lg">c'est bien reçu !</p>
             <h2 className="m-0 mt-1 text-[clamp(26px,2.8vw,34px)] leading-tight">
               Merci{sent?.prenom ? ` ${sent.prenom}` : ""}, votre message est arrivé
             </h2>
@@ -369,7 +365,7 @@ function ContactPage() {
                 {state === "sending" ? "Envoi…" : "Envoyer ma demande"}
               </button>
               {state === "error" ? (
-                <p role="alert" className="m-0 text-[15px] font-semibold text-accent-ink">
+                <p role="alert" className="m-0 text-[15px] font-semibold text-danger">
                   L'envoi n'a pas fonctionné. Réessayez, ou écrivez directement à{" "}
                   <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.
                 </p>

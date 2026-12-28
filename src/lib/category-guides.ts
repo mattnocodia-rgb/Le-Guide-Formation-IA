@@ -97,7 +97,7 @@ Le métier convient à ceux qui aiment résoudre des problèmes concrets et appr
 
 ## Salarié ou freelance ?
 
-Le métier s'exerce surtout en indépendant pour l'instant. La micro-entreprise est le statut le plus simple pour démarrer, avec un plafond de 83 600 € de chiffre d'affaires par an pour les prestations de services de 2026 à 2028. Les trois sujets qui font la différence au lancement sont le statut et le contrat, le portfolio, et la conduite d'un projet client : ils ont chacun leur guide dans le parcours ci-dessous.`,
+Le métier s'exerce surtout en indépendant pour l'instant. La micro-entreprise est le statut le plus simple pour démarrer, avec un plafond de 83 600 € de chiffre d'affaires par an pour les prestations de services de 2026 à 2028. Les trois sujets qui font la différence au lancement sont le statut et le contrat, le portfolio, et la conduite d'un projet client : ils ont chacun leur guide dans l'itinéraire en haut de page.`,
     parcours: [
       {
         slug: "devenir-product-builder",
@@ -431,7 +431,7 @@ L'École Cube propose la formation Growth Marketer IA, 6 mois à temps partiel p
     },
     body: `## Quel financement selon votre situation ?
 
-Le bon financement dépend d'abord de votre statut. Le tableau résume les dispositifs les plus utilisés en 2026 ; chaque ligne a son guide détaillé dans le parcours ci-dessous.
+Le bon financement dépend d'abord de votre statut. Le tableau résume les dispositifs les plus utilisés en 2026 ; chaque ligne a son guide détaillé dans l'itinéraire en haut de page.
 
 | Votre situation | Financements possibles | À savoir |
 |---|---|---|
@@ -500,4 +500,29 @@ export function rubriqueOfArticle(slug: string): string | undefined {
   return Object.entries(CATEGORY_GUIDES).find(([, g]) =>
     g.parcours.some((p) => p.slug === slug),
   )?.[0];
+}
+
+/** Published guides of a rubrique in reading order, with the reason to read each one. */
+export function orderedParcours<T extends { slug: string }>(
+  categorySlug: string,
+  published: T[],
+): { why: string; article: T }[] {
+  const bySlug = new Map(published.map((a) => [a.slug, a]));
+  return (CATEGORY_GUIDES[categorySlug]?.parcours ?? []).flatMap((p) => {
+    const article = bySlug.get(p.slug);
+    return article ? [{ why: p.why, article }] : [];
+  });
+}
+
+/** Where a guide stands in its rubrique's reading order, and the guide to read next. */
+export function parcoursPosition<T extends { slug: string }>(
+  categorySlug: string | null,
+  slug: string,
+  published: T[],
+): { position: number; total: number; next: T | null } | null {
+  if (!categorySlug) return null;
+  const list = orderedParcours(categorySlug, published);
+  const i = list.findIndex((p) => p.article.slug === slug);
+  if (i < 0) return null;
+  return { position: i + 1, total: list.length, next: list[i + 1]?.article ?? null };
 }

@@ -1,5 +1,5 @@
 import { Link, createFileRoute } from "@tanstack/react-router";
-import type { CSSProperties, ReactNode } from "react";
+import type { ReactNode } from "react";
 
 import { ForWho } from "@/components/for-who";
 import { PageFrame } from "@/components/site/SiteChrome";
@@ -14,8 +14,6 @@ import {
 
 const PATH = "/creation-site-web";
 const IMG = "/img/site-web";
-const r = (deg: string) => ({ "--r": deg }) as CSSProperties;
-
 /* Same sequence as the presentation deck: hook, trades, who I am, my own projects,
    what happens next, prices, SEO/AEO/GEO, bonus, timeline, next steps (+ FAQ for search). */
 
@@ -212,9 +210,7 @@ function Band({
   return (
     <section aria-labelledby={title ? id : undefined} className={`py-16 md:py-20 ${tone}`}>
       <div className="container-wide max-w-[1080px]">
-        {kicker ? (
-          <p className="note m-0 -rotate-1 text-[24px] [color:inherit] opacity-90">{kicker}</p>
-        ) : null}
+        {kicker ? <p className="note m-0 text-lg [color:inherit] opacity-90">{kicker}</p> : null}
         {title ? (
           <h2 id={id} className="m-0 mt-1 text-[clamp(28px,3.6vw,42px)] leading-[1.1]">
             {title}
@@ -231,7 +227,7 @@ function MaquetteButton({ light = false }: { light?: boolean }) {
     <Link
       to="/contact"
       search={{ besoin: "site" }}
-      className={`btn-ink text-[16px] ${light ? "!bg-postit !text-ink" : ""}`}
+      className={`btn-ink text-[16px] ${light ? "!bg-sky !text-ink" : ""}`}
     >
       Demander ma maquette
     </Link>
@@ -245,7 +241,7 @@ function CreationSiteWeb() {
       <section className="bg-accent text-ink">
         <div className="container-wide grid max-w-[1080px] items-center gap-10 py-14 md:grid-cols-[1.05fr_0.95fr] md:py-20">
           <div className="flex flex-col gap-5">
-            <p className="note m-0 -rotate-2 text-[26px] text-ink">accompagnement · site web</p>
+            <p className="note m-0 text-lg text-ink">accompagnement · site web</p>
             <h1 className="m-0 text-[clamp(40px,6vw,68px)] leading-[1.02]">
               Votre site web vous attend !
             </h1>
@@ -271,13 +267,9 @@ function CreationSiteWeb() {
               alt="Exemple de site d'artisan : un plâtrier fictif à Bouguenais, sur ordinateur"
               width={960}
               height={600}
-              className="tilt w-[88%] rounded-lg border-4 border-ink shadow-[var(--shadow-card)]"
-              style={r("2deg")}
+              className="w-[88%] rounded-lg border-4 border-ink"
             />
-            <div
-              className="absolute right-0 bottom-0 w-[30%] overflow-hidden rounded-[22px] border-[6px] border-ink bg-ink shadow-[var(--shadow-card)]"
-              style={{ transform: "rotate(-3deg)" }}
-            >
+            <div className="absolute right-0 bottom-0 w-[30%] overflow-hidden rounded-[22px] border-[6px] border-ink bg-ink">
               <img
                 src={`${IMG}/demo-batiment-mobile.webp`}
                 alt="Le même site sur téléphone"
@@ -310,11 +302,7 @@ function CreationSiteWeb() {
       <Band id="metier" kicker="fait pour votre métier" title="Un site pensé pour chaque métier">
         <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
           {DEMOS.map((d, i) => (
-            <figure
-              key={d.title}
-              className="sheet m-0 flex flex-col gap-3 rounded-lg p-4 text-ink"
-              style={{ transform: `rotate(${i % 2 ? "1deg" : "-1deg"})` }}
-            >
+            <figure key={d.title} className="sheet m-0 flex flex-col gap-3 rounded-lg p-4 text-ink">
               <img
                 src={d.img}
                 alt={d.alt}
@@ -324,7 +312,7 @@ function CreationSiteWeb() {
                 className="w-full rounded border border-rule"
               />
               <figcaption className="flex flex-col gap-1">
-                <span className="font-serif text-[20px] font-extrabold">{d.title}</span>
+                <span className="text-[20px] font-extrabold">{d.title}</span>
                 <span className="text-[15px] leading-normal text-ink-soft">{d.text}</span>
               </figcaption>
             </figure>
@@ -353,10 +341,7 @@ function CreationSiteWeb() {
               loading="lazy"
               className="aspect-square w-full rounded-full object-cover"
             />
-            <span
-              className="postit absolute -right-2 bottom-2 rounded-sm px-3 py-1.5 font-hand text-[20px] text-ink"
-              style={r("-6deg")}
-            >
+            <span className="encadre absolute -right-2 bottom-2 rounded-sm px-3 py-1.5 text-[20px] text-ink">
               Je parle humain, pas jargon.
             </span>
           </div>
@@ -366,7 +351,7 @@ function CreationSiteWeb() {
                 <span className="inline-block rounded-full bg-accent px-3 py-0.5 text-[14px] font-bold text-ink">
                   {c.title}
                 </span>
-                <p className="m-0 mt-2 text-[17px] leading-relaxed text-[#d9d2c3]">{c.text}</p>
+                <p className="m-0 mt-2 text-[17px] leading-relaxed text-[#dce4ea]">{c.text}</p>
               </li>
             ))}
           </ul>
@@ -380,8 +365,7 @@ function CreationSiteWeb() {
             href="https://endo-serenite.fr/"
             target="_blank"
             rel="noopener"
-            className="sheet tilt flex items-center gap-5 rounded-lg p-5 text-ink no-underline"
-            style={r("-0.8deg")}
+            className="sheet flex items-center gap-5 rounded-lg p-5 text-ink no-underline"
           >
             <img
               src={`${IMG}/endo-serenite.webp`}
@@ -409,8 +393,7 @@ function CreationSiteWeb() {
           </a>
           <Link
             to="/"
-            className="tilt flex flex-col gap-4 rounded-lg bg-ink p-5 text-paper no-underline shadow-[var(--shadow-card)]"
-            style={r("0.8deg")}
+            className="flex flex-col gap-4 rounded-lg bg-ink p-5 text-paper no-underline"
           >
             <img
               src={`${IMG}/le-guide.webp`}
@@ -420,11 +403,11 @@ function CreationSiteWeb() {
               loading="lazy"
               className="w-full rounded"
             />
-            <span className="text-[15px] leading-normal text-[#d9d2c3]">
+            <span className="text-[15px] leading-normal text-[#dce4ea]">
               Le site que vous lisez : des guides écrits pour être trouvés sur Google et cités par
               les IA, que je mets à jour sans toucher au code.
             </span>
-            <span className="text-[15px] font-bold text-postit">formation-ia.optimatt.fr →</span>
+            <span className="text-[15px] font-bold text-sky">formation-ia.optimatt.fr →</span>
           </Link>
         </div>
         <p className="m-0 mt-6 text-[16px]">
@@ -442,11 +425,7 @@ function CreationSiteWeb() {
         </p>
         <ul className="m-0 grid list-none grid-cols-1 gap-5 p-0 md:grid-cols-3">
           {SUITE.map((s, i) => (
-            <li
-              key={s.title}
-              className={`tilt rounded-lg p-6 shadow-[var(--shadow-card)] ${s.tone}`}
-              style={r(i === 1 ? "1deg" : "-1deg")}
-            >
+            <li key={s.title} className={`rounded-lg p-6 ${s.tone}`}>
               <h3 className="m-0 text-[21px]">{s.title}</h3>
               <p className="m-0 mt-2 text-[15.5px] leading-normal opacity-90">{s.text}</p>
             </li>
@@ -465,14 +444,14 @@ function CreationSiteWeb() {
             {FORMULES.map((f, i) => (
               <div
                 key={f.name}
-                className={`flex flex-col gap-3 rounded-lg p-6 shadow-[var(--shadow-card)] ${
+                className={`flex flex-col gap-3 rounded-lg p-6 ${
                   i === 1 ? "bg-ink text-paper" : "sheet text-ink"
                 }`}
               >
                 <h3 className="m-0 text-[20px]">{f.name}</h3>
                 <p
-                  className={`m-0 font-serif text-[44px] leading-none font-extrabold ${
-                    i === 1 ? "text-postit" : "text-accent-ink"
+                  className={`m-0 text-[44px] leading-none font-extrabold ${
+                    i === 1 ? "text-sky" : "text-accent-ink"
                   }`}
                 >
                   {f.price}
@@ -487,9 +466,9 @@ function CreationSiteWeb() {
                 </p>
               </div>
             ))}
-            <div className="flex flex-col gap-3 rounded-lg bg-accent p-6 text-ink shadow-[var(--shadow-card)]">
+            <div className="flex flex-col gap-3 rounded-lg bg-sky p-6 text-ink">
               <h3 className="m-0 text-[20px]">Ensuite</h3>
-              <p className="m-0 font-serif text-[44px] leading-none font-extrabold">≈ 1 € / mois</p>
+              <p className="m-0 text-[44px] leading-none font-extrabold">≈ 1 € / mois</p>
               <p className="m-0 text-[15px] leading-normal">
                 Votre nom de domaine, c'est tout. Hébergement gratuit, aucun abonnement.
               </p>
@@ -506,7 +485,7 @@ function CreationSiteWeb() {
       </section>
 
       {/* 7. Trouvé sur Google, cité par les IA */}
-      <Band id="seo" title="Trouvé sur Google, cité par les IA" tone="bg-postit text-ink">
+      <Band id="seo" title="Trouvé sur Google, cité par les IA" tone="bg-sky text-ink">
         <span className="-mt-4 mb-6 inline-block rounded-full bg-ink px-3 py-1 text-[13px] font-bold text-paper">
           Inclus dans la formule à 990 €
         </span>
@@ -526,9 +505,9 @@ function CreationSiteWeb() {
               </li>
             ))}
           </ul>
-          <div aria-hidden="true" className="sheet p-6" style={{ transform: "rotate(2deg)" }}>
+          <div aria-hidden="true" className="sheet p-6">
             <p className="m-0 text-[12px] text-ink-soft">← Retour au site</p>
-            <p className="m-0 mt-3 font-serif text-[24px] leading-tight font-extrabold">
+            <p className="m-0 mt-3 text-[24px] leading-tight font-extrabold">
               Comment mieux dormir avec la sophrologie ?
             </p>
             <p className="m-0 mt-2 text-[12px] text-ink-soft">Publié par votre praticienne</p>
@@ -551,12 +530,12 @@ function CreationSiteWeb() {
         title="Un assistant d'aide à la rédaction de vos articles"
         tone="bg-ink text-paper"
       >
-        <span className="-mt-4 mb-6 inline-block rounded-full bg-postit px-3 py-1 text-[13px] font-bold text-ink">
+        <span className="-mt-4 mb-6 inline-block rounded-full bg-sky px-3 py-1 text-[13px] font-bold text-ink">
           Bonus offert avec la formule à 990 €
         </span>
         <div className="grid items-center gap-10 md:grid-cols-[1.1fr_0.9fr]">
           <div>
-            <p className="m-0 max-w-[560px] text-[17px] leading-relaxed text-[#d9d2c3]">
+            <p className="m-0 max-w-[560px] text-[17px] leading-relaxed text-[#dce4ea]">
               Publier des articles fait venir des clients, encore faut-il avoir le temps de les
               écrire. Vous donnez un sujet de votre métier : l'assistant écrit l'article pour que
               Google vous trouve et que ChatGPT vous recommande. Je l'installe avec vous pendant la
@@ -577,16 +556,15 @@ function CreationSiteWeb() {
               ))}
             </ol>
             <p className="m-0 mt-6 flex flex-wrap items-center gap-x-4 gap-y-2">
-              <Link to="/skill-seo-aeo-geo" className="font-bold text-postit">
+              <Link to="/skill-seo-aeo-geo" className="font-bold text-sky">
                 En savoir plus sur l'assistant →
               </Link>
-              <span className="text-[14px] text-[#b7af9f]">29 € sur ce site, offert ici.</span>
+              <span className="text-[14px] text-[#aebbc5]">29 € sur ce site, offert ici.</span>
             </p>
           </div>
           <div
             aria-hidden="true"
             className="flex flex-col gap-3 rounded-lg bg-paper-light p-5 text-ink"
-            style={{ transform: "rotate(-1.5deg)" }}
           >
             {[
               ["Titre", "Comment mieux dormir avec la sophrologie ?"],
@@ -615,7 +593,7 @@ function CreationSiteWeb() {
         <ol className="m-0 grid list-none grid-cols-1 gap-6 p-0 sm:grid-cols-2 md:grid-cols-4">
           {ETAPES.map((e, i) => (
             <li key={e.title} className="border-t-2 border-ink pt-3">
-              <span className="font-serif text-[40px] leading-none font-extrabold text-accent-ink">
+              <span className="text-[40px] leading-none font-extrabold text-accent-ink">
                 {i + 1}
               </span>
               <h3 className="m-0 mt-2 text-[19px]">{e.title}</h3>
@@ -638,8 +616,7 @@ function CreationSiteWeb() {
       {/* 10. C'est parti ! */}
       <Band id="parti" kicker="prochaines étapes" title="C'est parti !" tone="bg-ink text-paper">
         <div className="grid items-start gap-10 md:grid-cols-2">
-          <div className="postit relative rounded-sm p-7 text-ink" style={r("-1.5deg")}>
-            <span className="tape -top-3 left-8" aria-hidden="true" />
+          <div className="encadre relative rounded-sm p-7 text-ink">
             <h3 className="m-0 text-[24px]">Recevez la maquette de votre site, gratuitement</h3>
             <p className="m-0 mt-3 text-[16px] leading-relaxed">
               Donnez-moi le nom de votre entreprise et votre ville. Je prépare votre maquette et je
@@ -661,7 +638,7 @@ function CreationSiteWeb() {
                 </span>
                 <span>
                   <strong className="text-[17px]">{t}</strong>
-                  <span className="mt-0.5 block text-[15px] text-[#d9d2c3]">{d}</span>
+                  <span className="mt-0.5 block text-[15px] text-[#dce4ea]">{d}</span>
                 </span>
               </li>
             ))}

@@ -1,7 +1,7 @@
 import { ForWho } from "@/components/for-who";
 import { PageVideo } from "@/components/page-video";
 import { Link, createFileRoute } from "@tanstack/react-router";
-import type { CSSProperties, ReactNode } from "react";
+import type { ReactNode } from "react";
 
 import { PageFrame } from "@/components/site/SiteChrome";
 import { getAuditOffer } from "@/lib/content.functions";
@@ -16,8 +16,6 @@ import {
 } from "@/lib/site";
 
 const PATH = "/audit-seo";
-const r = (deg: string) => ({ "--r": deg }) as CSSProperties;
-
 /** The 7 areas of the report, as in the audit of this very site. */
 const AREAS = [
   {
@@ -175,12 +173,8 @@ const AUDIT_TOOL_URL = "https://github.com/AgriciDaniel/claude-seo";
 /** « Do it yourself » box: the audit tool is free; the paid offer is the service. */
 function DiyBox() {
   return (
-    <aside
-      aria-labelledby="seul"
-      className="postit tilt relative mt-12 max-w-[760px] p-6 md:p-8"
-      style={r("-0.6deg")}
-    >
-      <p className="note m-0 text-[24px]">vous êtes à l'aise avec Claude et le code ?</p>
+    <aside aria-labelledby="seul" className="encadre relative mt-12 max-w-[760px] p-6 md:p-8">
+      <p className="note m-0 text-lg">vous êtes à l'aise avec Claude et le code ?</p>
       <h2 id="seul" className="m-0 mt-1 text-[clamp(22px,2.4vw,28px)] leading-tight">
         Faites l'audit vous-même, gratuitement
       </h2>
@@ -223,7 +217,7 @@ function Section({
 }) {
   return (
     <section aria-labelledby={id} className="container-wide max-w-[880px] pt-16">
-      {kicker ? <p className="note m-0 -rotate-1 text-[24px]">{kicker}</p> : null}
+      {kicker ? <p className="note m-0 text-lg">{kicker}</p> : null}
       <h2 id={id} className="m-0 mt-1 text-[clamp(28px,3.2vw,38px)] leading-[1.1]">
         {title}
       </h2>
@@ -237,7 +231,7 @@ function AuditPage() {
     <PageFrame>
       {/* Hero */}
       <section className="container-wide max-w-[880px] pt-12 md:pt-16">
-        <p className="note m-0 -rotate-2 text-[28px]">audit fait pour vous</p>
+        <p className="note m-0 text-lg">audit fait pour vous</p>
         <h1 className="mt-3 mb-6 text-[clamp(36px,5vw,58px)] leading-[1.05]">
           Audit SEO de votre site web pour Google et les intelligences artificielles
         </h1>
@@ -292,7 +286,7 @@ function AuditPage() {
         <ul className="m-0 mt-6 grid list-none grid-cols-1 gap-5 p-0 sm:grid-cols-2">
           {AREAS.map((a, i) => (
             <li key={a.title} className="sheet p-5">
-              <span className="font-serif text-sm font-extrabold text-accent-ink">{i + 1}</span>
+              <span className="text-sm font-extrabold text-accent-ink">{i + 1}</span>
               <h3 className="m-0 text-[19px] leading-snug">{a.title}</h3>
               <p className="m-0 mt-1.5 text-[15.5px] leading-relaxed text-ink-soft">{a.text}</p>
             </li>
@@ -305,7 +299,7 @@ function AuditPage() {
         <ol className="m-0 flex list-none flex-col gap-5 p-0">
           {STEPS.map((s, i) => (
             <li key={s.title} className="flex gap-4">
-              <span className="font-serif text-[24px] leading-none font-extrabold text-accent-ink">
+              <span className="text-[24px] leading-none font-extrabold text-accent-ink">
                 {i + 1}
               </span>
               <p className="m-0 text-[17px] leading-relaxed">
@@ -318,8 +312,7 @@ function AuditPage() {
 
       {/* Ce que vous recevez */}
       <Section id="livrable" title="Que contient le rapport ?">
-        <div className="sheet relative p-6 md:p-8" style={r("0.5deg")}>
-          <span aria-hidden="true" className="tape -top-2.5 left-10" style={r("-3deg")} />
+        <div className="sheet relative p-6 md:p-8">
           <ul className="m-0 flex list-disc flex-col gap-1.5 pl-5 text-[16.5px] leading-relaxed text-ink-soft marker:text-accent">
             <li>
               <strong className="text-ink">Une note sur 100</strong>, et une note par domaine ;
@@ -348,7 +341,7 @@ function AuditPage() {
       {/* Cas réel */}
       <section aria-labelledby="exemple" className="mt-16 border-y border-rule bg-paper-light">
         <div className="container-wide max-w-[880px] py-14">
-          <p className="note m-0 -rotate-1 text-[24px]">exemple réel</p>
+          <p className="note m-0 text-lg">exemple réel</p>
           <h2 id="exemple" className="m-0 mt-1 text-[clamp(28px,3.2vw,38px)] leading-[1.1]">
             Ce site est passé par le même audit
           </h2>
@@ -401,8 +394,7 @@ function AuditPage() {
 
       {/* CTA final */}
       <section className="container-wide max-w-[880px] pt-16 pb-20">
-        <div className="sheet relative p-6 md:p-8" style={r("-0.5deg")}>
-          <span aria-hidden="true" className="tape -top-2.5 left-10" style={r("3deg")} />
+        <div className="sheet relative p-6 md:p-8">
           <h2 className="m-0 text-[clamp(24px,2.6vw,32px)] leading-tight">
             Savoir enfin ce qui bloque votre site
           </h2>
