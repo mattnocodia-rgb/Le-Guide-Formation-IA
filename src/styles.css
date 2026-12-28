@@ -501,6 +501,27 @@
     line-height: 1;
   }
 
+  /* Bloc conseiller d'un guide : la couleur de sa voie, en fond léger. La voie 3 est blanche :
+     elle prend l'encre. Le jaune de la voie 5 est clair : il en faut un peu plus. */
+  .conseil {
+    --c: var(--f, var(--link));
+    --part: 11%;
+    padding: 1.5rem;
+    border-radius: var(--radius-lg);
+    background: color-mix(in srgb, var(--c) var(--part), #fff);
+  }
+  .conseil.voie-3 {
+    --c: var(--ink);
+    --part: 8%;
+  }
+  .conseil.voie-5 {
+    --part: 26%;
+  }
+  .conseil .picto {
+    outline-color: var(--c);
+    background: var(--c);
+  }
+
   /* Lignes de guides : numéro de voie, titre, date, durée */
   .guides {
     margin: 0;

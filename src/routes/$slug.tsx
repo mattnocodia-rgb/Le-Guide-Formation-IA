@@ -309,9 +309,14 @@ function ArticlePage() {
             ) : null}
           </article>
 
-          <div className="contents lg:sticky lg:top-24 lg:flex lg:flex-col lg:gap-12">
+          {/* Only the last block sticks: with a long table of contents, both together are taller
+              than the screen and the adviser's button would stay out of reach. */}
+          <div className="contents lg:flex lg:flex-col lg:gap-12 lg:self-stretch">
             {a.toc.length > 1 ? (
-              <nav aria-labelledby="sommaire" className="order-first">
+              <nav
+                aria-labelledby="sommaire"
+                className={`order-first ${a.rdv ? "" : "lg:sticky lg:top-24"}`}
+              >
                 <h2 id="sommaire" className="m-0 mb-2 border-b-[3px] border-ink pb-3.5 text-2xl">
                   Dans ce guide
                 </h2>
@@ -327,7 +332,7 @@ function ArticlePage() {
               </nav>
             ) : null}
             {a.rdv ? (
-              <aside aria-labelledby="hesitez">
+              <aside aria-labelledby="hesitez" className={`conseil voie-${n} lg:sticky lg:top-24`}>
                 <Picto icon="tel" />
                 <h2 id="hesitez" className="m-0 mt-6 text-2xl">
                   Vous hésitez ?
