@@ -271,16 +271,19 @@ export const getCategoryData = createServerFn({ method: "GET" })
     const { renderMarkdown, parseFaq } = await import("./markdown.server");
     const { categoryGuide, orderedParcours } = await import("./category-guides");
     const [{ ressources }, all] = await Promise.all([sharedLinks(), getPublishedArticles()]);
-    const inRubrique = all.filter((a) => a.categorySlug === data.slug).map(toSummary);
+    const inRubrique = all.filter((a) => a.categorySlug === data.slug);
     const g = categoryGuide(data.slug);
-    if (!g) return { articles: inRubrique, ressources, guide: null };
+    if (!g) return { articles: inRubrique.map(toSummary), ressources, guide: null };
 
     const noCube = { principal: null, secondaire: null };
-    // Reading order first (published articles only), then any other article of the rubrique.
-    const parcours = orderedParcours(data.slug, inRubrique);
+    // Reading order first (published articles only), then what exceeds its maximum length.
+    const parcours = orderedParcours(data.slug, inRubrique).map(({ why, article }) => ({
+      why,
+      article: toSummary(article),
+    }));
     const listed = new Set(parcours.map((p) => p.article.slug));
     return {
-      articles: inRubrique.filter((a) => !listed.has(a.slug)),
+      articles: inRubrique.filter((a) => !listed.has(a.slug)).map(toSummary),
       ressources,
       guide: {
         h1: g.h1,
@@ -334,7 +337,11 @@ export const getArticle = createServerFn({ method: "GET" })
     const sameCategory = all.filter((a) => !taken.has(a.slug) && a.category === article.category);
     const others = all.filter((a) => !taken.has(a.slug) && a.category !== article.category);
 
-    const place = parcoursPosition(article.categorySlug, article.slug, all);
+    const place = parcoursPosition(
+      article.categorySlug,
+      article.slug,
+      all.filter((a) => a.categorySlug === article.categorySlug),
+    );
 
     return {
       ...toSummary(article),
