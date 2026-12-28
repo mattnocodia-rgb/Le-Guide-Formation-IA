@@ -136,7 +136,7 @@ export const getHomeData = createServerFn({ method: "GET" }).handler(async () =>
   const { getPublishedArticles, getCarnet, getParcours, linkOfType } =
     await import("./airtable.server");
   const { formatDateFr, START_GUIDE_SLUG, CATEGORIES } = await import("./site");
-  const { categoryGuide } = await import("./category-guides");
+  const { orderedParcours } = await import("./category-guides");
   const [{ links }, articles, carnet, parcours] = await Promise.all([
     sharedLinks(),
     getPublishedArticles(),
@@ -203,19 +203,28 @@ export const getHomeData = createServerFn({ method: "GET" }).handler(async () =>
   const startGuide =
     articles.find((a) => a.slug === START_GUIDE_SLUG)?.slug ?? articles[0]?.slug ?? null;
 
-  // First guide of each rubrique's reading order, shown on its card in « Les 5 voies ».
-  const voieStarts: Record<string, { slug: string; title: string }> = {};
-  for (const c of CATEGORIES) {
-    const first = categoryGuide(c.slug)
-      ?.parcours.map((p) => articles.find((a) => a.slug === p.slug))
-      .find((a) => !!a);
-    if (first) voieStarts[c.slug] = { slug: first.slug, title: first.title };
-  }
+  // Signpost and « Quelle voie est la vôtre ? »: size of each rubrique and its first guides, in order.
+  const voies = CATEGORIES.map((c) => {
+    const inRubrique = articles.filter((a) => a.categorySlug === c.slug);
+    return {
+      slug: c.slug,
+      count: inRubrique.length,
+      minutes: inRubrique.reduce((sum, a) => sum + a.readingMinutes, 0),
+      stops: orderedParcours(c.slug, inRubrique)
+        .slice(0, 4)
+        .map(({ why, article }) => ({
+          slug: article.slug,
+          title: article.title,
+          readingMinutes: article.readingMinutes,
+          why,
+        })),
+    };
+  });
 
   return {
     programmes,
     startGuide,
-    voieStarts,
+    voies,
     articles: articles.slice(0, 8).map(toSummary),
     totalArticles: articles.length,
     carnet,
@@ -259,18 +268,15 @@ export const getCategoryData = createServerFn({ method: "GET" })
   .handler(async ({ data }) => {
     const { getPublishedArticles } = await import("./airtable.server");
     const { renderMarkdown, parseFaq } = await import("./markdown.server");
-    const { categoryGuide } = await import("./category-guides");
+    const { categoryGuide, orderedParcours } = await import("./category-guides");
     const [{ ressources }, all] = await Promise.all([sharedLinks(), getPublishedArticles()]);
     const inRubrique = all.filter((a) => a.categorySlug === data.slug).map(toSummary);
     const g = categoryGuide(data.slug);
     if (!g) return { articles: inRubrique, ressources, guide: null };
 
     const noCube = { principal: null, secondaire: null };
-    const bySlug = new Map(inRubrique.map((a) => [a.slug, a]));
     // Reading order first (published articles only), then any other article of the rubrique.
-    const parcours = g.parcours
-      .map((p) => ({ why: p.why, article: bySlug.get(p.slug) }))
-      .filter((p): p is { why: string; article: ArticleSummary } => !!p.article);
+    const parcours = orderedParcours(data.slug, inRubrique);
     const listed = new Set(parcours.map((p) => p.article.slug));
     return {
       articles: inRubrique.filter((a) => !listed.has(a.slug)),
@@ -300,6 +306,7 @@ export const getArticle = createServerFn({ method: "GET" })
     const { getPublishedArticles, getParcours, resolveArticleLinks, getArticleVideos } =
       await import("./airtable.server");
     const { renderMarkdown, parseFaq, applyParcours } = await import("./markdown.server");
+    const { parcoursPosition } = await import("./category-guides");
     const [{ links, ressources, rdv }, all, parcours, allVideos] = await Promise.all([
       sharedLinks(),
       getPublishedArticles(),
@@ -326,8 +333,11 @@ export const getArticle = createServerFn({ method: "GET" })
     const sameCategory = all.filter((a) => !taken.has(a.slug) && a.category === article.category);
     const others = all.filter((a) => !taken.has(a.slug) && a.category !== article.category);
 
+    const place = parcoursPosition(article.categorySlug, article.slug, all);
+
     return {
       ...toSummary(article),
+      place: place ? { ...place, next: place.next ? toSummary(place.next) : null } : null,
       metaTitle: article.metaTitle,
       metaDescription: article.metaDescription,
       masterclass: article.masterclass,

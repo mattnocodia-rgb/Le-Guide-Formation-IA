@@ -27,7 +27,7 @@ export function PageVideo({
   return (
     <section aria-label={`En vidéo : ${title}`} className="container-wide max-w-[880px] pt-12">
       <div className="flex flex-col items-center gap-6 sm:flex-row sm:gap-10">
-        <div className="sheet w-[260px] max-w-[80%] shrink-0 -rotate-1 p-2 shadow-[var(--shadow-card)]">
+        <div className="sheet w-[260px] max-w-[80%] shrink-0 p-2">
           {play ? (
             <video
               controls
@@ -61,7 +61,7 @@ export function PageVideo({
               />
               {/* Below the hook title and above the avatar, so the poster stays readable. */}
               <span className="absolute inset-x-0 top-[60%] flex justify-center">
-                <span className="rounded-full bg-ink px-5 py-3 text-[16px] font-semibold whitespace-nowrap text-paper shadow-[var(--shadow-card)]">
+                <span className="rounded-full bg-ink px-5 py-3 text-[16px] font-semibold whitespace-nowrap text-paper">
                   ▶ Lire la vidéo
                 </span>
               </span>
@@ -69,7 +69,7 @@ export function PageVideo({
           )}
         </div>
         <div className="min-w-0">
-          <p className="note m-0 -rotate-1 text-[26px]">en vidéo, {duration}</p>
+          <p className="note m-0 text-lg">en vidéo, {duration}</p>
           <div className="m-0 mt-2 max-w-[440px] text-[17px] leading-relaxed text-ink-soft">
             {children}
           </div>

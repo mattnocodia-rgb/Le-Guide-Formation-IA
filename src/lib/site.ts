@@ -47,6 +47,8 @@ export const YOUTUBE_URL = "https://www.youtube.com/@LeGuideFormationIA";
  * The five rubriques, each the entry point to an École Cube programme (plan of 07/12/2026).
  * `legacyName` is the option still used by the « Catégorie » field in Airtable: articles are matched
  * on it until the Airtable options are renamed, so renaming here never orphans an article.
+ * The order gives each rubrique its number (« voie 1 » to « voie 5 ») and its sign colour
+ * (`.voie-1` to `.voie-5` in styles.css). `besoin` is the visitor's situation, on the home page.
  */
 export const CATEGORIES = [
   {
@@ -54,7 +56,7 @@ export const CATEGORIES = [
     legacyName: "Métier & reconversion",
     short: "Product builder",
     slug: "metier-reconversion",
-    color: "#E2583E",
+    besoin: "Je veux changer de métier",
     cube: "Formation Product Builder No-Code & IA · titre RNCP niveau 6",
     description: "Le métier, la formation certifiante, la reconversion et le freelance.",
     metaDescription:
@@ -65,7 +67,7 @@ export const CATEGORIES = [
     legacyName: "Outils & vibe coding",
     short: "Outils",
     slug: "outils-vibe-coding",
-    color: "#1E3A5F",
+    besoin: "Je veux construire une app sans coder",
     cube: "Formations outils et Développement d'applications IA",
     description:
       "Airtable, Make, n8n, Lovable, Claude Code : lesquels apprendre, et dans quel ordre.",
@@ -77,7 +79,7 @@ export const CATEGORIES = [
     legacyName: "IA en entreprise",
     short: "IA en entreprise",
     slug: "ia-en-entreprise",
-    color: "#2E7D5B",
+    besoin: "Je veux gagner du temps dans mon entreprise",
     cube: "IA générative, Automatisations & agents IA, Gestion de projet IA",
     description: "Agents IA, audit, AI Act, formation des équipes.",
     metaDescription:
@@ -88,7 +90,7 @@ export const CATEGORIES = [
     legacyName: "Growth & marketing",
     short: "Growth",
     slug: "growth-marketing",
-    color: "#D99A1C",
+    besoin: "Je veux trouver des clients",
     cube: "Formation Growth Marketer IA · titre RNCP niveau 6",
     description: "Positionnement, LinkedIn, prospection, visibilité dans Google et les IA.",
     metaDescription:
@@ -99,7 +101,7 @@ export const CATEGORIES = [
     legacyName: "Financement",
     short: "Financement",
     slug: "financement",
-    color: "#8A5A9E",
+    besoin: "Je cherche comment payer ma formation",
     cube: "CPF, France Travail, employeur, alternance",
     description: "CPF, France Travail, alternance : ce qui a changé en 2026.",
     metaDescription:
@@ -140,7 +142,12 @@ export function formatDateFr(iso: string | null | undefined) {
   }).format(d);
 }
 
-/** Month and year for handwritten notes, e.g. "nov. 2025". */
+/** Keeps French punctuation (« : », « ? »…) on the same line as the word before it, in titles. */
+export function keepTogether(text: string) {
+  return text.replace(/ (?=[:;?!»%€])/g, "\u00a0").replace(/« /g, "«\u00a0");
+}
+
+/** Month and year, e.g. "nov. 2025". */
 export function formatDateShort(iso: string | null | undefined) {
   if (!iso) return "";
   const d = new Date(iso.length === 10 ? `${iso}T12:00:00Z` : iso);
@@ -150,12 +157,6 @@ export function formatDateShort(iso: string | null | undefined) {
     year: "numeric",
     timeZone: "Europe/Paris",
   }).format(d);
-}
-
-/** Small, deterministic tilt so cards look hand-placed without changing between renders. */
-export function tiltFor(index: number) {
-  const tilts = ["-0.8deg", "0.7deg", "-0.4deg", "0.9deg", "-0.6deg", "0.5deg"];
-  return tilts[index % tilts.length] ?? "0deg";
 }
 
 /** Brand name of the domain (optimatt.fr), kept as an alternate name of the site. */

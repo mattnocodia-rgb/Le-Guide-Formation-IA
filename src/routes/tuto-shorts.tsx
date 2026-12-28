@@ -1,6 +1,6 @@
 import { Link, createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
-import type { CSSProperties, ReactNode } from "react";
+import type { ReactNode } from "react";
 
 import { ForWho } from "@/components/for-who";
 import { PageFrame } from "@/components/site/SiteChrome";
@@ -9,8 +9,6 @@ import { AUTHOR_REF, SITE_URL, jsonLdScript, pageHead, siteEntitiesLd } from "@/
 import { youtubeEmbed, youtubeThumb, youtubeWatch } from "@/lib/video";
 
 const PATH = "/tuto-shorts";
-const r = (deg: string) => ({ "--r": deg }) as CSSProperties;
-
 /** A real short made with this method (Airtable « Vidéos »): Dario voice + avatar version, scheduled 02/12/2026 18:00. */
 const EXAMPLE = { id: "WWaG_i4nTro", title: "Un vrai short, créé avec cette méthode" };
 
@@ -136,7 +134,7 @@ function ExampleShort() {
   const [playing, setPlaying] = useState(false);
   return (
     <figure className="m-0 w-full max-w-[300px]">
-      <div className="sheet relative aspect-[9/16] overflow-hidden" style={r("1deg")}>
+      <div className="sheet relative aspect-[9/16] overflow-hidden">
         {playing ? (
           <iframe
             src={`${youtubeEmbed(EXAMPLE.id)}?autoplay=1&rel=0&playsinline=1`}
@@ -169,7 +167,7 @@ function ExampleShort() {
           </button>
         )}
       </div>
-      <figcaption className="note mt-3 text-center text-[22px]">
+      <figcaption className="note mt-3 text-center text-lg">
         un vrai short, créé avec cette méthode
       </figcaption>
       <p className="m-0 mt-1 text-center text-[13.5px]">
@@ -194,7 +192,7 @@ function Section({
 }) {
   return (
     <section aria-labelledby={id} className="container-wide max-w-[880px] pt-16">
-      {kicker ? <p className="note m-0 -rotate-1 text-[24px]">{kicker}</p> : null}
+      {kicker ? <p className="note m-0 text-lg">{kicker}</p> : null}
       <h2 id={id} className="m-0 mt-1 text-[clamp(28px,3.2vw,38px)] leading-[1.1]">
         {title}
       </h2>
@@ -209,16 +207,16 @@ function ShortsPage() {
       {/* Hero */}
       <section className="container-wide flex max-w-[880px] flex-wrap items-start gap-10 pt-12 md:pt-16">
         <div className="min-w-0 flex-[999_1_420px]">
-          <p className="note m-0 -rotate-2 text-[28px]">skill Claude + tuto pas à pas</p>
-          <h1 className="mt-3 mb-6 text-[clamp(36px,5vw,56px)] leading-[1.05]">
+          <p className="note m-0 text-lg">skill Claude + tuto pas à pas</p>
+          <h1 className="mt-3 mb-6 text-[clamp(38px,4.8vw,68px)] leading-none tracking-[-0.03em]">
             Créer des shorts automatiquement pour les réseaux sociaux
           </h1>
           <p className="m-0 text-xl leading-relaxed text-ink-soft">
             Vous écrivez des articles, mais personne ne les voit sur les réseaux ? Donnez le sujet
             de votre article : Claude écrit le script, génère la voix off et anime une vidéo
-            verticale, prête à publier. Sans tournage, sans montage, sans apparaître à l'écran. Zéro logiciel de montage payant : la voix et l'animation
-            reposent sur des outils gratuits, sans abonnement vidéo à empiler ni configuration
-            complexe.
+            verticale, prête à publier. Sans tournage, sans montage, sans apparaître à l'écran. Zéro
+            logiciel de montage payant : la voix et l'animation reposent sur des outils gratuits,
+            sans abonnement vidéo à empiler ni configuration complexe.
           </p>
           <BuyBox className="mt-8" />
         </div>
@@ -247,7 +245,7 @@ function ShortsPage() {
         <ol className="m-0 flex list-none flex-col gap-5 p-0">
           {STEPS.map((s, i) => (
             <li key={s.title} className="flex gap-4">
-              <span className="font-serif text-[24px] leading-none font-extrabold text-accent-ink">
+              <span className="text-[24px] leading-none font-extrabold text-accent-ink">
                 {i + 1}
               </span>
               <p className="m-0 text-[17px] leading-relaxed">
@@ -260,8 +258,7 @@ function ShortsPage() {
 
       {/* Contenu */}
       <Section id="contenu" title="Ce que vous recevez">
-        <div className="sheet relative p-6 md:p-8" style={r("0.5deg")}>
-          <span aria-hidden="true" className="tape -top-2.5 left-10" style={r("-3deg")} />
+        <div className="sheet relative p-6 md:p-8">
           <ul className="m-0 flex list-disc flex-col gap-1.5 pl-5 text-[16.5px] leading-relaxed text-ink-soft marker:text-accent">
             <li>
               <strong className="text-ink">Le skill Claude</strong> qui transforme un sujet
@@ -317,8 +314,7 @@ function ShortsPage() {
 
       {/* CTA final */}
       <section className="container-wide max-w-[880px] pt-16 pb-20">
-        <div className="sheet relative p-6 md:p-8" style={r("-0.5deg")}>
-          <span aria-hidden="true" className="tape -top-2.5 left-10" style={r("3deg")} />
+        <div className="sheet relative p-6 md:p-8">
           <h2 className="m-0 text-[clamp(24px,2.6vw,32px)] leading-tight">
             La méthode qui crée les shorts de ce guide
           </h2>

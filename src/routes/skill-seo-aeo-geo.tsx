@@ -1,7 +1,7 @@
 import { ForWho } from "@/components/for-who";
 import { PageVideo } from "@/components/page-video";
 import { Link, createFileRoute } from "@tanstack/react-router";
-import type { CSSProperties, ReactNode } from "react";
+import type { ReactNode } from "react";
 
 import { PageFrame } from "@/components/site/SiteChrome";
 import { getSkillOffer } from "@/lib/content.functions";
@@ -16,8 +16,6 @@ import {
 } from "@/lib/site";
 
 const PATH = "/skill-seo-aeo-geo";
-const r = (deg: string) => ({ "--r": deg }) as CSSProperties;
-
 const LAYERS = [
   {
     tag: "SEO",
@@ -254,7 +252,7 @@ function Section({
 }) {
   return (
     <section aria-labelledby={id} className="container-wide max-w-[880px] pt-16">
-      {kicker ? <p className="note m-0 -rotate-1 text-[24px]">{kicker}</p> : null}
+      {kicker ? <p className="note m-0 text-lg">{kicker}</p> : null}
       <h2 id={id} className="m-0 mt-1 text-[clamp(28px,3.2vw,38px)] leading-[1.1]">
         {title}
       </h2>
@@ -268,9 +266,7 @@ function SkillPage() {
     <PageFrame>
       {/* Hero */}
       <section className="container-wide max-w-[880px] pt-12 md:pt-16">
-        <p className="note m-0 -rotate-2 text-[28px]">
-          le skill Claude qui m'aide à écrire ce site
-        </p>
+        <p className="note m-0 text-lg">le skill Claude qui m'aide à écrire ce site</p>
         <h1 className="mt-3 mb-6 text-[clamp(36px,5vw,58px)] leading-[1.05]">{SKILL_NAME}</h1>
         <p className="m-0 max-w-[680px] text-xl leading-relaxed text-ink-soft">
           Un skill pour Claude qui écrit vos articles de blog pour que Google vous trouve et que
@@ -327,13 +323,8 @@ function SkillPage() {
         </p>
         <ol className="m-0 mt-8 grid list-none grid-cols-1 gap-5 p-0 md:grid-cols-3">
           {LAYERS.map((l, i) => (
-            <li
-              key={l.tag}
-              className="sheet tilt relative flex flex-col gap-2 p-6 pt-7"
-              style={r(i % 2 ? "0.8deg" : "-0.8deg")}
-            >
-              <span aria-hidden="true" className="tape -top-2.5 left-6" style={r("-4deg")} />
-              <span className="font-serif text-sm font-extrabold text-accent-ink">
+            <li key={l.tag} className="sheet relative flex flex-col gap-2 p-6 pt-7">
+              <span className="text-sm font-extrabold text-accent-ink">
                 {i + 1} · {l.tag}
               </span>
               <h3 className="m-0 text-[23px] leading-tight">{l.title}</h3>
@@ -360,7 +351,7 @@ function SkillPage() {
         <ol className="m-0 flex list-none flex-col gap-5 p-0">
           {STEPS.map((s, i) => (
             <li key={s.title} className="flex gap-4">
-              <span className="font-serif text-[24px] leading-none font-extrabold text-accent-ink">
+              <span className="text-[24px] leading-none font-extrabold text-accent-ink">
                 {i + 1}
               </span>
               <p className="m-0 text-[17px] leading-relaxed">
@@ -374,7 +365,7 @@ function SkillPage() {
       {/* Avantages */}
       <section aria-labelledby="pourquoi" className="mt-16 border-y border-rule bg-paper-light">
         <div className="container-wide max-w-[880px] py-14">
-          <p className="note m-0 -rotate-1 text-[24px]">pourquoi celui-ci</p>
+          <p className="note m-0 text-lg">pourquoi celui-ci</p>
           <h2 id="pourquoi" className="m-0 mt-1 text-[clamp(28px,3.2vw,38px)] leading-[1.1]">
             Ses avantages
           </h2>
@@ -385,8 +376,8 @@ function SkillPage() {
                 <p className="m-0 mt-1.5 text-[15.5px] leading-relaxed text-ink-soft">{b.text}</p>
               </li>
             ))}
-            <li className="postit tilt flex flex-col justify-center p-6" style={r("1.2deg")}>
-              <p className="m-0 font-serif text-[19px] leading-snug">
+            <li className="encadre flex flex-col justify-center p-6">
+              <p className="m-0 text-[19px] leading-snug">
                 Exemple réel : avant d'écrire un guide sur les formations n8n pour ce site, le skill
                 a repéré qu'un article existant expliquait déjà comment apprendre n8n gratuitement.
                 Le nouveau guide a pris un autre angle, choisir sa formation, au lieu de lui faire
@@ -404,9 +395,8 @@ function SkillPage() {
           votre question en français, comme à un collègue : Claude reconnaît la demande et applique
           la méthode du skill de lui-même.
         </p>
-        <div className="sheet relative mt-8 p-6 md:p-8" style={r("0.5deg")}>
-          <span aria-hidden="true" className="tape -top-2.5 left-10" style={r("-3deg")} />
-          <p className="note m-0 text-[24px]">livré avec le skill</p>
+        <div className="sheet relative mt-8 p-6 md:p-8">
+          <p className="note m-0 text-lg">livré avec le skill</p>
           <h3 className="m-0 mt-1 text-[22px] leading-tight">
             Un guide PDF de 12 pages, pas à pas
           </h3>
@@ -437,7 +427,7 @@ function SkillPage() {
           {SECTORS.map((x) => (
             <li key={x.who} className="sheet p-5">
               <h3 className="m-0 text-[19px] leading-snug">{x.who}</h3>
-              <p className="note m-0 mt-1 text-[19px]">ex. : {x.example}</p>
+              <p className="note m-0 mt-1 text-lg">ex. : {x.example}</p>
               <p className="m-0 mt-2 text-[15.5px] leading-relaxed text-ink-soft">{x.what}</p>
             </li>
           ))}
@@ -492,12 +482,8 @@ function SkillPage() {
 
       {/* Accompagnement */}
       <section className="container-wide max-w-[880px] pt-16">
-        <aside
-          aria-labelledby="accompagnement"
-          className="postit tilt p-6 md:p-8"
-          style={r("-0.6deg")}
-        >
-          <p className="note m-0 text-[24px]">pas très à l'aise avec l'IA ?</p>
+        <aside aria-labelledby="accompagnement" className="encadre p-6 md:p-8">
+          <p className="note m-0 text-lg">pas très à l'aise avec l'IA ?</p>
           <h2 id="accompagnement" className="m-0 mt-1 text-[clamp(22px,2.4vw,28px)] leading-tight">
             Je peux aussi vous accompagner
           </h2>
@@ -531,8 +517,7 @@ function SkillPage() {
 
       {/* CTA final */}
       <section className="container-wide max-w-[880px] pt-16 pb-20">
-        <div className="sheet relative p-6 md:p-8" style={r("-0.5deg")}>
-          <span aria-hidden="true" className="tape -top-2.5 left-10" style={r("3deg")} />
+        <div className="sheet relative p-6 md:p-8">
           <h2 className="m-0 text-[clamp(24px,2.6vw,32px)] leading-tight">
             L'outil qui m'aide à écrire ce guide, installé chez vous dans votre Claude
           </h2>

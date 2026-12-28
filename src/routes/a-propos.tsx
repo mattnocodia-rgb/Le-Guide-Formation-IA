@@ -1,9 +1,9 @@
 import { Link, createFileRoute, rootRouteId, useLoaderData } from "@tanstack/react-router";
 import { track } from "@/lib/track";
-import type { CSSProperties } from "react";
 
 import { LinkedInIcon } from "@/components/site/Cards";
 import { PRODUCTS } from "@/lib/boutique";
+import { step } from "@/components/site/Panneaux";
 import { PageFrame } from "@/components/site/SiteChrome";
 import {
   AUTHOR_NAME,
@@ -24,8 +24,6 @@ import {
 const SERVICES = PRODUCTS.filter((p) => p.kind === "service" && p.status === "disponible");
 const BOOTCAMP_SLUG = "bootcamp-product-builder-retour-experience";
 const ENDO_URL = "https://endo-serenite.fr/";
-const r = (deg: string) => ({ "--r": deg }) as CSSProperties;
-
 type Step = { when: string; role: string; points: string[] };
 
 /** Career path, most recent first. Employers are deliberately not named. */
@@ -178,8 +176,8 @@ function About() {
     <PageFrame>
       {/* Intro */}
       <section className="container-wide max-w-[780px] pt-12 md:pt-16">
-        <p className="note m-0 -rotate-2 text-[28px]">à propos</p>
-        <h1 className="mt-3 mb-8 text-[clamp(36px,5vw,56px)] leading-[1.05]">
+        <p className="note m-0 text-lg">à propos</p>
+        <h1 className="mt-3 mb-8 text-[clamp(38px,4.8vw,68px)] leading-none tracking-[-0.03em]">
           Un guide écrit depuis le terrain
         </h1>
         <figure className="m-0 mb-8 flex items-center gap-4">
@@ -191,7 +189,7 @@ function About() {
               alt={`${AUTHOR_NAME}, product builder no-code à Nantes`}
               width={112}
               height={112}
-              className="block h-28 w-28 shrink-0 rounded-full object-cover"
+              className="block h-28 w-28 shrink-0 rounded-lg border-[3px] border-ink object-cover"
             />
           </picture>
           <figcaption className="text-[17px] leading-snug text-ink-soft">
@@ -236,9 +234,8 @@ function About() {
         <h2 id="parcours-ia" className="m-0 text-[clamp(28px,3.2vw,38px)] leading-[1.1]">
           Mon parcours avec l'IA
         </h2>
-        <div className="sheet relative mt-8 p-6 md:p-8" style={r("0.6deg")}>
-          <span aria-hidden="true" className="tape -top-2.5 left-10" style={r("-3deg")} />
-          <p className="note m-0 text-[24px]">mon tout premier effet wahou</p>
+        <div className="sheet relative mt-8 p-6 md:p-8">
+          <p className="note m-0 text-lg">mon tout premier effet wahou</p>
           <p className="m-0 mt-2 text-[17px] leading-relaxed text-ink-soft">
             C'est quand ChatGPT m'a aidé à construire des macros pour mes présentations PowerPoint.
             C'était en juillet 2023 ! Je ne comprenais rien aux macros, et l'IA m'a permis de créer
@@ -250,7 +247,7 @@ function About() {
         <ol className="m-0 mt-8 flex list-none flex-col gap-4 p-0">
           {PARCOURS_IA.map((e, i) => (
             <li key={e.titre} className="flex gap-4">
-              <span className="font-serif text-[22px] leading-none font-extrabold text-accent-ink">
+              <span className="text-[22px] leading-none font-extrabold text-accent-ink">
                 {i + 1}
               </span>
               <p className="m-0 text-[17px] leading-relaxed">
@@ -266,14 +263,10 @@ function About() {
         <h2 id="parcours" className="m-0 text-[clamp(28px,3.2vw,38px)] leading-[1.1]">
           Mon parcours
         </h2>
-        <ol className="m-0 mt-8 list-none border-l-2 border-accent/40 p-0 pl-6 md:pl-8">
-          {PARCOURS.map((s) => (
-            <li key={s.role} className="relative pb-9 last:pb-0">
-              <span
-                aria-hidden="true"
-                className="absolute top-2 -left-[33px] h-4 w-4 rounded-full border-2 border-accent bg-paper md:-left-[41px]"
-              />
-              <p className="note m-0 text-[22px]">{s.when}</p>
+        <ol className="itineraire voie-1 mt-9">
+          {PARCOURS.map((s, i) => (
+            <li key={s.role} style={step(i)}>
+              <p className="note m-0 text-lg">{s.when}</p>
               <h3 className="m-0 mt-1 text-[21px] leading-snug md:text-[23px]">{s.role}</h3>
               <ul className="m-0 mt-3 flex list-disc flex-col gap-1.5 pl-5 text-[17px] leading-relaxed text-ink-soft marker:text-accent">
                 {s.points.map((p) => (
@@ -282,12 +275,8 @@ function About() {
               </ul>
             </li>
           ))}
-          <li className="relative">
-            <span
-              aria-hidden="true"
-              className="absolute top-2 -left-[33px] h-4 w-4 rounded-full bg-accent md:-left-[41px]"
-            />
-            <p className="note m-0 text-[22px]">formation</p>
+          <li style={step(PARCOURS.length)}>
+            <p className="note m-0 text-lg">formation</p>
             <h3 className="m-0 mt-1 text-[21px] leading-snug md:text-[23px]">
               Ingénieur BTP, puis certifié Product builder no-code
             </h3>
@@ -302,9 +291,7 @@ function About() {
       <section aria-labelledby="ecole" className="mt-16 border-y border-rule bg-paper-light">
         <div className="container-wide py-14 md:py-16">
           <div className="max-w-[780px]">
-            <p className="note m-0 -rotate-1 text-[26px]">
-              été 2025 : 9 semaines, 7 modules, 1 méthode
-            </p>
+            <p className="note m-0 text-lg">été 2025 : 9 semaines, 7 modules, 1 méthode</p>
             <h2 id="ecole" className="m-0 mt-2 text-[clamp(28px,3.2vw,38px)] leading-[1.1]">
               Ce que l'École Cube m'a appris
             </h2>
@@ -318,24 +305,19 @@ function About() {
           </div>
           <ol className="m-0 mt-10 grid list-none grid-cols-1 gap-5 p-0 sm:grid-cols-2 lg:grid-cols-4">
             {MODULES.map((m, i) => (
-              <li
-                key={m.tool}
-                className="sheet tilt relative flex flex-col gap-2 p-5 pt-6"
-                style={r(i % 2 ? "0.8deg" : "-0.8deg")}
-              >
-                <span aria-hidden="true" className="tape -top-2.5 left-6" style={r("-4deg")} />
-                <span className="font-serif text-sm font-extrabold text-accent-ink">
+              <li key={m.tool} className="sheet relative flex flex-col gap-2 p-5 pt-6">
+                <span className="text-sm font-extrabold text-accent-ink">
                   {String(i + 1).padStart(2, "0")}
                 </span>
                 <h3 className="m-0 text-[22px] leading-tight">{m.tool}</h3>
                 <p className="m-0 text-[15.5px] leading-relaxed text-ink-soft">{m.learned}</p>
-                {m.note ? <p className="note m-0 mt-auto pt-2 text-[20px]">→ {m.note}</p> : null}
+                {m.note ? <p className="note m-0 mt-auto pt-2 text-lg">{m.note}</p> : null}
               </li>
             ))}
-            <li className="postit tilt flex flex-col justify-center gap-3 p-6" style={r("1.5deg")}>
-              <p className="m-0 font-serif text-[19px] leading-snug">
-                « Le bagage technique est une chose, mais le bagage autour, sur la sécurité et le
-                product management, était très juste également. »
+            <li className="encadre flex flex-col justify-center gap-3 p-6">
+              <p className="m-0 text-[19px] leading-snug">
+                «&nbsp;Le bagage technique est une chose, mais le bagage autour, sur la sécurité et
+                le product management, était très juste également.&nbsp;»
               </p>
               <Link
                 to="/realisations"
@@ -348,7 +330,7 @@ function About() {
           {communaute ? (
             <div className="sheet mt-10 flex max-w-[780px] flex-wrap items-center gap-x-8 gap-y-4 p-6">
               <div className="flex min-w-[240px] flex-1 flex-col gap-1">
-                <p className="note m-0 text-[22px]">pas besoin d'être alumni</p>
+                <p className="note m-0 text-lg">pas besoin d'être alumni</p>
                 <p className="m-0 text-[17px] leading-relaxed text-ink-soft">
                   La communauté de l'École Cube est ouverte à tous, même sans avoir suivi de
                   formation. C'est le meilleur moyen d'échanger avec des apprenants et des alumni
@@ -383,9 +365,9 @@ function About() {
         </h2>
         <div className="mt-8 grid grid-cols-1 gap-5 md:grid-cols-3">
           {AUJOURDHUI.map((u) => (
-            <div key={u.title} className="lined p-6 pl-14 shadow-[var(--shadow-card)]">
+            <div key={u.title} className="border-t-[5px] border-ink pt-5">
               <h3 className="m-0 text-[21px] leading-tight">{u.title}</h3>
-              <p className="m-0 mt-3 text-[16.5px] leading-[34px]">{u.text}</p>
+              <p className="m-0 mt-3 text-[17px] leading-relaxed text-ink-soft">{u.text}</p>
             </div>
           ))}
         </div>
@@ -399,13 +381,8 @@ function About() {
 
       {/* Projet personnel */}
       <section aria-labelledby="endo" className="container-wide max-w-[780px] pt-14 md:pt-16">
-        <div className="sheet relative p-6 md:p-8" style={r("-0.5deg")}>
-          <span
-            aria-hidden="true"
-            className="tape tape-yellow -top-2.5 right-10"
-            style={r("3deg")}
-          />
-          <p className="note m-0 text-[22px]">mon projet personnel</p>
+        <div className="sheet relative p-6 md:p-8">
+          <p className="note m-0 text-lg">mon projet personnel</p>
           <h2 id="endo" className="m-0 mt-1 text-[clamp(24px,2.8vw,32px)] leading-tight">
             Endo-sérénité
           </h2>
@@ -429,7 +406,7 @@ function About() {
 
       {/* Ce que je peux vous apporter */}
       <section aria-labelledby="apporter" className="container-wide max-w-[780px] pt-14 md:pt-16">
-        <p className="note m-0 -rotate-1 text-[24px]">et pour vous ?</p>
+        <p className="note m-0 text-lg">et pour vous ?</p>
         <h2 id="apporter" className="m-0 mt-1 text-[clamp(28px,3.2vw,38px)] leading-[1.1]">
           Ce que je peux vous apporter
         </h2>
@@ -437,14 +414,14 @@ function About() {
           {SERVICES.map((p) => (
             <li key={p.id} className="sheet p-5">
               {p.path ? (
-                <Link to={p.path} className="font-serif text-[20px] font-extrabold">
+                <Link to={p.path} className="text-[20px] font-extrabold">
                   {p.title} →
                 </Link>
               ) : (
                 <Link
                   to="/contact"
                   search={{ besoin: p.contactNeed }}
-                  className="font-serif text-[20px] font-extrabold"
+                  className="text-[20px] font-extrabold"
                 >
                   {p.title} →
                 </Link>

@@ -62,7 +62,7 @@ const eur = (n: number) =>
   }).format(n);
 
 const field =
-  "w-full rounded-md border border-rule bg-paper px-3 py-2 text-[16px] text-ink outline-none focus:border-accent focus:ring-2 focus:ring-accent/30";
+  "w-full rounded-md border-2 border-ink-soft bg-paper px-3 py-2 text-[16px] text-ink outline-none focus:border-accent focus:ring-2 focus:ring-accent/30";
 
 function NumberField(props: {
   id: string;
@@ -112,7 +112,7 @@ function SimulateurRoi() {
   return (
     <PageFrame>
       <section className="container-wide max-w-[1080px] pt-12 md:pt-16">
-        <p className="note m-0 -rotate-2 text-[28px]">outil gratuit</p>
+        <p className="note m-0 text-lg">outil gratuit</p>
         <h1 className="mt-3 mb-5 text-[clamp(34px,5vw,54px)] leading-[1.05]">
           Combien vous coûte cette tâche manuelle par an ?
         </h1>
@@ -191,8 +191,7 @@ function SimulateurRoi() {
           </form>
 
           <div className="flex flex-col gap-6" aria-live="polite">
-            <div className="postit relative -rotate-1 rounded-sm p-6 md:p-7">
-              <span className="tape -top-3 left-8" aria-hidden="true" />
+            <div className="encadre relative rounded-sm p-6 md:p-7">
               <div className="flex flex-col gap-3 text-[18px] leading-relaxed text-ink">
                 <p className="m-0">
                   Si je réalise cette automatisation, vous gagnerez environ{" "}
@@ -216,7 +215,7 @@ function SimulateurRoi() {
                   La rentabilité est de <strong className="text-accent-ink">{roiLabel}</strong>.
                 </p>
               </div>
-              <p className="m-0 mt-4 font-serif text-[22px] font-bold text-ink">
+              <p className="m-0 mt-4 text-[22px] font-bold text-ink">
                 Soit <span className="text-accent-ink">{eur(r.fiveYearSavings)}</span> de gagnés sur
                 5 ans !
               </p>
@@ -336,9 +335,8 @@ function SimulateurRoi() {
           </p>
         </div>
 
-        <aside className="postit relative mt-10 rotate-1 rounded-sm p-6 md:p-7">
-          <span className="tape -top-3 left-8" aria-hidden="true" />
-          <p className="note m-0 text-[24px]">besoin d'un coup de main ?</p>
+        <aside className="encadre relative mt-10 rounded-sm p-6 md:p-7">
+          <p className="note m-0 text-lg">besoin d'un coup de main ?</p>
           <p className="m-0 mt-2 text-[17px] leading-relaxed text-ink">
             Je réalise aussi des{" "}
             <a href="https://optimatt.fr/automatisation">prestations d'automatisation</a> :

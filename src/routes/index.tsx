@@ -1,15 +1,15 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { track } from "@/lib/track";
-import type React from "react";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
-import { ArticleCard, LinkedInIcon } from "@/components/site/Cards";
-import { AdvisorWatermark, WhatsAppWatermark } from "@/components/site/CardWatermarks";
+import { EmptyState, GuideList, LinkedInIcon } from "@/components/site/Cards";
+import { Cartouche, Picto, guidesLabel, step } from "@/components/site/Panneaux";
 import { PageFrame } from "@/components/site/SiteChrome";
 import { getHomeData } from "@/lib/content.functions";
 import {
   AUTHOR_LOOP_MP4,
   AUTHOR_LOOP_WEBM,
+  AUTHOR_NAME,
   AUTHOR_PHOTO_AVIF,
   AUTHOR_PHOTO_PATH,
   AUTHOR_PHOTO_WEBP,
@@ -18,374 +18,229 @@ import {
   SITE_DESCRIPTION,
   SITE_NAME,
   SITE_PROMISE,
-  SITE_URL,
   formatDateShort,
   jsonLdScript,
+  keepTogether,
   pageHead,
   siteEntitiesLd,
-  tiltFor,
 } from "@/lib/site";
 
 export const Route = createFileRoute("/")({
   loader: () => getHomeData(),
-  head: ({ loaderData }) => {
-    const base = pageHead({
+  head: () => ({
+    ...pageHead({
       title: `${SITE_NAME} — ${SITE_PROMISE}`,
       description: SITE_DESCRIPTION,
       path: "/",
-    });
-    return {
-      ...base,
-      links: [
-        ...(base.links ?? []),
-        ...(loaderData?.photoUrl === AUTHOR_PHOTO_PATH
-          ? [
-              {
-                rel: "preload",
-                as: "image",
-                href: AUTHOR_PHOTO_WEBP,
-                type: "image/webp",
-                fetchPriority: "high" as const,
-              },
-            ]
-          : []),
-      ],
-      scripts: [jsonLdScript({ "@context": "https://schema.org", "@graph": siteEntitiesLd() })],
-    };
-  },
+    }),
+    scripts: [jsonLdScript({ "@context": "https://schema.org", "@graph": siteEntitiesLd() })],
+  }),
   component: Home,
 });
 
 /** Pillar page on CPF funding, linked from the hero so it gets the home page's internal link. */
 const CPF_GUIDE_SLUG = "formation-ia-cpf-2026";
 
-const r = (deg: string) => ({ "--r": deg }) as React.CSSProperties;
+type HomeData = Awaited<ReturnType<typeof getHomeData>>;
+
+const RECO_ICONS: Record<string, "play" | "tel" | "groupe" | "calendrier"> = {
+  rdv: "tel",
+  communaute: "groupe",
+  evenement: "calendrier",
+};
 
 function Home() {
-  const { articles, carnet, reco, photoUrl, totalArticles, startGuide, voieStarts } =
+  const { articles, carnet, reco, photoUrl, totalArticles, startGuide, voies } =
     Route.useLoaderData();
 
   return (
-    <PageFrame>
-      {/* Hero */}
-      <section className="container-wide flex flex-wrap items-start gap-12 pt-8 pb-16 md:pt-10 md:pb-20">
-        <div className="flex min-w-0 flex-[999_1_540px] flex-col gap-7 pt-6">
-          <p className="note settle m-0 self-start text-[28px] md:text-[30px]" style={r("-2deg")}>
-            Écrit par un product builder certifié
-          </p>
-          <h1 className="settle delay-1 m-0 text-[clamp(44px,6.2vw,80px)] leading-[1.02] tracking-[-0.03em]">
-            Se former à l'IA, sans{" "}
-            <span className="relative inline-block whitespace-nowrap">
-              se tromper
-              <svg
-                aria-hidden="true"
-                viewBox="0 0 420 24"
-                preserveAspectRatio="none"
-                className="absolute bottom-[-8px] left-0 h-4 w-full"
+    <PageFrame sky>
+      {/* Hero: the promise, and the signpost with one panel per rubrique */}
+      <section className="overflow-hidden bg-sky">
+        <div className="container-wide grid gap-x-16 gap-y-6 lg:grid-cols-2">
+          <div className="self-center pt-9 pb-2 lg:pt-16 lg:pb-24">
+            <h1 className="m-0 text-[clamp(46px,6.2vw,88px)] leading-[0.98] tracking-[-0.035em]">
+              Se former à l'IA, sans se tromper de voie.
+            </h1>
+            <p className="m-0 mt-7 max-w-[32ch] text-[22px] leading-normal">
+              Métiers, outils,{" "}
+              <Link
+                to="/$slug"
+                params={{ slug: CPF_GUIDE_SLUG }}
+                className="font-semibold text-ink underline underline-offset-4"
               >
-                <path
-                  className="draw"
-                  d="M4 14 C 90 4, 200 22, 300 10 S 400 8, 416 12"
-                  fill="none"
-                  stroke="var(--accent)"
-                  strokeWidth="5"
-                  strokeLinecap="round"
-                />
-              </svg>
-            </span>{" "}
-            de voie.
-          </h1>
-          <p className="settle delay-2 m-0 max-w-[560px] text-xl leading-relaxed text-ink-soft">
-            Métiers, outils,{" "}
-            <Link to="/$slug" params={{ slug: CPF_GUIDE_SLUG }} className="font-semibold">
-              financement CPF
-            </Link>{" "}
-            : les guides que j'aurais aimé lire avant de me former.
-          </p>
-          <div className="settle delay-3 flex flex-wrap items-center gap-5">
-            {startGuide ? (
-              <Link to="/$slug" params={{ slug: startGuide }} className="btn-ink">
-                Lire le guide de départ
-              </Link>
-            ) : null}
-            <a href="#sujets" className="py-3 font-semibold">
-              Choisir ma voie →
-            </a>
+                financement CPF
+              </Link>{" "}
+              : les guides que j'aurais aimé lire avant de me former.
+            </p>
+            <div className="mt-9 flex flex-wrap items-center gap-x-7 gap-y-4">
+              {startGuide ? (
+                <Link
+                  to="/$slug"
+                  params={{ slug: startGuide }}
+                  className="btn-ink w-full text-lg sm:w-auto"
+                >
+                  Lire le guide de départ
+                </Link>
+              ) : null}
+              <a href="#sujets" className="lien py-2.5 text-lg text-ink">
+                Trouver ma voie
+              </a>
+            </div>
           </div>
-        </div>
-
-        <HeroVisual photoUrl={photoUrl} />
-      </section>
-
-      {/* Les 5 voies : one rubrique per École Cube programme (plan of 07/12/2026) */}
-      <section
-        id="sujets"
-        aria-labelledby="cat-titre"
-        className="container-wide flex scroll-mt-6 flex-col gap-7 pb-20"
-      >
-        <div className="flex flex-col gap-2">
-          <p className="note m-0 -rotate-1 self-start text-[24px]">par où commencer ?</p>
-          <h2 id="cat-titre" className="m-0 text-[clamp(30px,3.2vw,38px)]">
-            Les 5 voies pour se former à l'IA
-          </h2>
-          <p className="m-0 max-w-[680px] text-lg leading-relaxed text-ink-soft">
-            Chaque voie correspond à une formation de l'École Cube : le métier ou la compétence, la
-            formation, mon expérience et les guides dans l'ordre de lecture.
-          </p>
-        </div>
-        <div className="grid grid-cols-[repeat(auto-fit,minmax(210px,1fr))] gap-5">
-          {CATEGORIES.map((c, i) => {
-            const start = voieStarts[c.slug];
-            return (
-              <div
-                key={c.slug}
-                className="sheet tilt relative flex min-h-[230px] flex-col justify-between gap-5 border-t-[6px] p-5 text-ink"
-                style={{ ...r(tiltFor(i)), borderTopColor: c.color }}
-              >
-                <span className="font-hand text-[26px] font-semibold text-muted-foreground">
-                  voie n° {i + 1}
-                </span>
-                <span className="flex flex-col gap-2">
-                  <h3 className="m-0 font-serif text-xl leading-[1.15] font-extrabold">
-                    {/* The whole card opens the rubrique; the « commencer par » link sits above it. */}
+          <nav aria-label="Les 5 voies">
+            <ul className="poteau">
+              {CATEGORIES.map((c, i) => {
+                const v = voies[i];
+                return (
+                  <li key={c.slug}>
                     <Link
                       to="/categorie/$slug"
                       params={{ slug: c.slug }}
-                      className="text-ink no-underline after:absolute after:inset-0 after:content-['']"
+                      className={`panneau voie-${i + 1} ${i % 2 ? "gauche" : ""}`}
+                      style={step(i)}
                     >
-                      {c.name}
+                      <Cartouche n={i + 1} />
+                      <span>
+                        <b>{c.name}</b>
+                        {v && v.count > 0 ? <i>{guidesLabel(v.count, v.minutes)}</i> : null}
+                      </span>
                     </Link>
-                  </h3>
-                  <span className="text-sm leading-snug text-muted-foreground">
-                    {c.description}
-                  </span>
-                  <span className="text-[13px] leading-snug font-semibold text-ink-soft">
-                    {c.cube}
-                  </span>
-                </span>
-                {start ? (
-                  <Link
-                    to="/$slug"
-                    params={{ slug: start.slug }}
-                    className="relative z-10 border-t border-dashed border-rule pt-3 text-[14px] leading-snug font-semibold text-ink underline decoration-accent underline-offset-4"
-                  >
-                    Commencer par : {start.title} →
-                  </Link>
-                ) : null}
-              </div>
-            );
-          })}
-        </div>
-      </section>
-
-      {/* Qui écrit */}
-      <section aria-labelledby="qui" className="border-y border-rule bg-paper-light">
-        <div className="container-wide flex flex-wrap items-start gap-x-16 gap-y-10 py-16 md:py-20">
-          <div className="flex flex-[1_1_340px] flex-col gap-4">
-            <p className="note m-0 -rotate-2 self-start text-[26px]">qui écrit ce guide ?</p>
-            <h2 id="qui" className="m-0 text-[clamp(30px,3.4vw,42px)] leading-[1.08]">
-              Responsable commercial et product builder, les deux à la fois.
-            </h2>
-            <a
-              href={LINKEDIN_URL}
-              rel="noopener me"
-              target="_blank"
-              className="btn-outline self-start text-[15px]"
-            >
-              <LinkedInIcon />
-              Mon profil LinkedIn
-            </a>
-          </div>
-          <div className="flex flex-[2_1_480px] flex-col gap-4 text-lg leading-[1.7] text-[#3a362f] md:text-[19px]">
-            <p className="m-0">
-              Ingénieur BTP de formation et commercial expérimenté, je suis certifié Product builder
-              no-code par l'École Cube (titre RNCP39108, niveau 6, obtenu en septembre 2025).
-              L'école m'a ouvert les portes d'un monde que je n'aurais jamais imaginé explorer, et
-              m'a appris une méthode qui a fait de moi un expert en automatisation.{" "}
-              <Link
-                to="/$slug"
-                params={{ slug: "bootcamp-product-builder-retour-experience" }}
-                className="font-semibold text-ink underline underline-offset-4"
-              >
-                Mon avis sur l'École Cube
-              </Link>
-            </p>
-            <p className="m-0">
-              Aujourd'hui, je transforme des besoins métiers en sites web, outils internes et
-              automatisations, y compris pour mon propre métier de responsable commercial. Je ne
-              vous dirai pas quelle école de formation IA choisir : je partage de l'information et
-              mon parcours pour que vous décidiez vous-même.{" "}
-              <Link to="/a-propos" className="font-semibold text-ink underline underline-offset-4">
-                Mon parcours en détail
-              </Link>{" "}
-              ·{" "}
-              <Link
-                to="/realisations"
-                className="font-semibold text-ink underline underline-offset-4"
-              >
-                Ce que j'ai construit
-              </Link>
-            </p>
-            <p className="m-0 text-sm text-muted-foreground">
-              En toute transparence : si vous vous inscrivez via mes liens, je perçois une
-              commission, sans surcoût pour vous.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      {/* Carnet de bord */}
-      {carnet.length > 0 ? (
-        <section aria-labelledby="carnet" className="container-wide pt-16 md:pt-20">
-          <div
-            className="lined tilt relative flex flex-col gap-5 py-9 pr-7 pl-16 shadow-[var(--shadow-card)] md:pr-9"
-            style={r("-0.6deg")}
-          >
-            <div
-              aria-hidden="true"
-              className="tape tape-yellow top-[-12px] left-1/2 w-28 -translate-x-1/2 rotate-2"
-            />
-            <div className="flex flex-wrap items-baseline justify-between gap-2">
-              <h2
-                id="carnet"
-                className="m-0 font-hand text-[42px] leading-none font-bold tracking-normal"
-              >
-                Mon carnet de bord
-              </h2>
-              <p className="m-0 text-sm text-muted-foreground">Ce que je construis en ce moment</p>
-            </div>
-            <ul className="m-0 flex list-none flex-col gap-2.5 p-0">
-              {carnet.map((c) => (
-                <li key={c.id} className="flex flex-wrap items-baseline gap-x-4 gap-y-1">
-                  {c.date ? (
-                    <span className="note w-28 shrink-0 text-[22px]">
-                      {formatDateShort(c.date)}
-                    </span>
-                  ) : null}
-                  <span className="min-w-0 flex-[1_1_380px] text-lg leading-relaxed">
-                    {c.texte}
-                  </span>
-                </li>
-              ))}
+                  </li>
+                );
+              })}
             </ul>
-            <p className="note m-0 -rotate-2 self-end text-2xl">→ mis à jour régulièrement</p>
-          </div>
-        </section>
-      ) : null}
+          </nav>
+        </div>
+      </section>
+
+      <ChoixVoie voies={voies} />
 
       {/* Ressources Cube */}
       {reco.length > 0 ? (
-        <section aria-labelledby="gratuit" className="container-wide flex flex-col gap-7 pt-20">
-          <div className="flex flex-wrap items-baseline justify-between gap-2">
-            <h2 id="gratuit" className="m-0 text-[clamp(30px,3.2vw,38px)]">
-              Les ressources Cube que je recommande
-            </h2>
-            <p className="m-0 text-[13px] text-muted-foreground">Liens partenaires</p>
-          </div>
-          <div className="grid grid-cols-[repeat(auto-fit,minmax(230px,1fr))] gap-6">
-            {reco.map((c, i) => {
-              const tone =
-                i === 0
-                  ? "bg-ink text-paper"
-                  : c.type === "evenement"
-                    ? "postit text-ink"
-                    : "sheet text-ink border-2 border-dashed border-ink/25";
-              const badge =
-                c.type === "rdv"
-                  ? "🗓 30 min offertes"
-                  : c.type === "communaute"
-                    ? "💬 Accès libre"
-                    : null;
-              return (
-                <a
+        <section aria-labelledby="gratuit" className="bg-paper-light py-17 md:py-26">
+          <div className="container-wide">
+            <div className="mb-14 flex flex-wrap items-baseline justify-between gap-x-8 gap-y-3">
+              <h2 id="gratuit" className="titre-section max-w-[18ch]">
+                Les aides gratuites de l'École Cube
+              </h2>
+              <p className="m-0 max-w-[40ch] text-lg leading-normal text-ink-soft italic">
+                Liens partenaires : si vous vous inscrivez, je perçois une commission, sans surcoût
+                pour vous.
+              </p>
+            </div>
+            <ul className="m-0 grid list-none gap-x-12 gap-y-11 p-0 md:grid-cols-[repeat(auto-fit,minmax(240px,1fr))]">
+              {reco.map((c) => (
+                <li
                   key={c.url}
-                  href={track(c.url, "accueil")}
-                  rel="sponsored noopener"
-                  target="_blank"
-                  className={`tilt relative isolate flex min-h-[200px] flex-col gap-3 overflow-hidden p-6 no-underline shadow-[var(--shadow-card)] ${tone}`}
-                  style={r(tiltFor(i + 1))}
+                  className="grid grid-cols-[76px_minmax(0,1fr)] gap-x-5 gap-y-6 md:block"
                 >
-                  {i > 0 && c.type === "communaute" ? <WhatsAppWatermark /> : null}
-                  {i > 0 && c.type === "rdv" ? <AdvisorWatermark /> : null}
-                  {c.type === "replay" || c.type === "evenement" ? (
-                    <span className="flex items-center gap-3">
-                      {c.date ? (
-                        <span
-                          aria-hidden="true"
-                          className="flex h-[58px] w-[58px] shrink-0 flex-col items-center justify-center rounded-sm border-2 border-ink bg-paper-light leading-none"
-                        >
-                          <span className="font-serif text-[24px] font-extrabold">
-                            {c.date.day}
-                          </span>
-                          <span className="mt-0.5 text-[11px] font-bold uppercase tracking-wide">
-                            {c.date.month}
-                          </span>
-                        </span>
-                      ) : null}
-                      <span
-                        className={`rounded-full px-3 py-1 text-[12px] font-bold uppercase tracking-wide ${
-                          c.type === "replay" ? "bg-paper text-ink" : "bg-accent-ink text-paper"
-                        }`}
-                      >
-                        {c.type === "replay" ? "▶ En replay" : "● Prochain direct"}
-                      </span>
-                    </span>
-                  ) : null}
-                  {badge ? (
-                    <span className="self-start rounded-full bg-ink px-3 py-1 text-[12px] font-bold uppercase tracking-wide text-paper">
-                      {badge}
-                    </span>
-                  ) : null}
-                  <span className="font-hand text-[22px] font-semibold opacity-85">{c.tag}</span>
-                  <span className="font-serif text-[23px] leading-[1.15] font-extrabold">
-                    {c.title}
-                  </span>
-                  <span className="text-sm leading-normal opacity-85">{c.description}</span>
-                  <span className="mt-auto text-[15px] font-bold">{c.cta} ↗</span>
-                </a>
-              );
-            })}
+                  <Picto icon={RECO_ICONS[c.type] ?? "play"} date={c.date} />
+                  <div className="md:mt-6">
+                    <h3 className="m-0 text-2xl leading-[1.2]">{keepTogether(c.title)}</h3>
+                    <p className="m-0 mt-1.5 text-[17px] font-semibold italic">
+                      {c.tag.replace(" · ", ", ")}
+                    </p>
+                    <p className="m-0 mt-2.5 mb-3.5 text-lg leading-normal text-ink-soft">
+                      {c.description}
+                    </p>
+                    <a
+                      href={track(c.url, "accueil")}
+                      rel="sponsored noopener"
+                      target="_blank"
+                      className="lien text-lg"
+                    >
+                      {c.cta}
+                    </a>
+                  </div>
+                </li>
+              ))}
+            </ul>
           </div>
-          <p className="note m-0 -rotate-[1.5deg] self-start text-[25px]">
-            ↑ la masterclass, c'est par là que j'aurais commencé
-          </p>
         </section>
       ) : null}
 
+      {/* Qui écrit, et le carnet de bord */}
+      <section aria-labelledby="qui" className="container-wide py-17 md:py-26">
+        <div className="grid items-start gap-x-18 gap-y-10 lg:grid-cols-[4fr_8fr]">
+          <AuthorPhoto photoUrl={photoUrl ?? AUTHOR_PHOTO_PATH} />
+          <div>
+            <h2 id="qui" className="titre-section">
+              Je m'appelle Matthieu. <br className="hidden sm:inline" />
+              Je construis ce dont je parle.
+            </h2>
+            <div className="mt-6 flex max-w-[62ch] flex-col gap-4 text-xl leading-relaxed">
+              <p className="m-0">
+                Ingénieur BTP de formation, je suis responsable commercial et product builder, les
+                deux à la fois. J'ai obtenu le titre Product Builder No-Code de l'École Cube
+                (RNCP39108, niveau 6) en septembre 2025. Aujourd'hui, je transforme des besoins
+                métiers en sites web, outils internes et automatisations.
+              </p>
+              <p className="m-0">
+                Je ne vous dirai pas quelle école de formation IA choisir : je partage de
+                l'information et mon parcours pour que vous décidiez vous-même.
+              </p>
+            </div>
+            <div className="mt-5 flex flex-wrap gap-x-8 gap-y-1 text-lg">
+              <Link to="/a-propos" className="lien py-2">
+                Mon parcours en détail
+              </Link>
+              <Link
+                to="/$slug"
+                params={{ slug: "bootcamp-product-builder-retour-experience" }}
+                className="lien py-2"
+              >
+                Mon avis sur l'École Cube
+              </Link>
+              <Link to="/realisations" className="lien py-2">
+                Ce que j'ai construit
+              </Link>
+              <a
+                href={LINKEDIN_URL}
+                rel="noopener me"
+                target="_blank"
+                className="lien inline-flex items-center gap-2 py-2"
+              >
+                <LinkedInIcon />
+                Mon profil LinkedIn
+              </a>
+            </div>
+          </div>
+        </div>
+        {carnet.length > 0 ? (
+          <>
+            <h3 id="carnet" className="m-0 mt-18 mb-6 text-[30px]">
+              Ce que je construis en ce moment
+            </h3>
+            <ul className="m-0 list-none p-0">
+              {carnet.map((c) => (
+                <li
+                  key={c.id}
+                  className="grid gap-x-7 gap-y-1.5 border-t-2 border-ink pt-6 pb-5 md:grid-cols-[130px_minmax(0,1fr)]"
+                >
+                  <span className="duree leading-[1.8]">{formatDateShort(c.date)}</span>
+                  <span className="max-w-[72ch] text-lg leading-relaxed">{c.texte}</span>
+                </li>
+              ))}
+            </ul>
+          </>
+        ) : null}
+      </section>
+
       {/* Derniers guides */}
-      <section
-        aria-labelledby="derniers"
-        className="container-wide flex flex-col gap-7 pt-20 pb-24"
-      >
-        <div className="flex flex-wrap items-baseline justify-between gap-3">
-          <h2 id="derniers" className="m-0 text-[clamp(30px,3.2vw,38px)]">
+      <section aria-labelledby="derniers" className="container-wide pb-17 md:pb-26">
+        <div className="mb-8 flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2">
+          <h2 id="derniers" className="titre-section">
             Derniers guides
           </h2>
           {totalArticles > articles.length ? (
-            <span className="text-[15px] text-muted-foreground">
-              {totalArticles} guides au total
-            </span>
+            <span className="text-lg text-ink-soft">{totalArticles} guides au total</span>
           ) : null}
         </div>
         {articles.length > 0 ? (
-          // CSS-only carousel (scroll-snap): every card stays in the HTML, readable without
-          // JavaScript by search engines and AI crawlers; it scrolls with a finger or a trackpad.
-          <ul
-            aria-label="Derniers guides publiés"
-            className="-mx-4 m-0 flex list-none snap-x snap-mandatory gap-6 overflow-x-auto scroll-px-4 px-4 pt-3 pb-6 [scrollbar-width:thin]"
-          >
-            {articles.map((a, i) => (
-              <li key={a.slug} className="flex w-[300px] shrink-0 snap-start md:w-[340px]">
-                <ArticleCard article={a} index={i} />
-              </li>
-            ))}
-          </ul>
+          <GuideList articles={articles} label="Derniers guides publiés" />
         ) : (
-          <div className="postit tilt max-w-xl p-6" style={r("-1deg")}>
-            <p className="note m-0 text-[26px] text-ink">
-              Les premiers guides arrivent très bientôt.
-            </p>
-          </div>
+          <EmptyState>Les premiers guides arrivent très bientôt.</EmptyState>
         )}
       </section>
     </PageFrame>
@@ -393,131 +248,154 @@ function Home() {
 }
 
 /**
- * The local author photo gets a silent loop once hydrated. The server render (and every visitor who
- * prefers reduced motion) keeps the plain <picture>, so the LCP image and its preload are unchanged;
- * the video uses the same WebP as its poster, so the swap is invisible.
+ * « Quelle voie est la vôtre ? »: pick a situation, read the first guides in order. Radio buttons
+ * and CSS only (styles.css, `.choix`): the five itineraries are in the HTML for search engines, and
+ * showing one restarts the animation of its rings.
  */
-function useHeroLoop(enabled: boolean) {
-  const [loop, setLoop] = useState(false);
-  useEffect(() => {
-    if (!enabled || typeof window === "undefined") return;
-    const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const update = () => setLoop(!mq.matches);
-    update();
-    mq.addEventListener("change", update);
-    return () => mq.removeEventListener("change", update);
-  }, [enabled]);
-  return loop;
-}
-
-function HeroVisual({ photoUrl }: { photoUrl: string | null }) {
-  const loop = useHeroLoop(photoUrl === AUTHOR_PHOTO_PATH);
+function ChoixVoie({ voies }: { voies: HomeData["voies"] }) {
   return (
-    <div className="relative flex min-w-0 flex-[1_1_380px] flex-col items-center gap-8 pb-4 sm:block sm:h-[600px] sm:pb-0">
-      {photoUrl ? (
-        <>
-          <div
-            className="settle delay-2 w-[300px] max-w-[86%] sm:absolute sm:top-0 sm:right-4 sm:w-[340px]"
-            style={r("3deg")}
-          >
-            <figure className="sheet tilt m-0 px-3.5 pt-3.5 pb-12" style={r("0deg")}>
-              {loop ? (
-                <video
-                  autoPlay
-                  muted
-                  loop
-                  playsInline
-                  preload="auto"
-                  poster={AUTHOR_PHOTO_WEBP}
-                  width={312}
-                  height={360}
-                  role="img"
-                  aria-label="L'auteur du guide au travail"
-                  className="block h-[340px] w-full object-cover sm:h-[360px]"
-                >
-                  <source src={AUTHOR_LOOP_WEBM} type="video/webm" />
-                  <source src={AUTHOR_LOOP_MP4} type="video/mp4" />
-                </video>
-              ) : (
-                <picture>
-                  {photoUrl === AUTHOR_PHOTO_PATH && (
-                    <>
-                      <source srcSet={AUTHOR_PHOTO_AVIF} type="image/avif" />
-                      <source srcSet={AUTHOR_PHOTO_WEBP} type="image/webp" />
-                    </>
-                  )}
-                  <img
-                    src={photoUrl}
-                    alt="L'auteur du guide au travail"
-                    width={312}
-                    height={360}
-                    fetchPriority="high"
-                    className="block h-[340px] w-full object-cover sm:h-[360px]"
-                  />
-                </picture>
-              )}
-              <figcaption className="note mt-3.5 text-center text-[26px] text-ink">
-                moi, avec un vrai projet
-              </figcaption>
-            </figure>
-          </div>
-          <div
-            aria-hidden="true"
-            className="tape settle delay-3 top-[-14px] right-[150px] hidden h-[30px] w-[110px] -rotate-6 bg-[rgb(226_88_62/0.5)] sm:block"
-          />
-        </>
-      ) : (
-        <div
-          className="settle delay-2 w-[320px] max-w-[92%] sm:absolute sm:top-6 sm:right-4"
-          style={r("3deg")}
-        >
-          <div className="lined sheet px-6 pt-8 pb-10 pl-14">
-            <p className="note m-0 text-[28px] text-ink">Au programme :</p>
-            <ul className="m-0 mt-2 list-none p-0 text-[17px] leading-[34px]">
-              <li>les métiers de l'IA, expliqués</li>
-              <li>les outils à apprendre (ou pas)</li>
-              <li>le financement CPF, chiffré</li>
-              <li>mes vrais retours de terrain</li>
-            </ul>
-          </div>
+    <section
+      id="sujets"
+      aria-labelledby="cat-titre"
+      className="container-wide scroll-mt-20 py-17 md:py-26"
+    >
+      <div className="choix grid items-start gap-x-20 gap-y-12 lg:grid-cols-[5fr_7fr]">
+        <div>
+          <h2 id="cat-titre" className="titre-section">
+            Quelle voie est la vôtre ?
+          </h2>
+          <p className="m-0 mt-4 mb-7 max-w-[42ch] text-lg leading-relaxed text-ink-soft">
+            Choisissez ce qui vous ressemble le plus. L'itinéraire donne les guides dans l'ordre de
+            lecture. Chaque voie correspond à une formation de l'École Cube.
+          </p>
+          <fieldset className="m-0 -mx-[18px] flex min-w-0 flex-col gap-1 border-0 p-0">
+            <legend className="sr-only">Votre situation</legend>
+            {CATEGORIES.map((c, i) => (
+              <label key={c.slug} className="choix-option">
+                <input type="radio" name="voie" id={`voie-${i + 1}`} defaultChecked={i === 0} />
+                <Cartouche n={i + 1} />
+                {c.besoin}
+              </label>
+            ))}
+          </fieldset>
         </div>
-      )}
-      <div
-        className="settle delay-4 w-[250px] sm:absolute sm:bottom-10 sm:left-0"
-        style={r("-4deg")}
-      >
-        <div
-          className="postit tilt p-5 font-hand text-[25px] leading-[1.25] font-semibold"
-          style={r("0deg")}
-        >
-          Ingénieur BTP de formation.
-          <br />
-          Responsable commercial et product builder.
-          <br />
-          <span className="text-accent-ink">Les deux à la fois.</span>
+        <div>
+          {CATEGORIES.map((c, i) => {
+            const v = voies[i];
+            const n = i + 1;
+            return (
+              <div key={c.slug} className="choix-voie">
+                <h3 className="m-0 mb-8 -ml-1">
+                  <Link
+                    to="/categorie/$slug"
+                    params={{ slug: c.slug }}
+                    className={`panneau voie-${n}`}
+                  >
+                    <Cartouche n={n} />
+                    <span>
+                      <b>{c.name}</b>
+                      {v && v.count > 0 ? <i>{guidesLabel(v.count, v.minutes)}</i> : null}
+                    </span>
+                  </Link>
+                </h3>
+                {v && v.stops.length > 0 ? (
+                  <ol className={`itineraire voie-${n}`}>
+                    {v.stops.map((s, k) => (
+                      <li key={s.slug} style={step(k)}>
+                        <div className="flex items-baseline justify-between gap-4 md:gap-6">
+                          <Link to="/$slug" params={{ slug: s.slug }}>
+                            {keepTogether(s.title)}
+                          </Link>
+                          <span className="duree">{s.readingMinutes} min</span>
+                        </div>
+                        <p className="m-0 text-[17px] leading-normal text-ink-soft">{s.why}</p>
+                      </li>
+                    ))}
+                  </ol>
+                ) : (
+                  <p className="m-0 text-lg text-ink-soft">{c.description}</p>
+                )}
+                <p className="m-0 mt-7 ml-[58px] text-lg">
+                  <Link to="/categorie/$slug" params={{ slug: c.slug }} className="lien">
+                    {v && v.count > v.stops.length
+                      ? `Voir les ${v.count} guides de la voie ${n}`
+                      : `Voir toute la voie ${n}`}
+                  </Link>
+                </p>
+              </div>
+            );
+          })}
         </div>
       </div>
-      <svg
-        aria-hidden="true"
-        viewBox="0 0 120 80"
-        className="absolute bottom-[190px] left-[210px] hidden w-[100px] sm:block"
-      >
-        <path
-          className="draw"
-          d="M8 70 C 40 70, 70 50, 100 14"
-          fill="none"
-          stroke="var(--ink)"
-          strokeWidth="2.5"
-          strokeLinecap="round"
-        />
-        <path
-          d="M88 14 L101 12 L99 26"
-          fill="none"
-          stroke="var(--ink)"
-          strokeWidth="2.5"
-          strokeLinecap="round"
-        />
-      </svg>
+    </section>
+  );
+}
+
+/**
+ * The author photo; the local one becomes a silent loop when it comes near the screen, unless the
+ * visitor prefers reduced motion. The video uses the same picture as its poster, so the swap is
+ * invisible, and nothing is downloaded for visitors who never scroll that far.
+ */
+function AuthorPhoto({ photoUrl }: { photoUrl: string }) {
+  const box = useRef<HTMLDivElement>(null);
+  const [loop, setLoop] = useState(false);
+  const isLocal = photoUrl === AUTHOR_PHOTO_PATH;
+  useEffect(() => {
+    if (!isLocal || !box.current) return;
+    const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let near = false;
+    const update = () => setLoop(near && !mq.matches);
+    const io = new IntersectionObserver(
+      ([e]) => {
+        if (!e?.isIntersecting) return;
+        near = true;
+        io.disconnect();
+        update();
+      },
+      { rootMargin: "300px" },
+    );
+    io.observe(box.current);
+    mq.addEventListener("change", update);
+    return () => {
+      io.disconnect();
+      mq.removeEventListener("change", update);
+    };
+  }, [isLocal]);
+
+  const alt = `${AUTHOR_NAME}, l'auteur du guide, au travail`;
+  const media = "block aspect-square w-full object-cover";
+  return (
+    <div
+      ref={box}
+      className="w-full max-w-[380px] overflow-hidden rounded-lg border-[5px] border-ink"
+    >
+      {loop ? (
+        <video
+          autoPlay
+          muted
+          loop
+          playsInline
+          poster={AUTHOR_PHOTO_WEBP}
+          width={380}
+          height={380}
+          role="img"
+          aria-label={alt}
+          className={media}
+        >
+          <source src={AUTHOR_LOOP_WEBM} type="video/webm" />
+          <source src={AUTHOR_LOOP_MP4} type="video/mp4" />
+        </video>
+      ) : (
+        <picture>
+          {isLocal ? (
+            <>
+              <source srcSet={AUTHOR_PHOTO_AVIF} type="image/avif" />
+              <source srcSet={AUTHOR_PHOTO_WEBP} type="image/webp" />
+            </>
+          ) : null}
+          <img src={photoUrl} alt={alt} width={380} height={380} loading="lazy" className={media} />
+        </picture>
+      )}
     </div>
   );
 }
