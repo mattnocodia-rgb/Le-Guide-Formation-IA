@@ -33,7 +33,7 @@ export function ForWho({
             ))}
           </ul>
         </div>
-        <div className="rounded-sm border border-rule bg-paper-light p-6">
+        <div className="rounded-lg border border-rule bg-paper-light p-6">
           <h3 className="m-0 text-[19px] text-ink-soft">Ce n'est pas pour vous si…</h3>
           <ul className="m-0 mt-4 flex list-none flex-col gap-3 p-0">
             {no.map((n, i) => (

@@ -23,7 +23,7 @@ function Bloc({ label, text }: { label: string; text: string }) {
   if (!text) return null;
   return (
     <div className="mt-4">
-      <p className="m-0 text-[13px] font-semibold uppercase tracking-wide text-ink-soft">{label}</p>
+      <p className="m-0 text-[15px] font-extrabold text-ink-soft">{label}</p>
       <p className="m-0 mt-1 whitespace-pre-line text-[17px] leading-relaxed">{text}</p>
     </div>
   );
@@ -51,7 +51,7 @@ function Carte({ r, lienSurImage = false }: { r: RealisationCard; lienSurImage?:
             {r.outils.map((o) => (
               <li
                 key={o}
-                className="rounded-full border border-rule px-3 py-0.5 text-[14px] text-ink-soft"
+                className="rounded-sm border border-rule px-2.5 py-0.5 text-[15px] text-ink-soft"
               >
                 {o}
               </li>
@@ -147,7 +147,7 @@ function LigneProjet({ r, index }: { r: RealisationCard; index: number }) {
               className="group block"
             >
               <Illustration r={r} />
-              <span className="absolute right-4 bottom-4 rounded-full bg-ink px-3 py-1 text-[14px] font-semibold text-paper transition-transform group-hover:-translate-y-0.5">
+              <span className="absolute right-4 bottom-4 rounded-md bg-ink px-3 py-1 text-[15px] font-semibold text-paper transition-transform group-hover:-translate-y-0.5">
                 Voir le projet →
               </span>
             </a>

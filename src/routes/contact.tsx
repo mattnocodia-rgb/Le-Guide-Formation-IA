@@ -83,7 +83,7 @@ function ContactPage() {
 
   const err = (k: keyof ContactErrors) =>
     errors[k] ? (
-      <p id={`${k}-error`} role="alert" className="m-0 mt-1 text-[14px] font-semibold text-danger">
+      <p id={`${k}-error`} role="alert" className="m-0 mt-1 text-[15px] font-semibold text-danger">
         {errors[k]}
       </p>
     ) : null;
@@ -315,7 +315,7 @@ function ContactPage() {
                 )}
               </label>
               {siteMessage ? (
-                <p id="message-hint" className="m-0 mb-1.5 text-[14px] text-ink-soft">
+                <p id="message-hint" className="m-0 mb-1.5 text-[15px] text-ink-soft">
                   Indiquez le nom de votre entreprise et votre ville : je prépare votre maquette à
                   partir de ce qui existe déjà sur vous.
                 </p>
@@ -343,10 +343,10 @@ function ContactPage() {
               <input id="website" name="website" tabIndex={-1} autoComplete="off" />
             </div>
 
-            <p className="text-[13px] text-ink-soft">
+            <p className="text-[15px] text-ink-soft">
               <span className="text-accent-ink">*</span> Champs obligatoires
             </p>
-            <label className="flex items-start gap-3 text-[14.5px] leading-snug text-ink-soft">
+            <label className="flex items-start gap-3 text-[15px] leading-snug text-ink-soft">
               <input type="checkbox" name="rgpd" required className="mt-1 h-4 w-4 shrink-0" />
               <span>
                 J'accepte que mes informations soient utilisées pour répondre à ma demande. Elles ne

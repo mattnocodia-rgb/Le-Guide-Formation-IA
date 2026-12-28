@@ -11,3 +11,4 @@
 
 - Keep permanent URL normalization in the browser-safe `permanent-redirect` helper and apply it before SSR; retired pages must redirect without loading external data.
 - Use `/realisations` as the shared destination for project evidence, service links and partner training links; keep individual sales pages accessible after retiring a catalogue route.
+- Read `DESIGN.md` before changing any style or adding a page, and update it in the same change when a design rule changes.

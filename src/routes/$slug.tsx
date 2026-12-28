@@ -229,7 +229,7 @@ function ArticlePage() {
             {a.principal ? (
               <section
                 aria-labelledby="ressource"
-                className="rounded-lg border-[5px] border-ink px-6 pt-7 pb-6 md:px-8"
+                className={`cadre-voie voie-${n} px-6 pt-7 pb-6 md:px-8`}
               >
                 <h2 id="ressource" className="m-0 text-[26px]">
                   Ressource offerte
