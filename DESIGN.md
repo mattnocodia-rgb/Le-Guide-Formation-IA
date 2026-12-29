@@ -61,7 +61,17 @@ Pas de couleur écrite en dur dans une page : utiliser ces noms. Pas de texte en
 | `.filigrane`                                       | logo gris très léger, derrière le texte d'une carte |
 
 - **Arrondis :** 10 px pour les blocs, 6 px pour les boutons, champs et images, 4 px pour les petites étiquettes. Pas de pastilles arrondies ; seul le bouton « lecture » d'une vidéo est rond.
-- Pas d'ombre portée. Seul dégradé admis : sous le titre posé sur une miniature de vidéo.
+- Pas d'ombre portée, sauf dans la scène 3D de l'accueil. Seul dégradé admis : sous le titre posé sur une miniature de vidéo.
+
+## Le poteau 3D de l'accueil
+
+Le poteau existe en deux versions : la liste `.poteau` en HTML et CSS, et la scène 3D (`Poteau3D.tsx`, dossier `poteau-3d/`) qui la recouvre quand elle est prête.
+
+- **La liste HTML reste la référence.** Elle porte les liens, les noms, les chiffres et les couleurs ; la 3D les relit. Changer une voie se fait donc au même endroit qu'avant.
+- La liste s'affiche seule si la 3D tarde ou échoue, si l'appareil est trop lent, si le visiteur économise ses données ou coupe les animations.
+- **La scène ne bouge que pour répondre :** une arrivée d'environ deux secondes, puis la souris, le doigt ou le clavier. Pas d'animation en boucle.
+- **La gyroroue** s'arrête au repère de la voie choisie et tend le bras du côté de la flèche. Elle est sculptée par `scripts/sculpte-pilote.mjs`.
+- C'est la seule scène 3D du site. Ailleurs, les panneaux restent plats.
 
 ## Boutons
 
@@ -80,7 +90,7 @@ Pas de couleur écrite en dur dans une page : utiliser ces noms. Pas de texte en
 ## Accessibilité
 
 - Tout se lit sans JavaScript : menus et questions en `<details>`.
-- Contour de focus encre, 3 px. Animations coupées si le visiteur le demande (`prefers-reduced-motion`).
+- Contour de focus encre, 3 px. Animations coupées si le visiteur le demande (`prefers-reduced-motion`), 3D comprise.
 - La couleur n'est jamais seule : le numéro ou le nom de la voie l'accompagne.
 
 ## Hors périmètre

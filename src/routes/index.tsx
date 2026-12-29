@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 
 import { EmptyState, GuideList, LinkedInIcon } from "@/components/site/Cards";
 import { Cartouche, Picto, guidesLabel, step } from "@/components/site/Panneaux";
+import { Poteau3D } from "@/components/site/Poteau3D";
 import { PageFrame } from "@/components/site/SiteChrome";
 import { getHomeData } from "@/lib/content.functions";
 import {
@@ -56,9 +57,10 @@ function Home() {
   return (
     <PageFrame sky>
       {/* Hero: the promise, and the signpost with one panel per rubrique */}
-      <section className="overflow-hidden bg-sky">
-        <div className="container-wide grid gap-x-16 gap-y-6 lg:grid-cols-2">
-          <div className="self-center pt-9 pb-2 lg:pt-16 lg:pb-24">
+      <section className="hero relative overflow-hidden bg-sky">
+        <Poteau3D />
+        <div className="container-wide relative grid gap-x-16 gap-y-6 lg:grid-cols-2">
+          <div className="hero-texte self-center pt-9 pb-2 lg:pt-16 lg:pb-24">
             <h1 className="m-0 text-[clamp(46px,6.2vw,88px)] leading-[0.98] tracking-[-0.035em]">
               Se former à l'IA, sans se tromper de voie.
             </h1>
