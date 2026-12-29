@@ -174,6 +174,11 @@ export function SiteFooter({
               </Link>
             </li>
             <li>
+              <Link to="/realisations" className={footLink}>
+                Réalisations
+              </Link>
+            </li>
+            <li>
               <Link to="/contact" className={footLink}>
                 Contact
               </Link>

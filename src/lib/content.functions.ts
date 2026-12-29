@@ -391,12 +391,6 @@ export const getSkillOffer = createServerFn({ method: "GET" }).handler(async () 
   return offerFrom(await getParcours(), "skill");
 });
 
-/** Sale settings of the done-for-you site audit ("Mon parcours": audit_prix, audit_lien_stripe). */
-export const getAuditOffer = createServerFn({ method: "GET" }).handler(async () => {
-  const { getParcours } = await import("./airtable.server");
-  return offerFrom(await getParcours(), "audit");
-});
-
 /** Sale settings of the shorts skill + tutorial ("Mon parcours": shorts_prix, shorts_lien_stripe). */
 export const getShortsOffer = createServerFn({ method: "GET" }).handler(async () => {
   const { getParcours } = await import("./airtable.server");
