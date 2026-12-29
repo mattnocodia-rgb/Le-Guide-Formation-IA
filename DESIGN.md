@@ -95,4 +95,4 @@ Le poteau existe en deux versions : la liste `.poteau` en HTML et CSS, et la sc�
 
 ## Hors périmètre
 
-`automatisation.tsx`, `creation-site-web.tsx`, `audit-seo.tsx` et `boutique.tsx` ne s'affichent plus : leurs adresses sont redirigées (`src/lib/permanent-redirect.ts`). Leur style n'est pas à jour ; ne pas s'en inspirer.
+`automatisation.tsx`, `creation-site-web.tsx`, `audit-seo.tsx` et `boutique.tsx` ne sont plus que des redirections, comme dans `src/lib/permanent-redirect.ts` : les prestations sont sur optimatt.fr.

@@ -3,6 +3,7 @@ import { track } from "@/lib/track";
 
 import { LinkedInIcon } from "@/components/site/Cards";
 import { PRODUCTS } from "@/lib/boutique";
+import { OPTIMATT_URL } from "@/lib/permanent-redirect";
 import { Filigrane } from "@/components/site/Filigrane";
 import { step } from "@/components/site/Panneaux";
 import { PageFrame } from "@/components/site/SiteChrome";
@@ -25,7 +26,7 @@ import {
 const SERVICES = PRODUCTS.filter((p) => p.kind === "service" && p.status === "disponible");
 const BOOTCAMP_SLUG = "bootcamp-product-builder-retour-experience";
 const ENDO_URL = "https://endo-serenite.fr/";
-const CASE_STUDIES_URL = "https://optimatt.fr/etudes-de-cas";
+const CASE_STUDIES_URL = `${OPTIMATT_URL}/etudes-de-cas`;
 type Step = { when: string; role: string; points: string[] };
 
 /** Career path, most recent first. Employers are deliberately not named. */
@@ -424,19 +425,13 @@ function About() {
         <ul className="m-0 mt-6 flex list-none flex-col gap-3 p-0">
           {SERVICES.map((p) => (
             <li key={p.id} className="sheet p-5">
-              {p.path ? (
-                <Link to={p.path} className="text-[20px] font-extrabold">
-                  {p.title} →
-                </Link>
-              ) : (
-                <Link
-                  to="/contact"
-                  search={{ besoin: p.contactNeed }}
-                  className="text-[20px] font-extrabold"
-                >
-                  {p.title} →
-                </Link>
-              )}
+              {/* The services live on optimatt.fr, under the same paths. */}
+              <a
+                href={`${OPTIMATT_URL}${p.path ?? `/contact?besoin=${p.contactNeed}`}`}
+                className="text-[20px] font-extrabold"
+              >
+                {p.title} →
+              </a>
               <p className="m-0 mt-1.5 text-[16px] leading-relaxed text-ink-soft">{p.promise}</p>
             </li>
           ))}
