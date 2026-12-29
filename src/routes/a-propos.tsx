@@ -25,6 +25,7 @@ import {
 const SERVICES = PRODUCTS.filter((p) => p.kind === "service" && p.status === "disponible");
 const BOOTCAMP_SLUG = "bootcamp-product-builder-retour-experience";
 const ENDO_URL = "https://endo-serenite.fr/";
+const CASE_STUDIES_URL = "https://optimatt.fr/etudes-de-cas";
 type Step = { when: string; role: string; points: string[] };
 
 /** Career path, most recent first. Employers are deliberately not named. */
@@ -380,7 +381,12 @@ function About() {
           C'est tout l'intérêt d'un profil hybride : ces automatisations, je les applique aussi à
           mon métier de commercial.{" "}
           <Link to="/realisations">Voir ce que j'ai construit, projet par projet</Link>, ou{" "}
-          <Link to="/contact">me parler de votre projet</Link>.
+          <Link to="/contact">me parler de votre projet</Link>. Les projets menés en entreprise,
+          anonymisés, sont dans{" "}
+          <a href={CASE_STUDIES_URL} rel="noopener" target="_blank">
+            mes études de cas sur optimatt.fr
+          </a>
+          .
         </p>
       </section>
 
