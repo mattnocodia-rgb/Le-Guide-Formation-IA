@@ -166,7 +166,7 @@ function Realisations() {
 
   return (
     <PageFrame>
-      <section className="container-wide max-w-[780px] pt-12 md:pt-16">
+      <section className="container-texte pt-12 md:pt-16">
         <p className="note m-0 text-lg">mes projets</p>
         <h1 className="mt-3 mb-6 text-[clamp(38px,4.8vw,68px)] leading-none tracking-[-0.03em]">
           Ce que j'ai construit en appliquant la formation
@@ -183,7 +183,7 @@ function Realisations() {
       </section>
 
       {items.length === 0 ? (
-        <section className="container-wide max-w-[780px] pt-10">
+        <section className="container-texte pt-10">
           <p className="text-[17px] text-ink-soft">Les études de cas arrivent très bientôt.</p>
         </section>
       ) : (
@@ -196,7 +196,7 @@ function Realisations() {
         </section>
       )}
 
-      <section aria-labelledby="et-vous" className="container-wide max-w-[780px] pt-16 pb-16">
+      <section aria-labelledby="et-vous" className="container-texte pt-16 pb-16">
         <h2 id="et-vous" className="m-0 text-[30px]">
           Et vous ?
         </h2>

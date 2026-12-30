@@ -52,6 +52,8 @@ Pas de couleur écrite en dur dans une page : utiliser ces noms. Pas de texte en
 
 ## Blocs
 
+- **Un seul bord gauche par page :** si une page contient des blocs larges (`.container-wide`), ses textes utilisent `.container-texte`, qui part du même bord. Une colonne étroite centrée (`max-w-[780px]`) est réservée aux pages faites uniquement de texte.
+
 | Classe                                             | Rôle                                                |
 | -------------------------------------------------- | --------------------------------------------------- |
 | `.sheet`                                           | carte neutre                                        |

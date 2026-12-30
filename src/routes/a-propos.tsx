@@ -178,7 +178,7 @@ function About() {
   return (
     <PageFrame>
       {/* Intro */}
-      <section className="container-wide max-w-[780px] pt-12 md:pt-16">
+      <section className="container-texte pt-12 md:pt-16">
         <p className="note m-0 text-lg">à propos</p>
         <h1 className="mt-3 mb-8 text-[clamp(38px,4.8vw,68px)] leading-none tracking-[-0.03em]">
           Un guide écrit depuis le terrain
@@ -233,7 +233,7 @@ function About() {
       </section>
 
       {/* Mon parcours avec l'IA */}
-      <section aria-labelledby="parcours-ia" className="container-wide max-w-[780px] pt-14">
+      <section aria-labelledby="parcours-ia" className="container-texte pt-14">
         <h2 id="parcours-ia" className="m-0 text-[clamp(28px,3.2vw,38px)] leading-[1.1]">
           Mon parcours avec l'IA
         </h2>
@@ -262,7 +262,7 @@ function About() {
       </section>
 
       {/* Parcours */}
-      <section aria-labelledby="parcours" className="container-wide max-w-[780px] pt-14">
+      <section aria-labelledby="parcours" className="container-texte pt-14">
         <h2 id="parcours" className="m-0 text-[clamp(28px,3.2vw,38px)] leading-[1.1]">
           Mon parcours
         </h2>
@@ -392,7 +392,7 @@ function About() {
       </section>
 
       {/* Projet personnel */}
-      <section aria-labelledby="endo" className="container-wide max-w-[780px] pt-14 md:pt-16">
+      <section aria-labelledby="endo" className="container-texte pt-14 md:pt-16">
         <div className="sheet relative p-6 md:p-8">
           <p className="note m-0 text-lg">mon projet personnel</p>
           <h2 id="endo" className="m-0 mt-1 text-[clamp(24px,2.8vw,32px)] leading-tight">
@@ -417,7 +417,7 @@ function About() {
       </section>
 
       {/* Ce que je peux vous apporter */}
-      <section aria-labelledby="apporter" className="container-wide max-w-[780px] pt-14 md:pt-16">
+      <section aria-labelledby="apporter" className="container-texte pt-14 md:pt-16">
         <p className="note m-0 text-lg">et pour vous ?</p>
         <h2 id="apporter" className="m-0 mt-1 text-[clamp(28px,3.2vw,38px)] leading-[1.1]">
           Ce que je peux vous apporter
@@ -444,7 +444,7 @@ function About() {
       </section>
 
       {/* Ligne éditoriale & transparence */}
-      <article className="container-wide max-w-[780px] py-14 md:py-16">
+      <article className="container-texte py-14 md:py-16">
         <div className="prose-article">
           <h2 id="ligne-editoriale">Ma ligne éditoriale</h2>
           <ul>
