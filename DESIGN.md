@@ -24,18 +24,18 @@ L'ordre de `CATEGORIES` (`src/lib/site.ts`) donne le numéro ; `voieNumber(slug)
 
 ## Couleurs neutres
 
-| Nom               | Valeur    | Usage                             |
-| ----------------- | --------- | --------------------------------- |
-| `paper`           | `#ffffff` | fond des pages                    |
-| `paper-light`     | `#eef3f6` | cartes, sections alternées        |
-| `sky`             | `#cfe3ef` | encadrés, bandeau d'accueil       |
-| `ink`             | `#16202b` | texte, boutons, pied de page      |
-| `ink-soft`        | `#4a5763` | texte secondaire                  |
-| `on-ink`          | `#dce4ea` | texte secondaire sur fond encre   |
-| `accent` / `link` | `#0b4ea2` | liens, numéros (survol `#072f63`) |
-| `rule`            | `#c3ced6` | filets                            |
-| `post`            | `#7c8791` | poteau des panneaux               |
-| `danger`          | `#b3261e` | erreurs de formulaire             |
+| Nom               | Valeur    | Usage                                                  |
+| ----------------- | --------- | ------------------------------------------------------ |
+| `paper`           | `#ffffff` | fond des pages                                         |
+| `paper-light`     | `#eef3f6` | cartes, sections alternées                             |
+| `sky`             | `#cfe3ef` | encadrés, bandeau d'accueil                            |
+| `ink`             | `#16202b` | texte, boutons, pied de page                           |
+| `ink-soft`        | `#4a5763` | texte secondaire                                       |
+| `on-ink`          | `#dce4ea` | texte secondaire sur fond encre                        |
+| `accent` / `link` | `#0b4ea2` | liens, numéros (survol `#072f63`)                      |
+| `rule`            | `#c3ced6` | filets                                                 |
+| `post`            | `#7c8791` | poteau des panneaux                                    |
+| `danger`          | `#b3261e` | erreurs de formulaire, courbe « Manuel » du simulateur |
 
 Pas de couleur écrite en dur dans une page : utiliser ces noms. Pas de texte encre sur `accent`, le contraste est trop faible. Pas de mode sombre.
 
