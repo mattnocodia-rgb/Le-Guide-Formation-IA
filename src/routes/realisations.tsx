@@ -34,12 +34,6 @@ const ANIMATIONS: Record<string, { name: string; ratio: string; label: string }>
     ratio: "aspect-[5/3]",
     label: "L'accueil du guide et son poteau de panneaux en 3D",
   },
-  // Un CRM qui se remplit seul
-  rec2zkiWLnJvwN9Eq: {
-    name: "crm-anime",
-    ratio: "aspect-square",
-    label: "Un prospect réserve un créneau et sa fiche se remplit seule dans le CRM",
-  },
   // Gestion événementielle
   recSkh6aJzNowzo9t: {
     name: "evenement-anime",
