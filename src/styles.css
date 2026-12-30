@@ -107,6 +107,13 @@
     color-scheme: light;
     -webkit-text-size-adjust: 100%;
   }
+  /* Sur ordinateur, tout le site s'affiche à 80 % : une seule valeur à changer pour l'ajuster. */
+  @media (min-width: 64rem) {
+    html {
+      --echelle: 0.8;
+      zoom: var(--echelle);
+    }
+  }
   body {
     background-color: var(--paper);
     color: var(--ink);
@@ -404,7 +411,7 @@
   }
   @media (min-width: 64rem) {
     .hero .poteau {
-      min-height: clamp(600px, 100svh - 90px, 780px);
+      min-height: clamp(600px, 100svh / var(--echelle) - 90px, 780px);
     }
   }
 

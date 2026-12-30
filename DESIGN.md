@@ -41,6 +41,7 @@ Pas de couleur écrite en dur dans une page : utiliser ces noms. Pas de texte en
 
 ## Texte
 
+- **Échelle :** à partir de 1024 px de large, tout le site s'affiche à 80 % (`--echelle`, dans `src/styles.css`). Les tailles ci-dessous sont celles écrites dans le code, avant cette réduction. Une hauteur en `vh` se divise par `--echelle` pour remplir l'écran.
 - **Police :** Overpass, droite et italique, servie par le site (`public/fonts`). Aucune autre.
 - **Titres :** graisse 900, serrés (`-0.022em`).
 - **H1 :** `text-[clamp(38px,4.8vw,68px)] leading-none tracking-[-0.03em]`. Plus grand sur l'accueil et la page 404 ; plus petit sur les pages légales, les pages de remerciement et `/tuto-shorts` (vidéo à côté du titre).
