@@ -160,7 +160,7 @@ export function formatDateShort(iso: string | null | undefined) {
 }
 
 /** Brand name of the domain (optimatt.fr), kept as an alternate name of the site. */
-export const BRAND_NAME = "Optimatt";
+export const BRAND_NAME = "OptiMatt";
 export const AUTHOR_NAME = "Matthieu Audineau";
 /** Square author photo served from /public, used by the byline, /a-propos and structured data. */
 export const AUTHOR_PHOTO_PATH = "/photo-auteur.jpg";
