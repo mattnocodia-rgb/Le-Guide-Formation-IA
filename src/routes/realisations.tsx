@@ -1,7 +1,7 @@
 import { Link, createFileRoute } from "@tanstack/react-router";
 import type React from "react";
 
-import { ShortOverlay } from "@/components/short-overlay";
+import { Animation } from "@/components/animation";
 import { PageFrame } from "@/components/site/SiteChrome";
 import { type RealisationCard, getRealisationsData } from "@/lib/content.functions";
 import { pageHead } from "@/lib/site";
@@ -12,6 +12,28 @@ const DESCRIPTION =
   "Mes projets no-code et IA depuis ma certification Product Builder (RNCP39108) : Airtable, Make, n8n, Claude, et la compétence que chacun m'a demandée.";
 /** My services site: the only bridge from this page to paid work. */
 const OPTIMATT_URL = "https://optimatt.fr";
+
+/**
+ * Animations shown instead of the screenshot named in Airtable (field « Illustration »): the
+ * MP4 and its first image (same name in .webp) sit in public/img/realisations/.
+ */
+const ANIMATIONS: Record<string, { name: string; ratio: string; label: string }> = {
+  "endo-moteur.webp": {
+    name: "endo-anime",
+    ratio: "aspect-[960/896]",
+    label: "L'application Endo-sérénité photographie un repas puis affiche ses notes",
+  },
+  "rename-photo.webp": {
+    name: "rename-photo-anime",
+    ratio: "aspect-video",
+    label: "Rename Photo lit la date, la ville et le lieu d'une photo, puis la renomme",
+  },
+  "le-guide-formation-ia.webp": {
+    name: "guide-anime",
+    ratio: "aspect-[5/3]",
+    label: "L'accueil du guide et son poteau de panneaux en 3D",
+  },
+};
 
 export const Route = createFileRoute("/realisations")({
   head: () => pageHead({ title: TITLE, description: DESCRIPTION, path: "/realisations" }),
@@ -97,21 +119,43 @@ function Illustration({ r }: { r: RealisationCard }) {
   );
 }
 
-/** Silent square animation shown beside a card that has no screenshot (attachment "Vidéo"). */
-function VideoCarree({ r, imageFirst }: { r: RealisationCard; imageFirst: boolean }) {
+/** Link to the live project, at the right of the row under the visual. */
+function LienProjet({ r }: { r: RealisationCard }) {
+  return r.lien ? (
+    <a
+      href={r.lien}
+      target="_blank"
+      rel="noopener"
+      title={`Voir le projet « ${r.projet} »`}
+      className="ml-auto flex min-h-[36px] items-center rounded-md bg-ink px-3 py-1 text-[15px] font-semibold text-paper no-underline hover:text-paper hover:underline"
+    >
+      Voir le projet →
+    </a>
+  ) : null;
+}
+
+/** Animation from Airtable (attachment "Vidéo"): square, or a vertical short with its sound. */
+function VideoAirtable({
+  r,
+  src,
+  imageFirst,
+}: {
+  r: RealisationCard;
+  src: string;
+  imageFirst: boolean;
+}) {
+  const short = !!r.illustration;
   return (
     <figure className={`mx-1 my-0 sm:mx-0 ${imageFirst ? "lg:order-1" : ""}`}>
-      <div className="sheet relative mx-auto max-w-[520px] p-2.5">
-        <video
-          src={r.video ?? undefined}
-          autoPlay
-          loop
-          muted
-          playsInline
-          preload="metadata"
-          aria-label={`Animation du projet « ${r.projet} »`}
-          className="block aspect-square w-full bg-paper object-contain"
-        />
+      <div className={`sheet relative mx-auto p-2.5 ${short ? "max-w-[340px]" : "max-w-[520px]"}`}>
+        <Animation
+          src={src}
+          sound={short}
+          label={`${short ? "Exemple de short réalisé" : "Animation du projet"} : « ${r.projet} »`}
+          className={`block w-full bg-paper object-contain ${short ? "aspect-[9/16]" : "aspect-square"}`}
+        >
+          <LienProjet r={r} />
+        </Animation>
       </div>
     </figure>
   );
@@ -120,17 +164,18 @@ function VideoCarree({ r, imageFirst }: { r: RealisationCard; imageFirst: boolea
 /** One project per row: the card on one side, its screenshot or video on the other, alternating. */
 function LigneProjet({ r, index }: { r: RealisationCard; index: number }) {
   const imageFirst = index % 2 === 1;
-  if (!r.illustration) {
-    if (!r.video) return <Carte r={r} />;
+  if (r.video) {
     return (
       <div className="grid grid-cols-1 items-center gap-6 lg:grid-cols-2 lg:gap-10">
         <div className={imageFirst ? "lg:order-2" : undefined}>
-          <Carte r={r} />
+          <Carte r={r} lienSurImage />
         </div>
-        <VideoCarree r={r} imageFirst={imageFirst} />
+        <VideoAirtable r={r} src={r.video} imageFirst={imageFirst} />
       </div>
     );
   }
+  if (!r.illustration) return <Carte r={r} />;
+  const anim = ANIMATIONS[r.illustration];
   return (
     <div className="grid grid-cols-1 items-center gap-6 lg:grid-cols-2 lg:gap-10">
       <div className={imageFirst ? "lg:order-2" : undefined}>
@@ -138,23 +183,23 @@ function LigneProjet({ r, index }: { r: RealisationCard; index: number }) {
       </div>
       <figure className={`mx-1 my-0 sm:mx-0 ${imageFirst ? "lg:order-1" : ""}`}>
         <div className="sheet relative p-2.5">
-          {r.lien ? (
-            <a
-              href={r.lien}
-              target="_blank"
-              rel="noopener"
-              title={`Voir le projet « ${r.projet} »`}
-              className="group block"
+          {anim ? (
+            <Animation
+              src={`/img/realisations/${anim.name}.mp4`}
+              poster={`/img/realisations/${anim.name}.webp`}
+              label={anim.label}
+              className={`block w-full bg-paper object-cover ${anim.ratio}`}
             >
-              <Illustration r={r} />
-              <span className="absolute right-4 bottom-4 rounded-md bg-ink px-3 py-1 text-[15px] font-semibold text-paper transition-transform group-hover:-translate-y-0.5">
-                Voir le projet →
-              </span>
-            </a>
+              <LienProjet r={r} />
+            </Animation>
           ) : (
-            <Illustration r={r} />
+            <>
+              <Illustration r={r} />
+              <div className="mt-2.5 flex empty:hidden">
+                <LienProjet r={r} />
+              </div>
+            </>
           )}
-          {r.video && <ShortOverlay src={r.video} projet={r.projet} left={imageFirst} />}
         </div>
       </figure>
     </div>

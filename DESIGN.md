@@ -87,6 +87,7 @@ Le poteau existe en deux versions : la liste `.poteau` en HTML et CSS, et la sc�
 - **« Dans mon cas » :** fond clair de la voie. **« Ressource offerte » et « La formation qui correspond » :** cadre et bouton de la voie.
 - **Questions fréquentes :** composant `Faq`, toutes repliées au départ.
 - **Itinéraire d'une rubrique :** 9 étapes au plus (`PARCOURS_MAX`). Les guides classés à la main d'abord, puis les nouveaux, du plus ancien au plus récent. Le reste va dans « Les autres guides de la rubrique ».
+- **Visuels de « Réalisations » :** une animation muette plutôt qu'une capture. Elle joue seulement quand elle est à l'écran, avec un bouton pause. Les boutons sont sous l'animation, jamais dessus. Composant `Animation`, fichiers associés dans `ANIMATIONS` (`realisations.tsx`).
 - **Bloc auteur :** la photo de Matthieu à côté du texte.
 - **Cartes d'outils :** le logo de la marque en filigrane ; un pictogramme simple si ce n'est pas une marque. Dans « Réalisations », le dessin en filigrane est toujours gris, quelle que soit l'image.
 
