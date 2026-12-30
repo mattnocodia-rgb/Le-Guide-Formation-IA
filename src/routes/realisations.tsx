@@ -15,7 +15,8 @@ const OPTIMATT_URL = "https://optimatt.fr";
 
 /**
  * Animations shown instead of the screenshot named in Airtable (field « Illustration »): the
- * MP4 and its first image (same name in .webp) sit in public/img/realisations/.
+ * MP4 and its first image (same name in .webp) sit in public/img/realisations/. A project without
+ * a screenshot is found by its Airtable record id; its animation then replaces the field « Vidéo ».
  */
 const ANIMATIONS: Record<string, { name: string; ratio: string; label: string }> = {
   "endo-moteur.webp": {
@@ -32,6 +33,18 @@ const ANIMATIONS: Record<string, { name: string; ratio: string; label: string }>
     name: "guide-anime",
     ratio: "aspect-[5/3]",
     label: "L'accueil du guide et son poteau de panneaux en 3D",
+  },
+  // Un CRM qui se remplit seul
+  rec2zkiWLnJvwN9Eq: {
+    name: "crm-anime",
+    ratio: "aspect-square",
+    label: "Un prospect réserve un créneau et sa fiche se remplit seule dans le CRM",
+  },
+  // Gestion événementielle
+  recSkh6aJzNowzo9t: {
+    name: "evenement-anime",
+    ratio: "aspect-square",
+    label: "Le parcours d'un invité, de sa candidature au scan de son billet",
   },
 };
 
@@ -164,7 +177,8 @@ function VideoAirtable({
 /** One project per row: the card on one side, its screenshot or video on the other, alternating. */
 function LigneProjet({ r, index }: { r: RealisationCard; index: number }) {
   const imageFirst = index % 2 === 1;
-  if (r.video) {
+  const anim = ANIMATIONS[r.id] ?? ANIMATIONS[r.illustration ?? ""];
+  if (r.video && !anim) {
     return (
       <div className="grid grid-cols-1 items-center gap-6 lg:grid-cols-2 lg:gap-10">
         <div className={imageFirst ? "lg:order-2" : undefined}>
@@ -174,8 +188,7 @@ function LigneProjet({ r, index }: { r: RealisationCard; index: number }) {
       </div>
     );
   }
-  if (!r.illustration) return <Carte r={r} />;
-  const anim = ANIMATIONS[r.illustration];
+  if (!anim && !r.illustration) return <Carte r={r} />;
   return (
     <div className="grid grid-cols-1 items-center gap-6 lg:grid-cols-2 lg:gap-10">
       <div className={imageFirst ? "lg:order-2" : undefined}>
