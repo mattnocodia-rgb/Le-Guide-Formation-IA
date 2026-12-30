@@ -28,6 +28,7 @@ import { Route as SimulateurRoiRouteImport } from './routes/simulateur-roi'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as SkillSeoAeoGeoRouteImport } from './routes/skill-seo-aeo-geo'
 import { Route as TutoShortsRouteImport } from './routes/tuto-shorts'
+import { Route as CarnetImageRouteImport } from './routes/carnet_.image'
 import { Route as CategorieSlugRouteImport } from './routes/categorie/$slug'
 import { Route as GoIdRouteImport } from './routes/go.$id'
 import { Route as RealisationsVideoRouteImport } from './routes/realisations_.video'
@@ -132,6 +133,11 @@ const TutoShortsRoute = TutoShortsRouteImport.update({
   path: '/tuto-shorts',
   getParentRoute: () => rootRouteImport,
 } as any)
+const CarnetImageRoute = CarnetImageRouteImport.update({
+  id: '/carnet_/image',
+  path: '/carnet/image',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const CategorieSlugRoute = CategorieSlugRouteImport.update({
   id: '/categorie/$slug',
   path: '/categorie/$slug',
@@ -194,6 +200,7 @@ export interface FileRoutesByFullPath {
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/skill-seo-aeo-geo': typeof SkillSeoAeoGeoRoute
   '/tuto-shorts': typeof TutoShortsRoute
+  '/carnet/image': typeof CarnetImageRoute
   '/categorie/$slug': typeof CategorieSlugRoute
   '/go/$id': typeof GoIdRoute
   '/realisations/video': typeof RealisationsVideoRoute
@@ -223,6 +230,7 @@ export interface FileRoutesByTo {
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/skill-seo-aeo-geo': typeof SkillSeoAeoGeoRoute
   '/tuto-shorts': typeof TutoShortsRoute
+  '/carnet/image': typeof CarnetImageRoute
   '/categorie/$slug': typeof CategorieSlugRoute
   '/go/$id': typeof GoIdRoute
   '/realisations/video': typeof RealisationsVideoRoute
@@ -253,6 +261,7 @@ export interface FileRoutesById {
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/skill-seo-aeo-geo': typeof SkillSeoAeoGeoRoute
   '/tuto-shorts': typeof TutoShortsRoute
+  '/carnet_/image': typeof CarnetImageRoute
   '/categorie/$slug': typeof CategorieSlugRoute
   '/go/$id': typeof GoIdRoute
   '/realisations_/video': typeof RealisationsVideoRoute
@@ -284,6 +293,7 @@ export interface FileRouteTypes {
     | '/sitemap.xml'
     | '/skill-seo-aeo-geo'
     | '/tuto-shorts'
+    | '/carnet/image'
     | '/categorie/$slug'
     | '/go/$id'
     | '/realisations/video'
@@ -313,6 +323,7 @@ export interface FileRouteTypes {
     | '/sitemap.xml'
     | '/skill-seo-aeo-geo'
     | '/tuto-shorts'
+    | '/carnet/image'
     | '/categorie/$slug'
     | '/go/$id'
     | '/realisations/video'
@@ -342,6 +353,7 @@ export interface FileRouteTypes {
     | '/sitemap.xml'
     | '/skill-seo-aeo-geo'
     | '/tuto-shorts'
+    | '/carnet_/image'
     | '/categorie/$slug'
     | '/go/$id'
     | '/realisations_/video'
@@ -372,6 +384,7 @@ export interface RootRouteChildren {
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   SkillSeoAeoGeoRoute: typeof SkillSeoAeoGeoRoute
   TutoShortsRoute: typeof TutoShortsRoute
+  CarnetImageRoute: typeof CarnetImageRoute
   CategorieSlugRoute: typeof CategorieSlugRoute
   GoIdRoute: typeof GoIdRoute
   RealisationsVideoRoute: typeof RealisationsVideoRoute
@@ -517,6 +530,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof TutoShortsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/carnet_/image': {
+      id: '/carnet_/image'
+      path: '/carnet/image'
+      fullPath: '/carnet/image'
+      preLoaderRoute: typeof CarnetImageRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/categorie/$slug': {
       id: '/categorie/$slug'
       path: '/categorie/$slug'
@@ -596,6 +616,7 @@ const rootRouteChildren: RootRouteChildren = {
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   SkillSeoAeoGeoRoute: SkillSeoAeoGeoRoute,
   TutoShortsRoute: TutoShortsRoute,
+  CarnetImageRoute: CarnetImageRoute,
   CategorieSlugRoute: CategorieSlugRoute,
   GoIdRoute: GoIdRoute,
   RealisationsVideoRoute: RealisationsVideoRoute,

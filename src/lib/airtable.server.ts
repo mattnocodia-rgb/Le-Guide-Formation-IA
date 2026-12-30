@@ -355,13 +355,38 @@ export function resolveArticleLinks(
 
 /* ------------------------------------------------------------ Carnet de bord */
 
-export type CarnetEntry = { id: string; texte: string; date: string | null };
+export type CarnetEntry = {
+  id: string;
+  texte: string;
+  date: string | null;
+  /** First picture of the attachment field "Image", served by /carnet/image. */
+  image: { src: string; width: number; height: number } | null;
+};
+
+function carnetImage(recordId: string, value: unknown): CarnetEntry["image"] {
+  const a = firstAttachment(value, "image/");
+  if (!a?.id) return null;
+  return {
+    src: `/carnet/image?r=${recordId}&v=${a.id}`,
+    width: a.width ?? 1200,
+    height: a.height ?? 600,
+  };
+}
+
+export async function getCarnetImage(recordId: string) {
+  return freshAttachment(TABLES.carnet, recordId, "Image", "image/", (f) => f["Visible"] === true);
+}
 
 export async function getCarnet(limit = 3): Promise<CarnetEntry[]> {
   const records = await fetchAll(TABLES.carnet, { filterByFormula: "{Visible}" });
   return records
     .filter((r) => r.fields["Visible"] === true && str(r.fields["Texte"]))
-    .map((r) => ({ id: r.id, texte: str(r.fields["Texte"]), date: str(r.fields["Date"]) || null }))
+    .map((r) => ({
+      id: r.id,
+      texte: str(r.fields["Texte"]),
+      date: str(r.fields["Date"]) || null,
+      image: carnetImage(r.id, r.fields["Image"]),
+    }))
     .sort((a, b) => (b.date ?? "").localeCompare(a.date ?? ""))
     .slice(0, limit);
 }
@@ -425,44 +450,60 @@ function linkIds(value: unknown) {
     : [];
 }
 
-type Attachment = { id?: string; url?: string; type?: string; filename?: string };
+type Attachment = {
+  id?: string;
+  url?: string;
+  type?: string;
+  filename?: string;
+  width?: number;
+  height?: number;
+};
 
-function firstVideo(value: unknown): Attachment | null {
+/** First attachment whose MIME type starts with `kind` ("video/", "image/"). */
+function firstAttachment(value: unknown, kind: string): Attachment | null {
   if (!Array.isArray(value)) return null;
-  const v = (value as Attachment[]).find((a) => a?.url && (a.type ?? "").startsWith("video/"));
+  const v = (value as Attachment[]).find((a) => a?.url && (a.type ?? "").startsWith(kind));
   return v ?? null;
 }
 
 /** Stable proxy URL (the attachment id busts caches when the file changes in Airtable). */
 function videoPath(recordId: string, value: unknown) {
-  const v = firstVideo(value);
+  const v = firstAttachment(value, "video/");
   return v?.id ? `/realisations/video?r=${recordId}&v=${v.id}` : null;
 }
 
+/** Fresh signed URL of a case study's video. */
+export async function getRealisationVideo(recordId: string) {
+  return freshAttachment(TABLES.realisations, recordId, "Vidéo", "video/", visibleHere);
+}
+
 /**
- * Fresh signed URL of a case study's video. Read without the shared cache: Airtable
+ * Fresh signed URL of a public row's attachment. Read without the shared cache: Airtable
  * attachment URLs expire after a few hours.
  */
-export async function getRealisationVideo(
+async function freshAttachment(
+  table: string,
   recordId: string,
+  field: string,
+  kind: string,
+  visible: (fields: Record<string, unknown>) => boolean,
 ): Promise<{ url: string; type: string } | null> {
   const token = readToken();
   if (!token || !/^rec[A-Za-z0-9]{14}$/.test(recordId)) return null;
   try {
-    const res = await fetch(
-      `https://api.airtable.com/v0/${BASE_ID}/${TABLES.realisations}/${recordId}`,
-      { headers: { Authorization: `Bearer ${token}` } },
-    );
+    const res = await fetch(`https://api.airtable.com/v0/${BASE_ID}/${table}/${recordId}`, {
+      headers: { Authorization: `Bearer ${token}` },
+    });
     if (!res.ok) {
-      console.error(`Airtable réalisation vidéo [${res.status}]: ${await res.text()}`);
+      console.error(`Airtable ${table} ${field} [${res.status}]: ${await res.text()}`);
       return null;
     }
     const rec = (await res.json()) as AirtableRecord;
-    if (!visibleHere(rec.fields)) return null;
-    const v = firstVideo(rec.fields["Vidéo"]);
-    return v?.url ? { url: v.url, type: v.type || "video/mp4" } : null;
+    if (!visible(rec.fields)) return null;
+    const v = firstAttachment(rec.fields[field], kind);
+    return v?.url && v.type ? { url: v.url, type: v.type } : null;
   } catch (e) {
-    console.error("Airtable video read failed", e);
+    console.error("Airtable attachment read failed", e);
     return null;
   }
 }

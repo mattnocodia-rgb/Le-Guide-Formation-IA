@@ -218,10 +218,23 @@ function Home() {
               {carnet.map((c) => (
                 <li
                   key={c.id}
-                  className="grid gap-x-7 gap-y-1.5 border-t-2 border-ink pt-6 pb-5 md:grid-cols-[130px_minmax(0,1fr)]"
+                  className="grid items-center gap-x-10 gap-y-5 border-t-2 border-ink py-6 md:grid-cols-[320px_minmax(0,1fr)]"
                 >
-                  <span className="duree leading-[1.8]">{formatDateShort(c.date)}</span>
-                  <span className="max-w-[72ch] text-lg leading-relaxed">{c.texte}</span>
+                  {c.image ? (
+                    <img
+                      src={c.image.src}
+                      width={c.image.width}
+                      height={c.image.height}
+                      alt={`Aperçu du projet : ${c.texte}`}
+                      loading="lazy"
+                      decoding="async"
+                      className="aspect-2/1 h-auto w-full rounded-md border border-rule object-cover"
+                    />
+                  ) : null}
+                  <div className="md:col-start-2">
+                    {c.date ? <p className="duree m-0 mb-1.5">{formatDateShort(c.date)}</p> : null}
+                    <p className="m-0 max-w-[72ch] text-lg leading-relaxed">{c.texte}</p>
+                  </div>
                 </li>
               ))}
             </ul>
