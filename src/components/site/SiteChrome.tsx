@@ -179,11 +179,6 @@ export function SiteFooter({
               </Link>
             </li>
             <li>
-              <a href="https://renamephoto.optimatt.fr/" className={footLink}>
-                Rename Photo
-              </a>
-            </li>
-            <li>
               <Link to="/contact" className={footLink}>
                 Contact
               </Link>
