@@ -148,6 +148,18 @@
 }
 
 @layer components {
+  /* Colonne de texte (700 px) qui part du même bord gauche que `.container-wide`. */
+  .container-texte {
+    --cadre: 77.5rem;
+    max-width: var(--cadre);
+    margin-inline: auto;
+    padding-inline: 1.25rem;
+  }
+  @media (min-width: 48rem) {
+    .container-texte {
+      padding-inline: 2.5rem max(2.5rem, min(100%, var(--cadre)) - 700px - 2.5rem);
+    }
+  }
   .container-wide {
     max-width: 77.5rem;
     margin-inline: auto;

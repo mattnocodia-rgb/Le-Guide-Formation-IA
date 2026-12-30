@@ -258,7 +258,7 @@ function SimulateurRoi() {
         </div>
       </section>
 
-      <section className="container-wide max-w-[780px] pt-14 pb-6">
+      <section className="container-texte [--cadre:1080px] pt-14 pb-6">
         <div className="prose-article">
           <h2>Comment le calcul est-il fait ?</h2>
           <p>
