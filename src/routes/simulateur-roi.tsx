@@ -224,13 +224,15 @@ function SimulateurRoi() {
               <h2 className="m-0 mb-3 text-[18px]">Coût cumulé sur 12 mois</h2>
               <div className="h-[280px] w-full">
                 <ResponsiveContainer width="100%" height="100%">
-                  <LineChart data={r.months}>
+                  <LineChart data={r.months} margin={{ top: 5, right: 16, bottom: 5, left: 5 }}>
                     <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="var(--rule)" />
                     <XAxis dataKey="month" stroke="var(--ink-soft)" fontSize={12} />
                     <YAxis
                       stroke="var(--ink-soft)"
                       fontSize={12}
-                      tickFormatter={(v: number) => `${Math.round(v / 1000)}k€`}
+                      tickFormatter={(v: number) =>
+                        `${(v / 1000).toLocaleString("fr-FR", { maximumFractionDigits: 1 })} k€`
+                      }
                     />
                     <Tooltip formatter={(v: number) => eur(v)} />
                     <Legend />
@@ -238,16 +240,16 @@ function SimulateurRoi() {
                       type="monotone"
                       dataKey="manuel"
                       name="Manuel"
-                      stroke="var(--ink)"
-                      strokeWidth={2}
+                      stroke="var(--danger)"
+                      strokeWidth={3}
                       dot={false}
                     />
                     <Line
                       type="monotone"
                       dataKey="automatise"
                       name="Automatisé"
-                      stroke="var(--accent)"
-                      strokeWidth={2}
+                      stroke="var(--link)"
+                      strokeWidth={3}
                       dot={false}
                     />
                   </LineChart>
