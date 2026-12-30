@@ -129,7 +129,7 @@ function SimulateurRoi() {
           >
             <h2 className="m-0 text-[22px]">Votre tâche</h2>
             <div className="grid gap-4 sm:grid-cols-2">
-              <div className="flex flex-col gap-1.5">
+              <div className="flex flex-col gap-1.5 sm:col-span-2">
                 <label htmlFor="freq" className="text-[15px] font-medium">
                   Fréquence
                 </label>
@@ -164,7 +164,13 @@ function SimulateurRoi() {
                 value={input.hourlyRate}
                 onChange={(n) => set("hourlyRate", n)}
               />
-              <div className="flex flex-col gap-1.5">
+              <NumberField
+                id="tool"
+                label="Outil (€/mois)"
+                value={input.toolCostMonthly}
+                onChange={(n) => set("toolCostMonthly", n)}
+              />
+              <div className="flex flex-col gap-1.5 sm:col-span-2">
                 <label htmlFor="cx" className="text-[15px] font-medium">
                   Complexité
                 </label>
@@ -181,12 +187,6 @@ function SimulateurRoi() {
                   ))}
                 </select>
               </div>
-              <NumberField
-                id="tool"
-                label="Outil (€/mois)"
-                value={input.toolCostMonthly}
-                onChange={(n) => set("toolCostMonthly", n)}
-              />
             </div>
           </form>
 
